@@ -25,6 +25,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonReset => 'Reset';
 
   @override
+  String get inputShowPasswordTooltip => 'Show password';
+
+  @override
+  String get inputHidePasswordTooltip => 'Hide password';
+
+  @override
   String get errorTitleFriendly => 'Something needs attention';
 
   @override

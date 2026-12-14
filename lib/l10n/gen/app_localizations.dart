@@ -128,6 +128,18 @@ abstract class AppLocalizations {
   /// **'Reset'**
   String get commonReset;
 
+  /// Tooltip to reveal obscured input text
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get inputShowPasswordTooltip;
+
+  /// Tooltip to obscure visible input text
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get inputHidePasswordTooltip;
+
   /// Friendly error view heading
   ///
   /// In en, this message translates to:

@@ -5,6 +5,8 @@
   "commonClose": "Tutup",
   "commonSave": "Simpan",
   "commonReset": "Reset",
+  "inputShowPasswordTooltip": "Tampilkan kata sandi",
+  "inputHidePasswordTooltip": "Sembunyikan kata sandi",
   "errorTitleFriendly": "Ada kendala sebentar",
   "errorCodeLabel": "Kode: {code}",
   "errorNetwork": "Koneksi internet sedang terganggu. Pastikan perangkat terhubung lalu coba lagi.",

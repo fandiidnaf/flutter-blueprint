@@ -20,6 +20,14 @@
   "@commonReset": {
     "description": "Reset action label"
   },
+  "inputShowPasswordTooltip": "Show password",
+  "@inputShowPasswordTooltip": {
+    "description": "Tooltip to reveal obscured input text"
+  },
+  "inputHidePasswordTooltip": "Hide password",
+  "@inputHidePasswordTooltip": {
+    "description": "Tooltip to obscure visible input text"
+  },
   "errorTitleFriendly": "Something needs attention",
   "@errorTitleFriendly": {
     "description": "Friendly error view heading"

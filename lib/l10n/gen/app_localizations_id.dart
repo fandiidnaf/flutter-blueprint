@@ -25,6 +25,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get commonReset => 'Reset';
 
   @override
+  String get inputShowPasswordTooltip => 'Tampilkan kata sandi';
+
+  @override
+  String get inputHidePasswordTooltip => 'Sembunyikan kata sandi';
+
+  @override
   String get errorTitleFriendly => 'Ada kendala sebentar';
 
   @override
