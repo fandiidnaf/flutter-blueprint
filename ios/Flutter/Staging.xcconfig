@@ -1,0 +1,4 @@
+#include "Generated.xcconfig"
+
+APP_DISPLAY_NAME = Flutter Blueprint Staging
+PRODUCT_BUNDLE_IDENTIFIER = dev.blueprint.app.flutterBlueprint.staging
