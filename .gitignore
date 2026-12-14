@@ -56,3 +56,6 @@ app.*.map.json
 
 # Ephemeral planning & scratch notes
 temp/
+.impeccable/review/
+.impeccable/build/
+.impeccable/mocks/

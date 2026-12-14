@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T18:15:00+07:00",
+  "title": "Design System: flutter-blueprint Documentation Folio",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-signal": {
+        "role": "primary",
+        "displayName": "Cobalt Signal",
+        "canonical": "#2B44B3",
+        "tonalRamp": ["#111A47", "#18276B", "#1E3299", "#2B44B3", "#4263EB", "#7490F5", "#93AEFF", "#EEF2FF"]
+      },
+      "cobalt-deep": {
+        "role": "primary-hover",
+        "displayName": "Cobalt Deep",
+        "canonical": "#1E3299",
+        "tonalRamp": ["#0D1538", "#15225C", "#1E3299", "#2B44B3", "#4263EB", "#7490F5", "#93AEFF", "#E5ECFF"]
+      },
+      "paper-ground": {
+        "role": "background",
+        "displayName": "Paper Ground",
+        "canonical": "#FAF9F6",
+        "tonalRamp": ["#242320", "#4A4842", "#75726B", "#A39F97", "#DDDAD3", "#EFECE6", "#F7F5F0", "#FAF9F6"]
+      },
+      "ink-primary": {
+        "role": "foreground",
+        "displayName": "Ink Primary",
+        "canonical": "#161B26",
+        "tonalRamp": ["#161B26", "#232A3B", "#353E52", "#434B59", "#596375", "#98A3B3", "#C5CDD9", "#EFF2F7"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Thesis", "purpose": "Single hero headline anchoring first viewport." },
+      "heading": { "displayName": "Chapter Heading", "purpose": "Numbered 01-06 documentation section titles." },
+      "body": { "displayName": "Editorial Technical Body", "purpose": "Prose explanations bounded at 70ch." },
+      "mono": { "displayName": "Specification Monospace", "purpose": "Commands, file paths, rule names, and Dart diffs." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "button-transition", "value": "140ms ease", "purpose": "Interactive state shifts on buttons and nav links." },
+      { "name": "guide-fill", "value": "90ms linear", "purpose": "Masthead scroll progress bar width interpolation." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1020px" },
+      { "name": "mobile", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast template action button in hero viewport.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Use this template</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 6px; background: #2B44B3; color: #FFFFFF; font-family: 'Work Sans', sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid #2B44B3; } .ds-btn-primary:hover { background: #1E3299; border-color: #1E3299; color: #FFFFFF; } .ds-btn-primary:focus-visible { outline: 2px solid #2B44B3; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Action Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary repository and anchor navigation button.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Explore repository map</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 6px; background: #FFFFFF; color: #161B26; font-family: 'Work Sans', sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; border: 1px solid #DDDAD3; } .ds-btn-ghost:hover { background: #F2F0EC; border-color: #C2BEB4; } .ds-btn-ghost:focus-visible { outline: 2px solid #2B44B3; outline-offset: 2px; }"
+    },
+    {
+      "name": "Shoulder Nav Link",
+      "kind": "nav",
+      "refersTo": "button-ghost",
+      "description": "Indexed sidebar chapter link with active highlight.",
+      "html": "<a class=\"ds-rail-link ds-is-active\" href=\"#structure\"><span>01</span><span>Repository Structure</span></a>",
+      "css": ".ds-rail-link { display: flex; align-items: baseline; gap: 10px; padding: 7px 10px; border-radius: 6px; border: 1px solid transparent; text-decoration: none; color: #434B59; font-family: 'Work Sans', sans-serif; font-size: 0.9rem; } .ds-rail-link:hover { background: #F2F0EC; color: #161B26; } .ds-rail-link.ds-is-active { background: #EEF2FF; border-color: #DDDAD3; color: #2B44B3; font-weight: 600; }"
+    },
+    {
+      "name": "Spec Pill",
+      "kind": "chip",
+      "refersTo": "button-ghost",
+      "description": "Metadata pill tag for SDK versions, ADRs, and counts.",
+      "html": "<span class=\"ds-spec-pill\">FVM 3.50.1</span>",
+      "css": ".ds-spec-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid #DDDAD3; background: #FFFFFF; color: #434B59; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }"
+    },
+    {
+      "name": "Specimen Plate",
+      "kind": "card",
+      "refersTo": "specimen-plate",
+      "description": "Hairline-bordered technical module with muted title bar.",
+      "html": "<div class=\"ds-plate\"><div class=\"ds-plate-head\">Bootstrap & Verify</div><div class=\"ds-plate-body\">./init.zsh</div></div>",
+      "css": ".ds-plate { background: #FFFFFF; border: 1px solid #DDDAD3; border-radius: 14px; overflow: hidden; } .ds-plate-head { padding: 11px 16px; background: #F2F0EC; border-bottom: 1px solid #DDDAD3; font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; font-weight: 600; color: #434B59; } .ds-plate-body { padding: 18px 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; color: #161B26; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Architectural Specification Folio",
+    "overview": "The flutter-blueprint website treats technical documentation as a calm, scannable engineering manual modeled directly after the Material 3 theme tokens inside the Flutter template itself. Rather than marketing fluff or gradient hero banners, content lives on quiet paper (#FAF9F6) or obsidian (#0E1117) surfaces framed by full 1px hairline borders, a sticky left shoulder index, and a thin guide-span masthead tracking reading depth.\n\nInteractive components stay strictly functional—a live directory tree explorer, layer pipeline visualizer, token swatch comparator, and filterable app_lints code diff inspector—avoiding nested card stacks or purely decorative flourishes.",
+    "keyCharacteristics": [
+      "Self-hosted variable typography pairing geometric character (Bricolage Grotesque) with clear technical prose (Work Sans) and exact code (JetBrains Mono).",
+      "Flat tonal elevation separated strictly by hairline borders and muted header strips rather than drop shadows.",
+      "Equal-first Light and Dark themes sharing the Flutter project's calibrated cobalt-indigo palette with enforced >= 4.5:1 text contrast."
+    ],
+    "rules": [
+      {
+        "name": "The Hairline Clarity Rule",
+        "body": "Separate every specimen plate and table row with complete 1px solid hairline borders rather than ambient shadows or one-sided accent stripes.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep narrative prose within 70ch (.prose-col) even inside full-width technical plates.",
+      "Do synchronize interactive Light/Dark theme toggles with both the document tokens and Section 3 swatch previews.",
+      "Do maintain minimum >= 12.5px (0.78rem) metadata labels and verified >= 4.5:1 foreground contrast across default and :hover states."
+    ],
+    "donts": [
+      "Don't place eyebrow/kicker tags above major headings, apply gradient fills to typography, or add side-border callout stripes.",
+      "Don't render uniform icon-heading-text marketing card grids or substitute Unicode emojis for crisp inline SVG icons.",
+      "Don't leak external CDN font requests or runtime analytics scripts into website/."
+    ]
+  }
+}
