@@ -71,7 +71,7 @@ class _HomePageState extends State<HomePage> {
                     Text(
                       l10n.homeHeroSubtitle(env: widget.envConfig.flavor.value),
                       style: context.textTheme.bodySmall?.withColor(
-                        headerTextColor.withValues(alpha: 0.9),
+                        headerTextColor,
                       ),
                     ),
                   ],
