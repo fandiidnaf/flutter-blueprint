@@ -481,6 +481,7 @@ class AppButton extends StatelessWidget {
                   padding: padding,
                   child: Center(
                     widthFactor: expand ? null : 1,
+                    heightFactor: 1,
                     child: bodyContent,
                   ),
                 ),

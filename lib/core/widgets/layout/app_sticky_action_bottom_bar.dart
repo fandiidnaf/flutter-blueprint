@@ -44,6 +44,7 @@ class AppStickyActionBottomBar extends StatelessWidget {
           child: AppButton.filled(
             label: label,
             expand: true,
+            ensureMinTapTarget: true,
             isLoading: isLoading,
             onPressed: onPressed,
           ),

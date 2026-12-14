@@ -56,15 +56,25 @@ class AppNavigationRail extends StatelessWidget {
             destinations: <NavigationRailDestination>[
               for (final tab in tabs)
                 NavigationRailDestination(
-                  icon: tab.inactiveIcon.svg(
-                    width: AppSpacing.space300,
-                    height: AppSpacing.space300,
-                    excludeFromSemantics: true,
+                  icon: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppSpacing.space75,
+                    ),
+                    child: tab.inactiveIcon.svg(
+                      width: AppSpacing.space300,
+                      height: AppSpacing.space300,
+                      excludeFromSemantics: true,
+                    ),
                   ),
-                  selectedIcon: tab.activeIcon.svg(
-                    width: AppSpacing.space300,
-                    height: AppSpacing.space300,
-                    excludeFromSemantics: true,
+                  selectedIcon: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppSpacing.space75,
+                    ),
+                    child: tab.activeIcon.svg(
+                      width: AppSpacing.space300,
+                      height: AppSpacing.space300,
+                      excludeFromSemantics: true,
+                    ),
                   ),
                   label: Text(tab.label(l10n)),
                 ),
