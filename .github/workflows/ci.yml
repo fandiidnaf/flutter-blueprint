@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Analyze & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: "stable"
+          cache: true
+
+      - name: Install dependencies (app_lints)
+        working-directory: packages/app_lints
+        run: dart pub get
+
+      - name: Analyze & test app_lints
+        working-directory: packages/app_lints
+        run: |
+          dart analyze
+          dart test
+
+      - name: Install dependencies (root) & generate l10n
+        run: |
+          flutter pub get
+          flutter gen-l10n
+
+      - name: Analyze root project (including app_lints)
+        run: flutter analyze
+
+      - name: Run unit & widget tests
+        run: flutter test

@@ -1,17 +1,109 @@
-# flutter_blueprint
+# Flutter Blueprint (`flutter_blueprint`)
 
-A new Flutter project.
+Production-ready, AI-assisted Flutter template implementing a **Lean 3-Layer Clean Architecture**, **Material Design 3** native tokens, custom Dart `analysis_server_plugin` guardrails (`packages/app_lints`), built-in `gen-l10n` (`en`/`id`), adaptive shell navigation (`GoRouter`), and multi-environment flavors (`dev`, `staging`, `prod`).
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Highlights
 
-A few resources to get you started if this is your first Flutter project:
+- **Lean 3-Layer Clean Architecture**: Feature vertical slices (`domain/`, `data/`, `presentation/`, `di/`) with optional UseCases, `Equatable` entities, strict `JsonParser` DTOs, `dart_either` `Either<AppFailure, T>`, and `GetIt` composition roots.
+- **Material 3 Native Design System**: Light + Dark `ColorScheme`, `AppExtendedColors`, `AppSpacing` (8dp grid), `AppRadius`, `AppMotion` (reduced-motion aware), `AppBreakpoints`, and `PlusJakartaSans` typography—with zero `AppText` wrappers.
+- **Custom Static Guardrails (`packages/app_lints`)**: 11 native `analysis_server_plugin` rules enforcing layer boundaries, M3 design tokens, localized strings, typed routing, and scroll performance.
+- **Reusable Core UI & Layout Showcase**: `AppButton`, `AppTextFormField`, `AppErrorView`, `AppEmptyView`, `AppOverflowTooltip`, `QuantityStepper`, `SegmentedTabSwitch`, `AppHeaderBackground`, `AppStickyActionBottomBar`, `ResponsiveBuilder`, and `AppAnimated*` primitives.
+- **AI-Native Engineering**: Includes [AGENTS.md](AGENTS.md), engineering docs, ADRs, and reusable `.agent/skills/` workflows.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Prerequisites
+
+- **FVM** with Flutter `3.50.1` / Dart `3.14.0` (pinned in [`.fvmrc`](.fvmrc)):
+  ```bash
+  fvm install
+  ```
+- **Xcode** (for iOS) and **Android SDK** (for Android)
+
+---
+
+## Quick Start
+
+Run the bootstrap script (generates `.config/*.json` from `*.example.json`, installs root + `packages/app_lints` dependencies, and generates `lib/l10n/gen/`):
+
+```bash
+./init.zsh
+```
+
+Or run the steps manually:
+
+```bash
+./tool/setup_env.sh
+fvm flutter pub get
+fvm flutter pub get -C packages/app_lints
+fvm flutter gen-l10n
+```
+
+---
+
+## Running the App
+
+| Flavor | Entrypoint | Android Application ID | iOS Bundle ID |
+| --- | --- | --- | --- |
+| `dev` | `lib/main_dev.dart` | `dev.blueprint.app.flutter_blueprint.dev` | `dev.blueprint.app.flutterBlueprint.dev` |
+| `staging` | `lib/main_staging.dart` | `dev.blueprint.app.flutter_blueprint.staging` | `dev.blueprint.app.flutterBlueprint.staging` |
+| `prod` | `lib/main_prod.dart` | `dev.blueprint.app.flutter_blueprint` | `dev.blueprint.app.flutterBlueprint` |
+
+```bash
+./tool/run.sh dev
+./tool/run.sh staging
+./tool/run.sh prod --release
+```
+
+*(VS Code `.vscode/launch.json` and Android Studio `.idea/runConfigurations/` are also preconfigured.)*
+
+---
+
+## Verification & Codegen
+
+```bash
+# Static analysis (including packages/app_lints)
+fvm flutter analyze
+
+# Root unit & widget tests
+fvm flutter test
+
+# Custom lint plugin tests
+cd packages/app_lints && fvm dart analyze && fvm dart test
+
+# E2E integration tests (requires connected emulator/device)
+fvm flutter test integration_test/ -t lib/main_dev.dart --flavor dev --dart-define-from-file=.config/dev.json
+
+# Regenerate l10n & assets
+fvm flutter gen-l10n
+fvm dart run build_runner build --delete-conflicting-outputs
+```
+
+---
+
+## Widget Previews
+
+Annotate preview functions in `lib/` with `@AppPreview(...)` from `package:flutter_blueprint/core/widgets/widget_preview.dart`:
+
+```bash
+fvm flutter widget-preview start
+```
+
+`.widget_preview/` is auto-generated per machine and remains git-ignored.
+
+---
+
+## Documentation & Guides
+
+- [AGENTS.md](AGENTS.md) — Operating contract & non-negotiable guardrails for engineers and AI agents
+- [docs/README.md](docs/README.md) — Documentation index
+- [docs/engineering/architecture.md](docs/engineering/architecture.md) — Lean 3-Layer Clean Architecture & multi-host networking
+- [docs/engineering/design-system.md](docs/engineering/design-system.md) — Material 3 tokens, accessibility, motion & `l10n`
+- [docs/engineering/rules.md](docs/engineering/rules.md) — Coding conventions, `app_lints` rules & modularization
+- [docs/engineering/testing.md](docs/engineering/testing.md) — Unit, Widget, accessibility & E2E standards
+- [docs/operations/new-project-checklist.md](docs/operations/new-project-checklist.md) — Starting a new project from this template
+- [docs/operations/template-sync.md](docs/operations/template-sync.md) — Porting improvements back from active apps
+- [ADR/README.md](ADR/README.md) — Architectural Decision Records
+- [CHANGELOG.md](CHANGELOG.md) — Template version & sync log

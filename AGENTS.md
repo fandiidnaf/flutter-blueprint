@@ -1,0 +1,86 @@
+# AGENTS.md — `flutter_blueprint`
+
+Operating contract for engineers and AI agents working in `flutter-blueprint` (and downstream projects bootstrapped from it).
+Keep changes **simple, readable, and scalable**—avoid speculative abstractions and over-engineering.
+
+## Toolchain & Stack
+
+- **SDK**: Flutter `3.50.1` / Dart `3.14.0` (pinned via `.fvmrc`; always use `fvm flutter ...` / `fvm dart ...`).
+- **UI**: Built-in Material 3 (`package:material_ui/material_ui.dart`) — Light + Dark theme template.
+- **Core Stack**: `flutter_bloc` (`bloc`), `get_it`, `go_router`, `dio`, `dart_either`, `equatable`.
+- **i18n**: Official Flutter `gen-l10n` (`l10n.yaml`, ARB templates in `lib/l10n/`, generated to `lib/l10n/gen/`).
+- **Codegen Policy**: **Do NOT add `freezed`, `json_serializable`, `injectable`, or `auto_route`**. `build_runner` is permitted **only** for `flutter_gen_runner` (assets/fonts).
+- **Flavors / Entrypoints**: 3 environments (`dev`, `staging`, `prod`) via `lib/main_{dev,staging,prod}.dart` and `--dart-define-from-file=.config/<env>.json`.
+
+## Project Layout
+
+```text
+lib/
+├─ app.dart                      # BlueprintApp, MaterialApp.router, ThemeModeCubit, LocaleCubit
+├─ main_dev.dart / main_staging.dart / main_prod.dart
+├─ l10n/                         # app_en.arb (template), app_id.arb, gen/
+├─ di/injection.dart             # App-level GetIt composition root
+├─ core/
+│  ├─ config/                    # EnvConfig, AppFlavor, ApiHost
+│  ├─ di/                        # service_locator.dart & registerCoreModule
+│  ├─ error/                     # AppFailure, NetworkException, safeRepositoryCall
+│  ├─ extensions/                # context.textTheme, context.colorScheme, context.l10n, TextStyleExt
+│  ├─ network/                   # Dio ApiClient & interceptors
+│  ├─ services/                  # Platform/vendor interfaces (I*Service) & Noop/Impl
+│  ├─ storage/                   # ISessionStore & persistence adapters
+│  ├─ theme/                     # M3 ColorScheme (light/dark), AppExtendedColors, AppSpacing, AppRadius, AppMotion
+│  ├─ utils/                     # JsonParser, formatters, AppLogger
+│  └─ widgets/                   # Reusable Material 3 widgets & @AppPreview helpers
+├─ features/
+│  └─ <feature>/
+│     ├─ domain/                 # entity/ (Equatable), repository/ (abstract), [usecase/] (optional)
+│     ├─ data/                   # datasource/ (throws NetworkException), model/ (manual JSON), repository/ (*Impl -> Either)
+│     ├─ presentation/           # bloc/ or cubit/, pages/, widgets/
+│     └─ di/                     # <feature>_module.dart
+└─ navigation/                   # GoRouter config, AuthSessionNotifier, adaptive shell, per-feature routes
+```
+
+## Non-Negotiable Rules
+
+1. **Pure 3-Layer Clean Architecture**:
+   - `domain/` is pure Dart (no Flutter, Dio, GetIt, GoRouter, Bloc, or `data/` imports).
+   - `usecase/` is **optional**—create a UseCase only when business validation or multi-step orchestration exists; simple CRUD calls the `Repository` interface directly from `Bloc`/`Cubit`.
+   - Features MUST NOT import other features directly; cross-feature state/contracts live in `lib/core/`.
+   - `get_it` (`sl`) is resolved only in DI/composition roots, navigation, and `main_*.dart`—never inside widgets, repositories, or datasources.
+2. **Material 3 Native Only**:
+   - Use standard `Text(...)` with `context.textTheme.*` and `context.colorScheme.*` (plus `.withColor(...)` / `.withWeight(...)`). **Never** build custom `AppText` wrappers.
+   - Follow official M3 Spacing (`AppSpacing`, 8dp scale) and M3 Shape (`AppRadius`) tokens—no magic numbers or hardcoded `Color(...)` in UI widgets.
+   - **Motion & Animation Rule**: Keep motion snappy and purposeful (`AppMotion` tokens in `100–300ms`, `lib/core/widgets/motion/app_animated_*.dart`, `AppPageTransitions`). Always respect `MediaQuery.disableAnimationsOf(context)` via `AppMotion.resolveDuration` / `AppMotion.isReducedMotion`.
+   - All user-facing strings must live in `lib/l10n/*.arb` and be read via `context.l10n`.
+   - **Edge-to-Edge & SafeArea Rule**: App runs edge-to-edge (`SystemUiMode.edgeToEdge`) with transparent Light/Dark `SystemUiOverlayStyle`. **Never** wrap an outer `Scaffold` in `SafeArea`; keep backgrounds flowing behind system bars while placing `SafeArea` inside `Scaffold.body` (or bottom bar `SafeArea(top: false)`).
+   - **Figma `HUG` / `FIXED` / `FILL` & Input Rule**: Use natural `Padding` / intrinsic sizing for `"HUG"` nodes, fixed dimensions only for `"FIXED"` nodes, and `Expanded`/`stretch` for `"FILL"`. Always use shared `AppTextFormField` widgets instead of raw `TextField`.
+   - **Accessibility Rule (4 Pillars)**:
+     - Mark headings with `Semantics(header: true)`, dynamic error containers with `Semantics(liveRegion: true, container: true)`, icon-only controls with `tooltip:` / `semanticsLabel:`, decorative icons/SVGs with `excludeFromSemantics: true` / `ExcludeSemantics`, and custom tabs with `MergeSemantics` + `SemanticsRole`.
+     - Standard interactive controls must be at least `48×48dp` (`kMinInteractiveDimension`), except intentionally compact controls (`QuantityStepper`, `SegmentedTabSwitch`).
+     - Keep root `0.85–2.0` text-scaling clamp without feature overrides.
+     - Assert `expectAccessibilityGuidelines(tester)` in interactive page/widget tests.
+3. **English Naming & Anti-Redundancy Rules**:
+   - All feature folders, file names, classes, enums, methods, variables, and route descriptors MUST be in English.
+   - Never duplicate helpers, formatters, validators, or UI widgets across features; promote shared code (`>= 2` features) to `lib/core/`.
+4. **Native Interop**:
+   - Prefer built-in Flutter APIs first, then vetted pub packages, then **`jnigen` / `ffigen`** over `MethodChannel` when custom native bridges are required.
+5. **Network & Reference Repo Safety**:
+   - Never run `curl` or ad-hoc HTTP requests against remote production/staging hosts.
+   - Treat optional upstream/downstream local reference repos (`.config/local_refs.env`) strictly read-only.
+6. **Git, Docs & Modularity Hygiene**:
+   - **Never run `git commit` automatically** unless explicitly asked by the user.
+   - Follow Conventional Commits grouped per logical section (`feat(scope): ...`, `chore(scope): ...`).
+   - Write ephemeral plans/notes in `temp/` (git-ignored).
+   - **Per-Folder `README.md` Rule**: Every folder under `lib/core/*`, `lib/navigation/`, and every `lib/features/<feature>/` root MUST contain a concise `README.md`.
+   - **Services Subfolder Rule**: Group each platform/vendor service under `lib/core/services/<service>/` with separate interface and implementation files.
+   - **Subfolder Grouping Rule**: Whenever a folder across `lib/core/*`, `lib/features/<feature>/domain/{entity,repository,usecase}`, `lib/features/<feature>/data/{datasource,model,repository}`, `lib/features/<feature>/presentation/{bloc,cubit,widgets}`, or `lib/navigation/*` reaches `>= 4` Dart files across `>= 2` distinct topics, group into `<topic>/` subfolders (`>= 2` files per subfolder) and mirror 1:1 in `test/`.
+   - **File Modularization Rule**: Keep one primary public widget or responsibility per file (`~200` lines as a review signal to split).
+
+## Verification Commands
+
+- Analyze & custom lints: `fvm flutter analyze`
+- Unit & Widget tests: `fvm flutter test`
+- Custom lint tests: `cd packages/app_lints && fvm dart analyze && fvm dart test`
+- E2E integration tests: `fvm flutter test integration_test/ -t lib/main_dev.dart --flavor dev --dart-define-from-file=.config/dev.json`
+- Generate l10n: `fvm flutter gen-l10n`
+- Generate assets/fonts: `fvm dart run build_runner build --delete-conflicting-outputs`
