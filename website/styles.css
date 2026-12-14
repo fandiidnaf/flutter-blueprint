@@ -192,6 +192,11 @@ pre code {
   font-size: inherit;
 }
 
+[hidden],
+.is-hidden {
+  display: none !important;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -327,6 +332,7 @@ pre code {
 .btn-icon {
   width: 36px;
   height: 36px;
+  flex: 0 0 36px;
   padding: 0;
   background-color: var(--surface);
   color: var(--ink);
@@ -336,6 +342,21 @@ pre code {
 .btn-icon:hover {
   background-color: var(--surface-muted);
   border-color: var(--border-strong);
+}
+
+.theme-icon {
+  display: block;
+  flex-shrink: 0;
+  transition: transform 160ms ease;
+}
+
+.btn-icon:hover .theme-icon {
+  transform: rotate(-10deg);
+}
+
+html:not([data-theme="dark"]) #theme-icon-sun,
+html[data-theme="dark"] #theme-icon-moon {
+  display: none !important;
 }
 
 .mobile-menu-toggle {
@@ -716,7 +737,7 @@ pre code {
 
 .detail-summary {
   margin: 0 0 18px;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--ink-secondary);
 }
 
@@ -863,7 +884,7 @@ pre code {
   display: inline-block;
   width: 22px;
   height: 22px;
-  border-radius: 5px;
+  border-radius: 4px;
   border: 1px solid var(--border-strong);
   vertical-align: middle;
   margin-right: 8px;
@@ -886,7 +907,7 @@ pre code {
 
 .scale-bar {
   height: 10px;
-  border-radius: 3px;
+  border-radius: 4px;
   background-color: var(--accent);
 }
 

@@ -37,6 +37,42 @@ typography:
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: "0em"
+  body-sm:
+    fontFamily: "Work Sans, system-ui, -apple-system, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: "0em"
+  lead:
+    fontFamily: "Work Sans, system-ui, -apple-system, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "0em"
+  subhead:
+    fontFamily: "Bricolage Grotesque, system-ui, -apple-system, sans-serif"
+    fontSize: "1.15rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "0em"
+  ui:
+    fontFamily: "Work Sans, system-ui, -apple-system, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0em"
+  label:
+    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.78rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0em"
+  label-xs:
+    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0em"
   mono:
     fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
     fontSize: "0.84rem"
@@ -44,6 +80,7 @@ typography:
     lineHeight: 1.6
     letterSpacing: "0em"
 rounded:
+  xs: "4px"
   sm: "6px"
   md: "10px"
   lg: "14px"

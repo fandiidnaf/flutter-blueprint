@@ -6,6 +6,9 @@
   <title>flutter-blueprint — Engineering Reference &amp; Template Guide</title>
   <meta name="description" content="End-to-end engineering documentation for flutter-blueprint: Lean 3-Layer Clean Architecture, Material 3 tokens, 11 custom app_lints rules, multi-flavor workflow, and AI skill lifecycle.">
   <meta name="theme-color" content="#2B44B3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,9 +18,10 @@
     <div class="masthead-inner">
       <a class="brand" href="#top" aria-label="flutter-blueprint home">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="12" height="12" rx="2" />
-            <path d="M5.5 6h5M5.5 8.5h3.5M5.5 11h2" />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4.5L20 9L12 13.5L4 9L12 4.5Z" fill="currentColor" />
+            <path d="M4 13L12 17.5L20 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 17L12 21.5L20 17" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
         <span>flutter-blueprint</span>
@@ -35,11 +39,11 @@
           <span>Index</span>
         </button>
 
-        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Toggle color theme" aria-pressed="false" title="Toggle color theme">
-          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg id="theme-icon-moon" class="theme-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z" />
           </svg>
-          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+          <svg id="theme-icon-sun" class="theme-icon is-hidden" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
             <circle cx="8" cy="8" r="3" />
             <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" />
           </svg>

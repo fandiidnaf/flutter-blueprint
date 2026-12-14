@@ -395,13 +395,40 @@
   function applyTheme(theme) {
     const isDark = theme === "dark";
     document.documentElement.setAttribute("data-theme", theme);
+
     const toggleBtn = document.getElementById("theme-toggle");
     const moonIcon = document.getElementById("theme-icon-moon");
     const sunIcon = document.getElementById("theme-icon-sun");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-    if (toggleBtn) toggleBtn.setAttribute("aria-pressed", String(isDark));
-    if (moonIcon) moonIcon.hidden = isDark;
-    if (sunIcon) sunIcon.hidden = !isDark;
+    if (toggleBtn) {
+      const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+      toggleBtn.setAttribute("aria-pressed", String(isDark));
+      toggleBtn.setAttribute("aria-label", label);
+      toggleBtn.setAttribute("title", label);
+    }
+
+    if (moonIcon) {
+      moonIcon.classList.toggle("is-hidden", isDark);
+      if (isDark) {
+        moonIcon.setAttribute("hidden", "");
+      } else {
+        moonIcon.removeAttribute("hidden");
+      }
+    }
+
+    if (sunIcon) {
+      sunIcon.classList.toggle("is-hidden", !isDark);
+      if (isDark) {
+        sunIcon.removeAttribute("hidden");
+      } else {
+        sunIcon.setAttribute("hidden", "");
+      }
+    }
+
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? "#0E1117" : "#2B44B3");
+    }
 
     setSpecimenMode(isDark ? "dark" : "light");
   }
