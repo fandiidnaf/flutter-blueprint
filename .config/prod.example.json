@@ -1,0 +1,8 @@
+{
+  "ENV": "prod",
+  "APP_ID": "dev.blueprint.app.flutter_blueprint",
+  "MAIN_BASE_URL": "https://api.example.com",
+  "AUTH_BASE_URL": "https://auth.example.com",
+  "ASSETS_BASE_URL": "https://assets.example.com",
+  "ENABLE_LOGGING": false
+}

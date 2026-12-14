@@ -1,0 +1,8 @@
+{
+  "ENV": "staging",
+  "APP_ID": "dev.blueprint.app.flutter_blueprint.staging",
+  "MAIN_BASE_URL": "https://staging-api.example.com",
+  "AUTH_BASE_URL": "https://staging-auth.example.com",
+  "ASSETS_BASE_URL": "https://staging-assets.example.com",
+  "ENABLE_LOGGING": true
+}

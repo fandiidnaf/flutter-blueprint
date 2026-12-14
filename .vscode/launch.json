@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Flutter Blueprint (Dev)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "preLaunchTask": "ensure-env-configs",
+      "args": [
+        "--flavor",
+        "dev",
+        "--dart-define-from-file=.config/dev.json"
+      ]
+    },
+    {
+      "name": "Flutter Blueprint (Staging)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_staging.dart",
+      "preLaunchTask": "ensure-env-configs",
+      "args": [
+        "--flavor",
+        "staging",
+        "--dart-define-from-file=.config/staging.json"
+      ]
+    },
+    {
+      "name": "Flutter Blueprint (Prod)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_prod.dart",
+      "preLaunchTask": "ensure-env-configs",
+      "args": [
+        "--flavor",
+        "prod",
+        "--dart-define-from-file=.config/prod.json"
+      ]
+    }
+  ]
+}

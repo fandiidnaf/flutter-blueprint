@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appTitle": "Flutter Blueprint",
+  "@appTitle": {
+    "description": "Application title"
+  }
+}
