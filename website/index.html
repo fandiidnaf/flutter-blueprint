@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>flutter-blueprint — Engineering Reference &amp; Template Guide</title>
+  <meta name="description" content="End-to-end engineering documentation for flutter-blueprint: Lean 3-Layer Clean Architecture, Material 3 tokens, 11 custom app_lints rules, multi-flavor workflow, and AI skill lifecycle.">
+  <meta name="theme-color" content="#2B44B3">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="masthead" role="banner">
+    <div class="masthead-inner">
+      <a class="brand" href="#top" aria-label="flutter-blueprint home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="12" height="12" rx="2" />
+            <path d="M5.5 6h5M5.5 8.5h3.5M5.5 11h2" />
+          </svg>
+        </span>
+        <span>flutter-blueprint</span>
+      </a>
+
+      <div class="masthead-meta" aria-live="polite">
+        <span id="masthead-active-section" class="masthead-section-label">00 Overview</span>
+      </div>
+
+      <div class="masthead-actions">
+        <button id="mobile-nav-btn" class="btn-ghost mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="shoulder-rail">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />
+          </svg>
+          <span>Index</span>
+        </button>
+
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Toggle color theme" aria-pressed="false" title="Toggle color theme">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z" />
+          </svg>
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+            <circle cx="8" cy="8" r="3" />
+            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" />
+          </svg>
+        </button>
+
+        <a class="btn-ghost" href="https://github.com/fandiidnaf/flutter-blueprint" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 1.5a6.5 6.5 0 0 0-2.05 12.67c.33.06.45-.14.45-.31v-1.1c-1.82.4-2.2-.88-2.2-.88-.3-.75-.73-.95-.73-.95-.6-.4.04-.4.04-.4.66.05 1.01.68 1.01.68.59 1.01 1.54.72 1.92.55.06-.43.23-.72.42-.88-1.45-.17-2.98-.73-2.98-3.23 0-.71.25-1.3.68-1.76-.07-.17-.3-.83.06-1.73 0 0 .56-.18 1.82.67a6.3 6.3 0 0 1 3.3 0c1.26-.85 1.82-.67 1.82-.67.36.9.13 1.56.06 1.73.43.46.68 1.05.68 1.76 0 2.51-1.53 3.06-2.99 3.22.24.2.45.6.45 1.22v1.81c0 .17.12.38.45.31A6.5 6.5 0 0 0 8 1.5Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+    <div class="guide-track" aria-hidden="true">
+      <div id="guide-fill" class="guide-fill"></div>
+    </div>
+  </header>
+
+  <div id="top" class="folio-shell">
+    <aside id="shoulder-rail" class="shoulder-rail" aria-label="Documentation index">
+      <p class="rail-caption">Contents</p>
+      <nav aria-label="Section navigation">
+        <ul class="rail-nav">
+          <li><a class="rail-link is-active" href="#overview" data-section="overview"><span class="rail-num">00</span><span>Quick Start &amp; Stack</span></a></li>
+          <li><a class="rail-link" href="#structure" data-section="structure"><span class="rail-num">01</span><span>Repository Structure</span></a></li>
+          <li><a class="rail-link" href="#architecture" data-section="architecture"><span class="rail-num">02</span><span>Clean Architecture</span></a></li>
+          <li><a class="rail-link" href="#design-system" data-section="design-system"><span class="rail-num">03</span><span>Material 3 &amp; Tokens</span></a></li>
+          <li><a class="rail-link" href="#lints" data-section="lints"><span class="rail-num">04</span><span>Custom Guardrails</span></a></li>
+          <li><a class="rail-link" href="#workflows" data-section="workflows"><span class="rail-num">05</span><span>Flavors, Testing &amp; CI</span></a></li>
+          <li><a class="rail-link" href="#ai-lifecycle" data-section="ai-lifecycle"><span class="rail-num">06</span><span>AI Skills &amp; Template Sync</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="rail-meta">
+        <div class="rail-meta-row"><span>Flutter SDK</span><strong>3.50.1</strong></div>
+        <div class="rail-meta-row"><span>Dart SDK</span><strong>3.14.0</strong></div>
+        <div class="rail-meta-row"><span>Custom Lints</span><strong>11 rules</strong></div>
+        <div class="rail-meta-row"><span>Test Suite</span><strong>42 + 13</strong></div>
+        <div class="rail-meta-row"><span>License</span><strong>MIT</strong></div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="folio-main">
+      <section id="overview" class="hero" data-section-title="00 Quick Start &amp; Stack">
+        <div class="prose-col">
+          <div class="hero-badges">
+            <span class="spec-pill">GitHub Template</span>
+            <span class="spec-pill">FVM 3.50.1 / Dart 3.14.0</span>
+            <span class="spec-pill">Zero Runtime Codegen</span>
+          </div>
+
+          <h1>A production-hardened Flutter template built for clarity from day one.</h1>
+
+          <p class="hero-lead">
+            <code>flutter-blueprint</code> packages a Lean 3-Layer Clean Architecture, Material 3 design tokens, 11 custom Dart analyzer guardrails, multi-flavor Android/iOS builds, and portable AI engineering skills into a single reusable starting point.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://github.com/fandiidnaf/flutter-blueprint/generate" target="_blank" rel="noopener noreferrer">
+              <span>Use this template</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+              </svg>
+            </a>
+            <a class="btn-ghost" href="#structure">Explore repository map</a>
+          </div>
+        </div>
+
+        <div class="plate">
+          <div class="plate-head">
+            <span class="plate-title">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m4.5 5.5 3 2.5-3 2.5M8.5 10.5h3" />
+                <rect x="1.5" y="2.5" width="13" height="11" rx="2" />
+              </svg>
+              <span>Bootstrap &amp; Verify (zsh / FVM)</span>
+            </span>
+            <button id="copy-quickstart-btn" class="copy-btn" type="button" data-copy-target="quickstart-code">
+              Copy commands
+            </button>
+          </div>
+          <div class="plate-body command-plate">
+            <pre><code id="quickstart-code">git clone git@github.com:fandiidnaf/flutter-blueprint.git my_app
+cd my_app &amp;&amp; ./init.zsh
+./tool/run.sh dev
+fvm flutter analyze &amp;&amp; fvm flutter test
+cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code></pre>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <div class="callout">
+            <svg class="callout-icon" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" />
+              <path d="M8 7.2v4.1M8 4.8h.01" />
+            </svg>
+            <p>
+              <strong>Explicit over magical:</strong> code generation is intentionally limited to assets (<code>flutter_gen_runner</code>) and localization (<code>flutter gen-l10n</code>). State management, DI, routing, and DTO parsing remain plain, readable Dart (<code>bloc</code>, <code>get_it</code>, <code>go_router</code>, and <code>JsonParser</code>).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Repository Structure Explorer -->
+      <section id="structure" class="doc-section" data-section-title="01 Repository Structure">
+        <div class="prose-col">
+          <div class="section-heading">
+            <span class="section-index">01</span>
+            <h2>Repository Structure Explorer</h2>
+          </div>
+          <p>
+            Every top-level folder separates app runtime code, internal design-system tokens, compiler-enforced lints, architecture documentation, and reusable AI skills. Select any directory below to inspect its exact contents and responsibilities.
+          </p>
+        </div>
+
+        <div class="plate">
+          <div class="plate-head">
+            <span class="plate-title">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.3 1.5h4.7A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5V4.5Z" />
+              </svg>
+              <span>Workspace Tree — flutter-blueprint/</span>
+            </span>
+            <span class="spec-pill">7 key directories</span>
+          </div>
+          <div class="explorer-split">
+            <div id="repo-tree" class="tree-pane" role="listbox" aria-label="Repository directories"></div>
+            <div id="repo-detail" class="detail-pane" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Clean Architecture & Data Flow -->
+      <section id="architecture" class="doc-section" data-section-title="02 Clean Architecture">
+        <div class="prose-col">
+          <div class="section-heading">
+            <span class="section-index">02</span>
+            <h2>Lean 3-Layer Clean Architecture</h2>
+          </div>
+          <p>
+            Each business capability lives inside <code>lib/features/&lt;feature&gt;/</code> using three pragmatic layers rather than verbose use-case wrappers. Dependency direction flows inward only, and cross-feature imports are blocked by <code>architecture_imports</code>.
+          </p>
+        </div>
+
+        <div class="plate">
+          <div class="plate-head">
+            <span class="plate-title">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2.5" width="12" height="3" rx="1" />
+                <rect x="2" y="6.5" width="12" height="3" rx="1" />
+                <rect x="2" y="10.5" width="12" height="3" rx="1" />
+              </svg>
+              <span>Layer Boundaries &amp; Request Flow</span>
+            </span>
+            <span class="spec-pill">ADR-0001</span>
+          </div>
+          <div class="plate-body">
+            <div class="arch-layers">
+              <div class="arch-layer">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-name">1. Presentation Layer</span>
+                  <span class="arch-layer-rule">lib/features/&lt;f&gt;/presentation/</span>
+                </div>
+                <p>
+                  Pages, thin components (<code>_HeaderSection</code>), and <code>Cubit</code> / <code>Bloc</code> with sealed UI states (<code>Initial</code>, <code>Loading</code>, <code>Loaded</code>, <code>Error</code>). Consumes <code>AppTheme</code> tokens and localized strings only. Never imports <code>data/</code>.
+                </p>
+              </div>
+
+              <div class="arch-arrow">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3v10M4.5 9.5 8 13l3.5-3.5" />
+                </svg>
+                <span>Depends solely on Domain entities &amp; repository interfaces</span>
+              </div>
+
+              <div class="arch-layer">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-name">2. Domain Layer</span>
+                  <span class="arch-layer-rule">lib/features/&lt;f&gt;/domain/</span>
+                </div>
+                <p>
+                  Pure Dart entities (<code>Equatable</code>) and abstract <code>I*Repository</code> contracts returning <code>Future&lt;Either&lt;AppFailure, T&gt;&gt;</code> via <code>dart_either</code>. Zero Flutter, Dio, or concrete JSON dependency.
+                </p>
+              </div>
+
+              <div class="arch-arrow">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3v10M4.5 9.5 8 13l3.5-3.5" />
+                </svg>
+                <span>Implemented outward by Data repositories registered in get_it</span>
+              </div>
+
+              <div class="arch-layer">
+                <div class="arch-layer-head">
+                  <span class="arch-layer-name">3. Data Layer</span>
+                  <span class="arch-layer-rule">lib/features/&lt;f&gt;/data/</span>
+                </div>
+                <p>
+                  Remote/local datasources using <code>ApiClient</code> (<code>Dio</code> with <code>BaseUrl</code>, <code>AuthHeader</code>, <code>SessionError</code>, and <code>SafeLogging</code> interceptors), fault-tolerant DTOs backed by <code>JsonParser</code>, and <code>safeRepositoryCall</code> exception mapping.
+                </p>
+              </div>
+            </div>
+
+            <div class="pipeline-strip" aria-label="Runtime data pipeline">
+              <span class="pipeline-step">UI Widget</span>
+              <span aria-hidden="true">-&gt;</span>
+              <span class="pipeline-step">Cubit.load()</span>
+              <span aria-hidden="true">-&gt;</span>
+              <span class="pipeline-step">IRepository</span>
+              <span aria-hidden="true">-&gt;</span>
+              <span class="pipeline-step">safeRepositoryCall</span>
+              <span aria-hidden="true">-&gt;</span>
+              <span class="pipeline-step">ApiClient (Dio)</span>
+              <span aria-hidden="true">-&gt;</span>
+              <span class="pipeline-step">JsonParser DTO</span>
+              <span aria-hidden="true">-&gt;</span>
+              <span class="pipeline-step">Either&lt;AppFailure, Entity&gt;</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <h3>Resilient DTO Parsing with JsonParser</h3>
+          <p>
+            Instead of brittle generated <code>fromJson</code> casts that crash on backend type drift (for example string <code>"42"</code> vs integer <code>42</code>), models normalize every field through <code>lib/core/utils/json_parser.dart</code>:
+          </p>
+          <pre><code>factory ExampleItemModel.fromJson(Map&lt;String, dynamic&gt; json) {
+  return ExampleItemModel(
+    id: JsonParser.toStringValue(json['id']),
+    title: JsonParser.toStringValue(json['title'], defaultValue: 'Untitled'),
+    count: JsonParser.toInt(json['count']),
+    isActive: JsonParser.toBool(json['is_active']),
+  );
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- Section 3: Material 3 Design System & Tokens -->
+      <section id="design-system" class="doc-section" data-section-title="03 Material 3 &amp; Tokens">
+        <div class="prose-col">
+          <div class="section-heading">
+            <span class="section-index">03</span>
+            <h2>Material 3 Design System &amp; Tokens</h2>
+          </div>
+          <p>
+            UI components never hardcode raw <code>Color</code> literals, ad-hoc padding, border radii, or durations. Every surface reads <code>context.colorScheme</code>, <code>context.textTheme</code>, <code>context.extendedColors</code>, <code>AppSpacing</code>, <code>AppRadius</code>, and <code>AppMotion</code>.
+          </p>
+        </div>
+
+        <div class="plate">
+          <div class="plate-head specimen-toolbar">
+            <span class="plate-title">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6.5" cy="6.5" r="4" />
+                <circle cx="10.5" cy="9.5" r="4" />
+              </svg>
+              <span>AppTheme &amp; AppExtendedColors Specimen</span>
+            </span>
+            <div class="filter-tabs" role="group" aria-label="Specimen theme mode">
+              <button class="filter-tab is-active" type="button" data-specimen-mode="light">Light Mode</button>
+              <button class="filter-tab" type="button" data-specimen-mode="dark">Dark Mode</button>
+            </div>
+          </div>
+          <div class="data-table-wrap">
+            <table class="swatch-table">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Preview &amp; Hex</th>
+                  <th>Usage Contract</th>
+                </tr>
+              </thead>
+              <tbody id="swatch-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col-plates">
+          <div class="plate">
+            <div class="plate-head">
+              <span class="plate-title">AppSpacing (8dp grid)</span>
+            </div>
+            <div class="plate-body scale-list">
+              <div class="scale-row"><code>xs</code><span>4dp</span><div class="scale-bar" style="width: 12px;"></div></div>
+              <div class="scale-row"><code>sm</code><span>8dp</span><div class="scale-bar" style="width: 24px;"></div></div>
+              <div class="scale-row"><code>md</code><span>16dp</span><div class="scale-bar" style="width: 48px;"></div></div>
+              <div class="scale-row"><code>lg</code><span>24dp</span><div class="scale-bar" style="width: 72px;"></div></div>
+              <div class="scale-row"><code>xl</code><span>32dp</span><div class="scale-bar" style="width: 96px;"></div></div>
+              <div class="scale-row"><code>xxl</code><span>48dp</span><div class="scale-bar" style="width: 144px;"></div></div>
+            </div>
+          </div>
+
+          <div class="plate">
+            <div class="plate-head">
+              <span class="plate-title">AppRadius &amp; AppMotion</span>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <tbody>
+                  <tr><td><code>AppRadius.sm / md / lg</code></td><td><code>8dp / 12dp / 16dp</code></td></tr>
+                  <tr><td><code>AppRadius.xl / pill</code></td><td><code>24dp / 999dp</code></td></tr>
+                  <tr><td><code>AppMotion.fast / standard</code></td><td><code>150ms / 250ms</code></td></tr>
+                  <tr><td><code>AppMotion.emphasized</code></td><td><code>350ms (Curves.easeOutCubic)</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <h3>Accessibility &amp; Responsive Breakpoints</h3>
+          <ul>
+            <li><strong>4.5:1 Contrast Floor:</strong> Validated automatically in widget tests via Flutter's <code>textContrastGuideline</code> (normal text &gt;= 4.5:1, large text &gt;= 3:1), including gradient headers.</li>
+            <li><strong>48x48dp Touch Targets:</strong> Interactive buttons, steppers, and nav controls maintain minimum hit areas validated by <code>androidTapTargetGuideline</code>.</li>
+            <li><strong>Adaptive Navigation:</strong> <code>MainShellPage</code> switches cleanly from a 3-tab <code>AppBottomNavigationBar</code> (&lt; 600dp) to collapsed <code>AppNavigationRail</code> (600-839dp) and extended rail (&gt;= 840dp).</li>
+            <li><strong>200% Text Scale &amp; RTL:</strong> Pages avoid fixed heights on text containers and use <code>EdgeInsetsDirectional</code> / <code>AppOverflowTooltip</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 4: Custom Guardrails (packages/app_lints) -->
+      <section id="lints" class="doc-section" data-section-title="04 Custom Guardrails">
+        <div class="prose-col">
+          <div class="section-heading">
+            <span class="section-index">04</span>
+            <h2>Custom Guardrails (<code>packages/app_lints</code>)</h2>
+          </div>
+          <p>
+            Architecture and design-system conventions are not left to code review memory. An integrated Dart analyzer plugin enforces <strong>11 custom rules</strong> (6 build-breaking <code>ERROR</code> rules and 5 <code>WARNING</code> rules) locally and in CI, backed by 13 dedicated rule unit tests.
+          </p>
+        </div>
+
+        <div class="plate">
+          <div class="plate-head specimen-toolbar">
+            <span class="plate-title">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 1.8 13.2 4v4.1c0 3-2.2 5.4-5.2 6.1-3-.7-5.2-3.1-5.2-6.1V4L8 1.8Z" />
+                <path d="m5.8 8.2 1.5 1.5 3-3.2" />
+              </svg>
+              <span>Interactive Lint Rule Inspector</span>
+            </span>
+            <div id="lint-filter-tabs" class="filter-tabs" role="tablist" aria-label="Filter lint rules by severity">
+              <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All (11)</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ERROR">ERROR (6)</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="WARNING">WARNING (5)</button>
+            </div>
+          </div>
+
+          <div class="lints-split">
+            <div id="lint-list" class="lint-list" role="listbox" aria-label="app_lints rules"></div>
+            <div id="lint-detail" class="lint-detail" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Multi-Flavor, Testing & CI -->
+      <section id="workflows" class="doc-section" data-section-title="05 Flavors, Testing &amp; CI">
+        <div class="prose-col">
+          <div class="section-heading">
+            <span class="section-index">05</span>
+            <h2>Multi-Flavor Builds, Testing &amp; CI</h2>
+          </div>
+          <p>
+            Separate flavors isolate bundle identifiers, app display names, and runtime <code>--dart-define-from-file=.config/&lt;flavor&gt;.json</code> secrets across local development, internal QA, and store releases.
+          </p>
+        </div>
+
+        <div class="plate">
+          <div class="plate-head">
+            <span class="plate-title">Flavor Configuration Matrix</span>
+            <span class="spec-pill">./tool/run.sh</span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Flavor</th>
+                  <th>Entrypoint</th>
+                  <th>Application ID Suffix</th>
+                  <th>Environment Config</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Flavor"><code>dev</code></td>
+                  <td data-label="Entrypoint"><code>lib/main_dev.dart</code></td>
+                  <td data-label="Application ID"><code>dev.blueprint.app.flutter_blueprint.dev</code></td>
+                  <td data-label="Config"><code>.config/dev.json</code></td>
+                </tr>
+                <tr>
+                  <td data-label="Flavor"><code>staging</code></td>
+                  <td data-label="Entrypoint"><code>lib/main_staging.dart</code></td>
+                  <td data-label="Application ID"><code>dev.blueprint.app.flutter_blueprint.staging</code></td>
+                  <td data-label="Config"><code>.config/staging.json</code></td>
+                </tr>
+                <tr>
+                  <td data-label="Flavor"><code>prod</code></td>
+                  <td data-label="Entrypoint"><code>lib/main_prod.dart</code></td>
+                  <td data-label="Application ID"><code>dev.blueprint.app.flutter_blueprint</code></td>
+                  <td data-label="Config"><code>.config/prod.json</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="plate">
+          <div class="plate-head">
+            <span class="plate-title">Verification &amp; GitHub Actions Gates</span>
+            <span class="spec-pill">CI + Pages Workflows</span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Check</th>
+                  <th>Command</th>
+                  <th>Coverage Scope</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Check">Custom lint plugin</td>
+                  <td data-label="Command"><code>cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code></td>
+                  <td data-label="Coverage Scope">13 unit tests across all 11 analyzer rules</td>
+                </tr>
+                <tr>
+                  <td data-label="Check">Root static analysis</td>
+                  <td data-label="Command"><code>fvm flutter analyze</code></td>
+                  <td data-label="Coverage Scope"><code>flutter_lints</code> + strict types + all 11 <code>app_lints</code> rules</td>
+                </tr>
+                <tr>
+                  <td data-label="Check">App test pyramid</td>
+                  <td data-label="Command"><code>fvm flutter test</code></td>
+                  <td data-label="Coverage Scope">42 unit, widget, accessibility contrast/tap-target, and DI boot tests</td>
+                </tr>
+                <tr>
+                  <td data-label="Check">Localization &amp; Assets</td>
+                  <td data-label="Command"><code>fvm flutter gen-l10n &amp;&amp; fvm dart run build_runner build</code></td>
+                  <td data-label="Coverage Scope">Deterministic ARB classes + strongly typed asset references</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: AI Agent Lifecycle & Template Sync -->
+      <section id="ai-lifecycle" class="doc-section" data-section-title="06 AI Skills &amp; Template Sync">
+        <div class="prose-col">
+          <div class="section-heading">
+            <span class="section-index">06</span>
+            <h2>AI Agent Lifecycle &amp; Template Sync</h2>
+          </div>
+          <p>
+            Beyond runtime Flutter code, <code>flutter-blueprint</code> ships <code>AGENTS.md</code> and six general engineering skills under <code>.agent/skills/</code> so human engineers and coding agents share identical architectural guardrails.
+          </p>
+        </div>
+
+        <div class="plate">
+          <div class="plate-head">
+            <span class="plate-title">Portable Skills (.agent/skills/)</span>
+            <span class="spec-pill">6 general skills</span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Skill</th>
+                  <th>When It Activates</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Skill"><code>clean-arch-feature</code></td>
+                  <td data-label="When It Activates">Scaffolding or refactoring a vertical feature across <code>domain/</code>, <code>data/</code>, <code>presentation/</code>, and <code>get_it</code> wiring.</td>
+                </tr>
+                <tr>
+                  <td data-label="Skill"><code>conventional-commit</code></td>
+                  <td data-label="When It Activates">Structuring atomic Git commits per logical layer or fix following Conventional Commits.</td>
+                </tr>
+                <tr>
+                  <td data-label="Skill"><code>figma-slicing</code></td>
+                  <td data-label="When It Activates">Translating UI frames into M3 widgets mapped strictly to <code>AppTheme</code>, <code>AppSpacing</code>, and existing core components.</td>
+                </tr>
+                <tr>
+                  <td data-label="Skill"><code>flutter-docs-lookup</code></td>
+                  <td data-label="When It Activates">Inspecting exact dependency APIs in <code>.dart_tool/package_config.json</code> and <code>~/.pub-cache</code> instead of guessing.</td>
+                </tr>
+                <tr>
+                  <td data-label="Skill"><code>pubspec-upgrade</code></td>
+                  <td data-label="When It Activates">Safely checking <code>fvm flutter pub outdated</code> and resolving breaking API shifts with analyzer + tests.</td>
+                </tr>
+                <tr>
+                  <td data-label="Skill"><code>template-sync</code></td>
+                  <td data-label="When It Activates">Backporting hardened patterns, widgets, or lint rules from production apps into <code>flutter-blueprint</code> without leaking product business logic.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <h3>Starting a New Product from This Template</h3>
+          <ol>
+            <li>Click <strong>Use this template</strong> on GitHub or clone the repository and run <code>./init.zsh</code> to replace identifiers, bundle suffixes, and local environment config files.</li>
+            <li>Read <a href="https://github.com/fandiidnaf/flutter-blueprint/blob/main/docs/engineering/new-project-checklist.md" target="_blank" rel="noopener noreferrer">docs/engineering/new-project-checklist.md</a> before deleting or replacing <code>lib/features/example/</code>.</li>
+            <li>When a downstream project improves a core utility, M3 widget, or lint rule, invoke the <code>template-sync</code> checklist to upstream the generalized improvement cleanly.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="folio-footer" role="contentinfo">
+    <span>flutter-blueprint — MIT License</span>
+    <div class="footer-links">
+      <a href="https://github.com/fandiidnaf/flutter-blueprint" target="_blank" rel="noopener noreferrer">Repository</a>
+      <a href="https://github.com/fandiidnaf/flutter-blueprint/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>
+      <a href="https://github.com/fandiidnaf/flutter-blueprint/tree/main/docs/engineering" target="_blank" rel="noopener noreferrer">Engineering Docs</a>
+      <a href="https://github.com/fandiidnaf/flutter-blueprint/tree/main/ADR" target="_blank" rel="noopener noreferrer">ADRs</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
