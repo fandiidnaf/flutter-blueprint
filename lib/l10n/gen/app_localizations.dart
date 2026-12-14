@@ -98,11 +98,239 @@ abstract class AppLocalizations {
     Locale('id'),
   ];
 
-  /// Application title
+  /// Primary application title
   ///
   /// In en, this message translates to:
   /// **'Flutter Blueprint'**
   String get appTitle;
+
+  /// Retry button label
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// Close button label
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// Save action label
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// Reset action label
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get commonReset;
+
+  /// Friendly error view heading
+  ///
+  /// In en, this message translates to:
+  /// **'Something needs attention'**
+  String get errorTitleFriendly;
+
+  /// Short reference code label for support
+  ///
+  /// In en, this message translates to:
+  /// **'Code: {code}'**
+  String errorCodeLabel({required String code});
+
+  /// Friendly network connectivity error message
+  ///
+  /// In en, this message translates to:
+  /// **'Internet connection seems unstable. Please check your network and try again.'**
+  String get errorNetwork;
+
+  /// Friendly request timeout error message
+  ///
+  /// In en, this message translates to:
+  /// **'The server took too long to respond. Please try again in a moment.'**
+  String get errorTimeout;
+
+  /// Friendly unauthorized session error message
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again to continue.'**
+  String get errorUnauthorized;
+
+  /// Friendly server error message
+  ///
+  /// In en, this message translates to:
+  /// **'Our server is currently busy. Please try again shortly.'**
+  String get errorServer;
+
+  /// Friendly schema/parse mismatch error message
+  ///
+  /// In en, this message translates to:
+  /// **'Server data format could not be read properly. Please try again or contact support if this persists.'**
+  String get errorDataFormat;
+
+  /// Friendly fallback unexpected error message
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t complete this request right now. Please try again.'**
+  String get errorUnexpected;
+
+  /// Home shell tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Architecture example shell tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Architecture'**
+  String get navExample;
+
+  /// Settings shell tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// Layout showcase header title
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter Blueprint'**
+  String get homeHeroTitle;
+
+  /// Active environment label on showcase header
+  ///
+  /// In en, this message translates to:
+  /// **'Environment: {env}'**
+  String homeHeroSubtitle({required String env});
+
+  /// Segmented tab label for UI components showcase
+  ///
+  /// In en, this message translates to:
+  /// **'Showcase'**
+  String get homeSegmentShowcase;
+
+  /// Segmented tab label for layout structure guide
+  ///
+  /// In en, this message translates to:
+  /// **'Layout Guide'**
+  String get homeSegmentLayout;
+
+  /// Search input placeholder in home showcase
+  ///
+  /// In en, this message translates to:
+  /// **'Search components or tokens...'**
+  String get homeSearchHint;
+
+  /// Label above animated counter showcase
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive Counter'**
+  String get homeCounterLabel;
+
+  /// Label above quantity stepper showcase
+  ///
+  /// In en, this message translates to:
+  /// **'Sample Stepper'**
+  String get homeQuantityLabel;
+
+  /// Sample long text for AppOverflowTooltip showcase
+  ///
+  /// In en, this message translates to:
+  /// **'This is a deliberately long label demonstrating AppOverflowTooltip hover and long-press truncation fallback.'**
+  String get homeOverflowSample;
+
+  /// Sticky bottom bar CTA button label
+  ///
+  /// In en, this message translates to:
+  /// **'Open Architecture Demo'**
+  String get homeStickyCta;
+
+  /// Heading for layout reference tab
+  ///
+  /// In en, this message translates to:
+  /// **'Edge-to-Edge & Adaptive Structure'**
+  String get homeLayoutSectionTitle;
+
+  /// Explanation of layout conventions in blueprint
+  ///
+  /// In en, this message translates to:
+  /// **'Background gradients bleed edge-to-edge behind system bars while content respects inner SafeArea, AppBreakpoints.readableMaxWidth, and adaptive NavigationBar / NavigationRail.'**
+  String get homeLayoutSectionBody;
+
+  /// Title of the Clean Architecture example page
+  ///
+  /// In en, this message translates to:
+  /// **'Architecture Demo'**
+  String get examplePageTitle;
+
+  /// Trigger sample data load
+  ///
+  /// In en, this message translates to:
+  /// **'Load Sample Data'**
+  String get exampleLoadSuccess;
+
+  /// Trigger friendly API error state
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate API Error'**
+  String get exampleLoadError;
+
+  /// Trigger DATA_FORMAT schema mismatch error
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate Schema Drift'**
+  String get exampleSimulateSchemaError;
+
+  /// Trigger AppErrorView SnackBar
+  ///
+  /// In en, this message translates to:
+  /// **'Test Error SnackBar'**
+  String get exampleShowSnackBar;
+
+  /// Initial empty state hint on example page
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an action above to preview Cubit, Repository, and friendly Error UI.'**
+  String get exampleEmptyHint;
+
+  /// Formatted example item price
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String exampleItemValue({required String value});
+
+  /// Settings tab heading
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance & Locale'**
+  String get settingsTitle;
+
+  /// Toggle Light/Dark theme button label
+  ///
+  /// In en, this message translates to:
+  /// **'Switch Theme'**
+  String get settingsThemeToggle;
+
+  /// Toggle English/Indonesian language button label
+  ///
+  /// In en, this message translates to:
+  /// **'Switch Language'**
+  String get settingsLocaleToggle;
+
+  /// Placeholder description for settings tab
+  ///
+  /// In en, this message translates to:
+  /// **'{tab} utilities and preferences live here.'**
+  String settingsPlaceholderSubtitle({required String tab});
+
+  /// Button label inside settings placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Showcase'**
+  String get settingsOpenShowcase;
 }
 
 class _AppLocalizationsDelegate

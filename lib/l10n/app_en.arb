@@ -2,6 +2,178 @@
   "@@locale": "en",
   "appTitle": "Flutter Blueprint",
   "@appTitle": {
-    "description": "Application title"
+    "description": "Primary application title"
+  },
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "Retry button label"
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Close button label"
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Save action label"
+  },
+  "commonReset": "Reset",
+  "@commonReset": {
+    "description": "Reset action label"
+  },
+  "errorTitleFriendly": "Something needs attention",
+  "@errorTitleFriendly": {
+    "description": "Friendly error view heading"
+  },
+  "errorCodeLabel": "Code: {code}",
+  "@errorCodeLabel": {
+    "description": "Short reference code label for support",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNetwork": "Internet connection seems unstable. Please check your network and try again.",
+  "@errorNetwork": {
+    "description": "Friendly network connectivity error message"
+  },
+  "errorTimeout": "The server took too long to respond. Please try again in a moment.",
+  "@errorTimeout": {
+    "description": "Friendly request timeout error message"
+  },
+  "errorUnauthorized": "Your session has expired. Please sign in again to continue.",
+  "@errorUnauthorized": {
+    "description": "Friendly unauthorized session error message"
+  },
+  "errorServer": "Our server is currently busy. Please try again shortly.",
+  "@errorServer": {
+    "description": "Friendly server error message"
+  },
+  "errorDataFormat": "Server data format could not be read properly. Please try again or contact support if this persists.",
+  "@errorDataFormat": {
+    "description": "Friendly schema/parse mismatch error message"
+  },
+  "errorUnexpected": "We couldn't complete this request right now. Please try again.",
+  "@errorUnexpected": {
+    "description": "Friendly fallback unexpected error message"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Home shell tab label"
+  },
+  "navExample": "Architecture",
+  "@navExample": {
+    "description": "Architecture example shell tab label"
+  },
+  "navSettings": "Settings",
+  "@navSettings": {
+    "description": "Settings shell tab label"
+  },
+  "homeHeroTitle": "Flutter Blueprint",
+  "@homeHeroTitle": {
+    "description": "Layout showcase header title"
+  },
+  "homeHeroSubtitle": "Environment: {env}",
+  "@homeHeroSubtitle": {
+    "description": "Active environment label on showcase header",
+    "placeholders": {
+      "env": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSegmentShowcase": "Showcase",
+  "@homeSegmentShowcase": {
+    "description": "Segmented tab label for UI components showcase"
+  },
+  "homeSegmentLayout": "Layout Guide",
+  "@homeSegmentLayout": {
+    "description": "Segmented tab label for layout structure guide"
+  },
+  "homeSearchHint": "Search components or tokens...",
+  "@homeSearchHint": {
+    "description": "Search input placeholder in home showcase"
+  },
+  "homeCounterLabel": "Interactive Counter",
+  "@homeCounterLabel": {
+    "description": "Label above animated counter showcase"
+  },
+  "homeQuantityLabel": "Sample Stepper",
+  "@homeQuantityLabel": {
+    "description": "Label above quantity stepper showcase"
+  },
+  "homeOverflowSample": "This is a deliberately long label demonstrating AppOverflowTooltip hover and long-press truncation fallback.",
+  "@homeOverflowSample": {
+    "description": "Sample long text for AppOverflowTooltip showcase"
+  },
+  "homeStickyCta": "Open Architecture Demo",
+  "@homeStickyCta": {
+    "description": "Sticky bottom bar CTA button label"
+  },
+  "homeLayoutSectionTitle": "Edge-to-Edge & Adaptive Structure",
+  "@homeLayoutSectionTitle": {
+    "description": "Heading for layout reference tab"
+  },
+  "homeLayoutSectionBody": "Background gradients bleed edge-to-edge behind system bars while content respects inner SafeArea, AppBreakpoints.readableMaxWidth, and adaptive NavigationBar / NavigationRail.",
+  "@homeLayoutSectionBody": {
+    "description": "Explanation of layout conventions in blueprint"
+  },
+  "examplePageTitle": "Architecture Demo",
+  "@examplePageTitle": {
+    "description": "Title of the Clean Architecture example page"
+  },
+  "exampleLoadSuccess": "Load Sample Data",
+  "@exampleLoadSuccess": {
+    "description": "Trigger sample data load"
+  },
+  "exampleLoadError": "Simulate API Error",
+  "@exampleLoadError": {
+    "description": "Trigger friendly API error state"
+  },
+  "exampleSimulateSchemaError": "Simulate Schema Drift",
+  "@exampleSimulateSchemaError": {
+    "description": "Trigger DATA_FORMAT schema mismatch error"
+  },
+  "exampleShowSnackBar": "Test Error SnackBar",
+  "@exampleShowSnackBar": {
+    "description": "Trigger AppErrorView SnackBar"
+  },
+  "exampleEmptyHint": "Tap an action above to preview Cubit, Repository, and friendly Error UI.",
+  "@exampleEmptyHint": {
+    "description": "Initial empty state hint on example page"
+  },
+  "exampleItemValue": "{value}",
+  "@exampleItemValue": {
+    "description": "Formatted example item price",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Appearance & Locale",
+  "@settingsTitle": {
+    "description": "Settings tab heading"
+  },
+  "settingsThemeToggle": "Switch Theme",
+  "@settingsThemeToggle": {
+    "description": "Toggle Light/Dark theme button label"
+  },
+  "settingsLocaleToggle": "Switch Language",
+  "@settingsLocaleToggle": {
+    "description": "Toggle English/Indonesian language button label"
+  },
+  "settingsPlaceholderSubtitle": "{tab} utilities and preferences live here.",
+  "@settingsPlaceholderSubtitle": {
+    "description": "Placeholder description for settings tab",
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsOpenShowcase": "Back to Showcase",
+  "@settingsOpenShowcase": {
+    "description": "Button label inside settings placeholder"
   }
 }

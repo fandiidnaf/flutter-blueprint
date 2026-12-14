@@ -11,4 +11,135 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appTitle => 'Flutter Blueprint';
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonReset => 'Reset';
+
+  @override
+  String get errorTitleFriendly => 'Something needs attention';
+
+  @override
+  String errorCodeLabel({required String code}) {
+    return 'Code: $code';
+  }
+
+  @override
+  String get errorNetwork =>
+      'Internet connection seems unstable. Please check your network and try again.';
+
+  @override
+  String get errorTimeout =>
+      'The server took too long to respond. Please try again in a moment.';
+
+  @override
+  String get errorUnauthorized =>
+      'Your session has expired. Please sign in again to continue.';
+
+  @override
+  String get errorServer =>
+      'Our server is currently busy. Please try again shortly.';
+
+  @override
+  String get errorDataFormat =>
+      'Server data format could not be read properly. Please try again or contact support if this persists.';
+
+  @override
+  String get errorUnexpected =>
+      'We couldn\'t complete this request right now. Please try again.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navExample => 'Architecture';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get homeHeroTitle => 'Flutter Blueprint';
+
+  @override
+  String homeHeroSubtitle({required String env}) {
+    return 'Environment: $env';
+  }
+
+  @override
+  String get homeSegmentShowcase => 'Showcase';
+
+  @override
+  String get homeSegmentLayout => 'Layout Guide';
+
+  @override
+  String get homeSearchHint => 'Search components or tokens...';
+
+  @override
+  String get homeCounterLabel => 'Interactive Counter';
+
+  @override
+  String get homeQuantityLabel => 'Sample Stepper';
+
+  @override
+  String get homeOverflowSample =>
+      'This is a deliberately long label demonstrating AppOverflowTooltip hover and long-press truncation fallback.';
+
+  @override
+  String get homeStickyCta => 'Open Architecture Demo';
+
+  @override
+  String get homeLayoutSectionTitle => 'Edge-to-Edge & Adaptive Structure';
+
+  @override
+  String get homeLayoutSectionBody =>
+      'Background gradients bleed edge-to-edge behind system bars while content respects inner SafeArea, AppBreakpoints.readableMaxWidth, and adaptive NavigationBar / NavigationRail.';
+
+  @override
+  String get examplePageTitle => 'Architecture Demo';
+
+  @override
+  String get exampleLoadSuccess => 'Load Sample Data';
+
+  @override
+  String get exampleLoadError => 'Simulate API Error';
+
+  @override
+  String get exampleSimulateSchemaError => 'Simulate Schema Drift';
+
+  @override
+  String get exampleShowSnackBar => 'Test Error SnackBar';
+
+  @override
+  String get exampleEmptyHint =>
+      'Tap an action above to preview Cubit, Repository, and friendly Error UI.';
+
+  @override
+  String exampleItemValue({required String value}) {
+    return '$value';
+  }
+
+  @override
+  String get settingsTitle => 'Appearance & Locale';
+
+  @override
+  String get settingsThemeToggle => 'Switch Theme';
+
+  @override
+  String get settingsLocaleToggle => 'Switch Language';
+
+  @override
+  String settingsPlaceholderSubtitle({required String tab}) {
+    return '$tab utilities and preferences live here.';
+  }
+
+  @override
+  String get settingsOpenShowcase => 'Back to Showcase';
 }
