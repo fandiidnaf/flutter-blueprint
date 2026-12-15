@@ -69,7 +69,8 @@
       summary: "Long-lived engineering handbooks and Architecture Decision Records explaining why tradeoffs were chosen instead of relying on chat history.",
       files: [
         { name: "AGENTS.md", desc: "Single source of truth for human developers and AI agents working inside the repo." },
-        { name: "docs/engineering/", desc: "architecture.md, coding-standards.md, testing-and-ci.md, release-and-flavors.md, new-project-checklist.md." },
+        { name: "docs/engineering/", desc: "architecture.md, design-system.md, rules.md, and testing.md." },
+        { name: "docs/operations/", desc: "new-project-checklist.md and template-sync.md." },
         { name: "ADR/", desc: "Numbered Architecture Decision Records documenting Clean Architecture, state, tokens, and zero-codegen rationale." }
       ]
     },

@@ -78,8 +78,10 @@
       </nav>
 
       <div class="rail-meta">
+        <div class="rail-meta-row"><span>Template</span><strong>v1.0.1</strong></div>
         <div class="rail-meta-row"><span>Flutter SDK</span><strong>3.50.1</strong></div>
         <div class="rail-meta-row"><span>Dart SDK</span><strong>3.14.0</strong></div>
+        <div class="rail-meta-row"><span>Android</span><strong>Gradle 9.9.4 / AGP 9.5.3</strong></div>
         <div class="rail-meta-row"><span>Custom Lints</span><strong>11 rules</strong></div>
         <div class="rail-meta-row"><span>Test Suite</span><strong>42 + 13</strong></div>
         <div class="rail-meta-row"><span>License</span><strong>MIT</strong></div>
@@ -90,8 +92,9 @@
       <section id="overview" class="hero" data-section-title="00 Quick Start &amp; Stack">
         <div class="prose-col">
           <div class="hero-badges">
-            <span class="spec-pill">GitHub Template</span>
+            <span class="spec-pill">GitHub Template v1.0.1</span>
             <span class="spec-pill">FVM 3.50.1 / Dart 3.14.0</span>
+            <span class="spec-pill">Gradle 9.9.4-all / AGP 9.5.3</span>
             <span class="spec-pill">Zero Runtime Codegen</span>
           </div>
 
@@ -141,7 +144,7 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
               <path d="M8 7.2v4.1M8 4.8h.01" />
             </svg>
             <p>
-              <strong>Explicit over magical:</strong> code generation is intentionally limited to assets (<code>flutter_gen_runner</code>) and localization (<code>flutter gen-l10n</code>). State management, DI, routing, and DTO parsing remain plain, readable Dart (<code>bloc</code>, <code>get_it</code>, <code>go_router</code>, and <code>JsonParser</code>).
+              <strong>Explicit over magical:</strong> code generation is intentionally limited to assets (<code>flutter_gen_runner ^5.15.1</code>) and localization (<code>flutter gen-l10n</code>). State management, DI, routing, UI tokens, and DTO parsing use latest stable plain Dart packages (<code>material_ui ^1.14.0</code>, <code>bloc ^9.2.3</code>, <code>flutter_bloc ^9.1.3</code>, <code>get_it ^9.3.0</code>, <code>go_router ^18.2.1</code>, <code>dio ^5.11.1</code>, and <code>JsonParser</code>).
             </p>
           </div>
         </div>
@@ -485,6 +488,11 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
                   <td data-label="Command"><code>fvm flutter gen-l10n &amp;&amp; fvm dart run build_runner build</code></td>
                   <td data-label="Coverage Scope">Deterministic ARB classes + strongly typed asset references</td>
                 </tr>
+                <tr>
+                  <td data-label="Check">Android toolchain</td>
+                  <td data-label="Command"><code>cd android &amp;&amp; ./gradlew tasks --group=build</code></td>
+                  <td data-label="Coverage Scope">Gradle <code>9.9.4-all</code> (<code>GHSA-586q-8676-p43g</code> patched), AGP <code>9.5.3</code>, <code>newDsl</code> &amp; <code>builtInKotlin</code></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -550,7 +558,7 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
           <h3>Starting a New Product from This Template</h3>
           <ol>
             <li>Click <strong>Use this template</strong> on GitHub or clone the repository and run <code>./init.zsh</code> to replace identifiers, bundle suffixes, and local environment config files.</li>
-            <li>Read <a href="https://github.com/fandiidnaf/flutter-blueprint/blob/main/docs/engineering/new-project-checklist.md" target="_blank" rel="noopener noreferrer">docs/engineering/new-project-checklist.md</a> before deleting or replacing <code>lib/features/example/</code>.</li>
+            <li>Read <a href="https://github.com/fandiidnaf/flutter-blueprint/blob/main/docs/operations/new-project-checklist.md" target="_blank" rel="noopener noreferrer">docs/operations/new-project-checklist.md</a> before deleting or replacing <code>lib/features/example/</code>.</li>
             <li>When a downstream project improves a core utility, M3 widget, or lint rule, invoke the <code>template-sync</code> checklist to upstream the generalized improvement cleanly.</li>
           </ol>
         </div>

@@ -2,6 +2,12 @@
 
 All notable template updates and generalizations synced into `flutter-blueprint` are documented here.
 
+## [1.0.1] - 2026-12-15
+
+### Security & Tooling
+- **Gradle 9.9.4-all (`GHSA-586q-8676-p43g`):** Upgraded Android Gradle wrapper to `9.9.4-all` with SHA-256 verification and updated Android Gradle Plugin to `9.5.3` with `android.newDsl=true` and `android.builtInKotlin=true` (matching `pesantrenqu-mpos-mobile-v2`).
+- **Template Sync & Dependencies:** Synced dependency constraints and lockfiles to latest compatible releases (`material_ui` `^1.14.0`, `go_router` `^18.2.1`, `flutter_svg` `^2.6.0`, `bloc` `^9.2.3`, `flutter_bloc` `^9.1.3`, `bloc_test` `^10.0.2`, `build_runner` `^2.17.1`, `flutter_gen_runner` `^5.15.1`), updated documentation website, and bumped package version to `1.0.1+1`.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added
