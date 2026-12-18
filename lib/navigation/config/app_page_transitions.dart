@@ -7,6 +7,31 @@ import 'package:material_ui/material_ui.dart';
 /// Automatically falls back to instant transitions when
 /// `MediaQuery.disableAnimationsOf(context)` is `true`.
 abstract final class AppPageTransitions {
+  /// Platform-adaptive transition for pushed detail/flow routes.
+  ///
+  /// Uses [MaterialPage] so `AppTheme`'s `PageTransitionsTheme` provides
+  /// interactive iOS/macOS Cupertino edge-swipe back + parallax and Android
+  /// predictive back, while honoring `PopScope` and OS reduced motion.
+  static MaterialPage<T> adaptive<T>({
+    required LocalKey key,
+    required Widget child,
+    String? name,
+    Object? arguments,
+    String? restorationId,
+    bool maintainState = true,
+    bool fullscreenDialog = false,
+  }) {
+    return MaterialPage<T>(
+      key: key,
+      name: name,
+      arguments: arguments,
+      restorationId: restorationId,
+      maintainState: maintainState,
+      fullscreenDialog: fullscreenDialog,
+      child: child,
+    );
+  }
+
   /// Subtle horizontal slide + fade transition for pushed detail/flow routes.
   static CustomTransitionPage<T> slideFade<T>({
     required LocalKey key,

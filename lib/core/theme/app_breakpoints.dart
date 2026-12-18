@@ -13,14 +13,16 @@ abstract final class AppBreakpoints {
   static const double readableMaxWidth = 600;
 
   /// Computes symmetric horizontal padding so scrollable `ListView` content
-  /// stays centered within [readableMaxWidth] on wide screens while keeping at
-  /// least [minPadding] on compact screens and full-width scroll hit-testing.
+  /// stays centered within [maxWidth] (defaulting to [readableMaxWidth]) on
+  /// wide screens while keeping at least [minPadding] on compact screens and
+  /// full-width scroll hit-testing.
   static double readableHorizontalPadding(
     double availableWidth, {
     double minPadding = 16,
+    double maxWidth = readableMaxWidth,
   }) {
     if (!availableWidth.isFinite) return minPadding;
-    final centered = (availableWidth - readableMaxWidth) / 2;
+    final centered = (availableWidth - maxWidth) / 2;
     return centered > minPadding ? centered : minPadding;
   }
 }

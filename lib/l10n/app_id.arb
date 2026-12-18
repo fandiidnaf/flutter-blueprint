@@ -5,6 +5,8 @@
   "commonClose": "Tutup",
   "commonSave": "Simpan",
   "commonReset": "Reset",
+  "commonSearchHint": "Cari...",
+  "commonSearchEmpty": "Tidak ada hasil yang cocok",
   "inputShowPasswordTooltip": "Tampilkan kata sandi",
   "inputHidePasswordTooltip": "Sembunyikan kata sandi",
   "errorTitleFriendly": "Ada kendala sebentar",

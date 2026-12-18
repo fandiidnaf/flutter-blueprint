@@ -20,6 +20,14 @@
   "@commonReset": {
     "description": "Reset action label"
   },
+  "commonSearchHint": "Search...",
+  "@commonSearchHint": {
+    "description": "Default search field hint"
+  },
+  "commonSearchEmpty": "No matching results",
+  "@commonSearchEmpty": {
+    "description": "Empty state text for searchable selection lists"
+  },
   "inputShowPasswordTooltip": "Show password",
   "@inputShowPasswordTooltip": {
     "description": "Tooltip to reveal obscured input text"

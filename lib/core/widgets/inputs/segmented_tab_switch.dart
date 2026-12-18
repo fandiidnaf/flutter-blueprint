@@ -1,6 +1,7 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_blueprint/core/extensions/build_context_ext.dart';
 import 'package:flutter_blueprint/core/extensions/text_style_ext.dart';
+import 'package:flutter_blueprint/core/logging/observers/app_user_action_tracker.dart';
 import 'package:flutter_blueprint/core/theme/app_motion.dart';
 import 'package:flutter_blueprint/core/theme/app_radius.dart';
 import 'package:flutter_blueprint/core/theme/app_spacing.dart';
@@ -61,7 +62,13 @@ class SegmentedTabSwitch<T> extends StatelessWidget {
                       extendedColors.gradientQuaternary,
                     ],
                     materialLocalizations: materialLocalizations,
-                    onTap: () => onChanged(options[i].value),
+                    onTap: () {
+                      AppUserActionTracker.trackTap(
+                        options[i].label,
+                        source: 'SegmentedTabSwitch',
+                      );
+                      onChanged(options[i].value);
+                    },
                   ),
                 ),
               ],

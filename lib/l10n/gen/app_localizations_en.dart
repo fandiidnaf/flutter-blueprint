@@ -25,6 +25,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonReset => 'Reset';
 
   @override
+  String get commonSearchHint => 'Search...';
+
+  @override
+  String get commonSearchEmpty => 'No matching results';
+
+  @override
   String get inputShowPasswordTooltip => 'Show password';
 
   @override

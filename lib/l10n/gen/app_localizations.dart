@@ -128,6 +128,18 @@ abstract class AppLocalizations {
   /// **'Reset'**
   String get commonReset;
 
+  /// Default search field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Search...'**
+  String get commonSearchHint;
+
+  /// Empty state text for searchable selection lists
+  ///
+  /// In en, this message translates to:
+  /// **'No matching results'**
+  String get commonSearchEmpty;
+
   /// Tooltip to reveal obscured input text
   ///
   /// In en, this message translates to:

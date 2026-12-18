@@ -1,7 +1,9 @@
 import 'package:flutter_blueprint/core/extensions/build_context_ext.dart';
+import 'package:flutter_blueprint/core/logging/observers/app_user_action_tracker.dart';
 import 'package:flutter_blueprint/core/theme/app_motion.dart';
 import 'package:flutter_blueprint/core/theme/app_radius.dart';
 import 'package:flutter_blueprint/core/theme/app_spacing.dart';
+import 'package:flutter_blueprint/core/widgets/buttons/app_adaptive_text.dart';
 import 'package:flutter_blueprint/core/widgets/motion/app_animated_press.dart';
 import 'package:flutter_blueprint/core/widgets/motion/app_animated_switcher.dart';
 import 'package:flutter_blueprint/core/widgets/widget_preview.dart';
@@ -247,6 +249,8 @@ class AppButton extends StatelessWidget {
     this.loadingLabel,
     this.expand = false,
     this.ensureMinTapTarget = false,
+    this.borderRadius,
+    this.contentPadding,
     this.semanticsLabel,
     super.key,
   }) : variant = AppButtonVariant.filled;
@@ -262,6 +266,8 @@ class AppButton extends StatelessWidget {
     this.loadingLabel,
     this.expand = false,
     this.ensureMinTapTarget = false,
+    this.borderRadius,
+    this.contentPadding,
     this.semanticsLabel,
     super.key,
   }) : variant = AppButtonVariant.outlined;
@@ -277,6 +283,8 @@ class AppButton extends StatelessWidget {
     this.loadingLabel,
     this.expand = false,
     this.ensureMinTapTarget = false,
+    this.borderRadius,
+    this.contentPadding,
     this.semanticsLabel,
     super.key,
   }) : variant = AppButtonVariant.tonal;
@@ -292,6 +300,8 @@ class AppButton extends StatelessWidget {
     this.loadingLabel,
     this.expand = false,
     this.ensureMinTapTarget = false,
+    this.borderRadius,
+    this.contentPadding,
     this.semanticsLabel,
     super.key,
   }) : variant = AppButtonVariant.text;
@@ -307,6 +317,8 @@ class AppButton extends StatelessWidget {
   final String? loadingLabel;
   final bool expand;
   final bool ensureMinTapTarget;
+  final BorderRadius? borderRadius;
+  final EdgeInsetsGeometry? contentPadding;
   final String? semanticsLabel;
 
   static const double _smallSpinnerSize = 14;
@@ -333,28 +345,56 @@ class AppButton extends StatelessWidget {
     final minWidth = expand
         ? double.infinity
         : (ensureMinTapTarget ? kMinInteractiveDimension : 0.0);
-    final padding = isSmall
-        ? const EdgeInsets.symmetric(
-            horizontal: AppSpacing.space150,
-            vertical: AppSpacing.space75,
+    final rawPadding =
+        contentPadding ??
+        (isSmall
+            ? const EdgeInsets.symmetric(
+                horizontal: AppSpacing.space150,
+                vertical: AppSpacing.space75,
+              )
+            : const EdgeInsets.symmetric(
+                horizontal: AppSpacing.space200,
+                vertical: AppSpacing.space100,
+              ));
+    // BoxDecoration paints its border inside the container box, adding
+    // 2 * borderWidth to total dimensions; subtract it from inner padding so
+    // outlined and filled buttons share identical outer size.
+    final resolvedEdgeInsets = rawPadding.resolve(Directionality.of(context));
+    final padding = colors.borderWidth > 0
+        ? EdgeInsets.fromLTRB(
+            (resolvedEdgeInsets.left - colors.borderWidth).clamp(
+              0.0,
+              double.infinity,
+            ),
+            (resolvedEdgeInsets.top - colors.borderWidth).clamp(
+              0.0,
+              double.infinity,
+            ),
+            (resolvedEdgeInsets.right - colors.borderWidth).clamp(
+              0.0,
+              double.infinity,
+            ),
+            (resolvedEdgeInsets.bottom - colors.borderWidth).clamp(
+              0.0,
+              double.infinity,
+            ),
           )
-        : const EdgeInsets.symmetric(
-            horizontal: AppSpacing.space200,
-            vertical: AppSpacing.space100,
-          );
+        : resolvedEdgeInsets;
+    final effectiveBorderRadius = borderRadius ?? AppRadius.smallBorder;
     final gap = isSmall ? AppSpacing.space50 : AppSpacing.space100;
     final iconSize = isSmall ? AppSpacing.space200 : AppSpacing.space250;
     final spinnerSize = isSmall ? _smallSpinnerSize : _mediumSpinnerSize;
     final baseTextStyle =
-        (isSmall ? context.textTheme.labelSmall : context.textTheme.titleSmall)
+        (isSmall ? context.textTheme.bodySmall : context.textTheme.titleSmall)
             ?.copyWith(color: colors.foreground);
     final fastDuration = AppMotion.resolveDuration(context, AppMotion.fast);
 
-    final labelText = Text(
+    final labelText = AppAdaptiveText(
       label,
       style: baseTextStyle,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
+      minReadableScale: 0.85,
+      fallbackMaxLines: 2,
+      fallbackOverflow: TextOverflow.ellipsis,
       textAlign: TextAlign.center,
     );
     final hasIcons = leadingIcon != null || trailingIcon != null;
@@ -403,11 +443,12 @@ class AppButton extends StatelessWidget {
             spinner,
             SizedBox(width: gap),
             Flexible(
-              child: Text(
+              child: AppAdaptiveText(
                 loadingLabel!,
                 style: baseTextStyle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                minReadableScale: 0.85,
+                fallbackMaxLines: 2,
+                fallbackOverflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -460,7 +501,7 @@ class AppButton extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: colors.background,
-              borderRadius: AppRadius.smallBorder,
+              borderRadius: effectiveBorderRadius,
               border: colors.borderWidth > 0
                   ? Border.all(
                       color: colors.borderColor,
@@ -470,11 +511,19 @@ class AppButton extends StatelessWidget {
             ),
             child: Material(
               color: Colors.transparent,
-              borderRadius: AppRadius.smallBorder,
+              borderRadius: effectiveBorderRadius,
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                onTap: isInteractive ? onPressed : null,
-                borderRadius: AppRadius.smallBorder,
+                onTap: isInteractive
+                    ? () {
+                        AppUserActionTracker.trackTap(
+                          semanticsLabel ?? label,
+                          source: 'AppButton',
+                        );
+                        onPressed?.call();
+                      }
+                    : null,
+                borderRadius: effectiveBorderRadius,
                 splashColor: colors.foreground.withValues(alpha: 0.12),
                 highlightColor: colors.foreground.withValues(alpha: 0.08),
                 child: Padding(

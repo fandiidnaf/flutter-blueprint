@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_blueprint/core/generated/fonts.gen.dart';
 import 'package:flutter_blueprint/core/theme/app_extended_colors.dart';
+import 'package:flutter_blueprint/core/theme/app_motion.dart';
 import 'package:flutter_blueprint/core/theme/app_radius.dart';
 import 'package:flutter_blueprint/core/theme/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -239,6 +240,33 @@ abstract final class AppTheme {
     );
   }
 
+  static const PageTransitionsTheme _defaultMaterialTransitions =
+      PageTransitionsTheme();
+
+  static final PageTransitionsTheme _pageTransitionsTheme =
+      PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: const _ReducedMotionPageTransitionsBuilder(
+            delegate: PredictiveBackPageTransitionsBuilder(),
+          ),
+          TargetPlatform.iOS: _ReducedMotionPageTransitionsBuilder(
+            delegate: _defaultMaterialTransitions.builders[TargetPlatform.iOS]!,
+            preserveCupertinoSwipeBack: true,
+          ),
+          TargetPlatform.macOS: _ReducedMotionPageTransitionsBuilder(
+            delegate:
+                _defaultMaterialTransitions.builders[TargetPlatform.macOS]!,
+            preserveCupertinoSwipeBack: true,
+          ),
+          TargetPlatform.windows: const _ReducedMotionPageTransitionsBuilder(
+            delegate: ZoomPageTransitionsBuilder(),
+          ),
+          TargetPlatform.linux: const _ReducedMotionPageTransitionsBuilder(
+            delegate: ZoomPageTransitionsBuilder(),
+          ),
+        },
+      );
+
   static ThemeData _buildTheme(
     ColorScheme colorScheme,
     AppExtendedColors extendedColors,
@@ -253,6 +281,7 @@ abstract final class AppTheme {
     return base.copyWith(
       scaffoldBackgroundColor: extendedColors.background,
       extensions: <ThemeExtension<dynamic>>[extendedColors],
+      pageTransitionsTheme: _pageTransitionsTheme,
       appBarTheme: AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -263,6 +292,28 @@ abstract final class AppTheme {
       cardTheme: const CardThemeData(
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.mediumBorder),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colorScheme.surface,
+        elevation: 0,
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadius.largeBorder,
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: extendedColors.background,
+        modalBackgroundColor: extendedColors.background,
+        elevation: 0,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppRadius.large),
+          ),
+        ),
+      ),
+      snackBarTheme: const SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.mediumBorder),
+        dismissDirection: DismissDirection.horizontal,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -297,6 +348,78 @@ abstract final class AppTheme {
           borderSide: BorderSide(color: colorScheme.error, width: 1.5),
         ),
       ),
+    );
+  }
+}
+
+/// Wraps a platform [PageTransitionsBuilder] to honor
+/// `MediaQuery.disableAnimationsOf(context)` while keeping iOS/macOS
+/// interactive edge-swipe back gestures enabled.
+class _ReducedMotionPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _ReducedMotionPageTransitionsBuilder({
+    required this.delegate,
+    this.preserveCupertinoSwipeBack = false,
+  });
+
+  final PageTransitionsBuilder delegate;
+  final bool preserveCupertinoSwipeBack;
+
+  @override
+  Duration get transitionDuration => delegate.transitionDuration;
+
+  @override
+  Duration get reverseTransitionDuration => delegate.reverseTransitionDuration;
+
+  @override
+  DelegatedTransitionBuilder? get delegatedTransition => (
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    bool allowSnapshotting,
+    Widget? child,
+  ) {
+    if (AppMotion.isReducedMotion(context)) {
+      return child;
+    }
+    return delegate.delegatedTransition?.call(
+      context,
+      animation,
+      secondaryAnimation,
+      allowSnapshotting,
+      child,
+    );
+  };
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (AppMotion.isReducedMotion(context)) {
+      if (preserveCupertinoSwipeBack) {
+        final effectivePrimary = route.popGestureInProgress
+            ? animation
+            : kAlwaysCompleteAnimation;
+        return delegate.buildTransitions<T>(
+          route,
+          context,
+          effectivePrimary,
+          kAlwaysDismissedAnimation,
+          child,
+        );
+      }
+      return child;
+    }
+
+    return delegate.buildTransitions<T>(
+      route,
+      context,
+      animation,
+      secondaryAnimation,
+      child,
     );
   }
 }

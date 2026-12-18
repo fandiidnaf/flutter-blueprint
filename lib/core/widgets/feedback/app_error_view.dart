@@ -4,6 +4,7 @@ import 'package:flutter_blueprint/core/extensions/text_style_ext.dart';
 import 'package:flutter_blueprint/core/theme/app_radius.dart';
 import 'package:flutter_blueprint/core/theme/app_spacing.dart';
 import 'package:flutter_blueprint/core/widgets/buttons/app_button.dart';
+import 'package:flutter_blueprint/core/widgets/feedback/app_snack_bar.dart';
 import 'package:flutter_blueprint/core/widgets/widget_preview.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -218,33 +219,12 @@ void showAppErrorSnackBar(
   VoidCallback? onRetry,
   String? retryLabel,
 }) {
-  final l10n = context.l10n;
-  final messenger = ScaffoldMessenger.maybeOf(context);
-  if (messenger == null) return;
-
-  final baseMessage = failure.toLocalizedMessage(l10n);
-  final displayCode = failure.displayCode;
-  final message = displayCode == null
-      ? baseMessage
-      : '$baseMessage (${l10n.errorCodeLabel(code: displayCode)})';
-
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadius.mediumBorder,
-        ),
-        content: Text(message),
-        action: onRetry == null
-            ? null
-            : SnackBarAction(
-                label: retryLabel ?? l10n.commonRetry,
-                onPressed: onRetry,
-              ),
-      ),
-    );
+  AppSnackBar.showFailure(
+    context,
+    failure,
+    onRetry: onRetry,
+    retryLabel: retryLabel,
+  );
 }
 
 @AppPreview(

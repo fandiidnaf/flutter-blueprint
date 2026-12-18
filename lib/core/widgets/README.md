@@ -1,6 +1,6 @@
 # `core/widgets`
 
-Shared, reusable Material 3 UI components used across multiple features, organized by functional topic (`buttons/`, `feedback/`, `inputs/`, `layout/`, `motion/`, plus cross-cutting root files).
+Shared, reusable Material 3 UI components used across multiple features, organized by functional topic (`buttons/`, `feedback/`, `inputs/`, `layout/`, `motion/`, `overlays/`, plus cross-cutting root files).
 
 ## Structure & Responsibilities
 
@@ -8,13 +8,18 @@ Shared, reusable Material 3 UI components used across multiple features, organiz
   - `app_network_image.dart`: `AppNetworkImage` — cached network image wrapper (`cached_network_image`) with calm placeholder and `Assets.icons.icNoImage` fallback.
   - `widget_preview.dart`: `AppPreview` (`Preview` annotation subclass), `AppPreviewThemeData` (Light/Dark `AppTheme` + `Material` surface), `appPreviewLocalizationsEn` / `appPreviewLocalizationsId`, and `appPreviewWrapper` (clamped text scaling `0.85`–`2.0`).
 - `buttons/`:
-  - `app_button.dart`: `AppButton` (`.filled`, `.outlined`, `.tonal`, `.text`) — standardized Material 3 button with `AppButtonTone` (`primary`, `secondary`, `danger`, `warning`, `neutral`), `AppButtonSize` (`small` `32dp` min-height, `medium` `40dp` min-height with `HUG` expansion), `AppAnimatedPress` feedback, and layout-preserving `isLoading` state.
+  - `app_button.dart`: `AppButton` (`.filled`, `.outlined`, `.tonal`, `.text`) — standardized Material 3 button with `AppButtonTone` (`primary`, `secondary`, `danger`, `warning`, `neutral`), `AppButtonSize` (`small` `32dp` min-height, `medium` `40dp` min-height with `HUG` expansion), `AppAdaptiveText`, `AppAnimatedPress` feedback, and layout-preserving `isLoading` state.
+  - `app_adaptive_button_row.dart`: `AppAdaptiveButtonRow` — equal-width `Row` of `AppButton`s that automatically stacks vertically when labels or text scaling would wrap.
+  - `app_adaptive_text.dart`: `AppAdaptiveText` — intrinsic-safe hybrid single-line scale-down (`0.85x`) with multi-line fallback before truncation.
 - `feedback/`:
   - `app_empty_view.dart`: `AppEmptyView` — reusable empty-state view centered within `readableMaxWidth` using `Assets.illustrations.empty` (`excludeFromSemantics: true`) with optional `title`, `subtitle`, `button`, and `scrollable` pull-to-refresh support.
-  - `app_error_view.dart`: `AppErrorView.page(...)`, `AppErrorView.inline(...)`, and `showAppErrorSnackBar(...)` for calm, friendly M3 error UX with retry actions.
+  - `app_error_view.dart`: `AppErrorView.page(...)`, `AppErrorView.inline(...)`, and `showAppErrorSnackBar(...)` (delegating to `AppSnackBar.showFailure`) for calm, friendly M3 error UX with retry actions.
   - `app_overflow_tooltip.dart`: `AppOverflowTooltip` — conditional floating card overlay (`OverlayPortal`) around standard `Text` (SafeArea-bounded, adaptive `maxWidth`/`maxHeight`, conditional `Scrollbar`, 3s inactivity auto-dismiss, haptic feedback) showing full text on hover or long-press only when the text overflows (`didExceedMaxLines`).
+  - `app_shimmer.dart`: `AppShimmer` & `AppShimmerBox` — reduced-motion-aware animated loading placeholder sweep.
+  - `app_snack_bar.dart`: `AppSnackBar` & `AppSnackBarContent` — centralized floating M3 snackbar (`info`, `success`, `warning`, `error`) and `AppFailure` formatter with live-region accessibility semantics.
 - `inputs/`:
   - `app_text_form_field.dart`: `AppTextFormField` (including `.search(...)` and `.compact(...)`) — single shared Material 3 `StatefulWidget` `TextFormField` unifying interaction states (`enabled`, `focused`, `disabled`, `error`, `focusedError`, `onTapOutside` unfocus, reactive `showClearButton`, `isObscure` toggle).
+  - `form_error_scroll_helper.dart`: `FormErrorScrollHelper` & `FormErrorTarget` — smooth auto-scroll & focus helper for off-screen validation errors.
   - `quantity_stepper.dart`: `QuantityStepper` — reusable `-`, editable `AppTextFormField.compact` (`hintText: '0'` when `0`, `maxQuantity` hard formatter guard, `expand: false`/`true`), `+` control.
   - `segmented_tab_switch.dart`: `SegmentedTabSwitch<T>` — 2+ option pill tab switcher with full `SemanticsRole.tabBar` / `SemanticsRole.tab` accessibility.
 - `layout/`:
@@ -24,10 +29,15 @@ Shared, reusable Material 3 UI components used across multiple features, organiz
   - `responsive_builder.dart`: `ResponsiveBuilder` (`LayoutBuilder`-based M3 `AppWindowSize` brancher with `expanded -> medium -> compact` fallback).
   - `tab_placeholder_view.dart`: `TabPlaceholderView` — shared adaptive M3 placeholder card used across scaffolded feature pages and shell tab placeholders.
 - `motion/`:
+  - `app_animated_chevron.dart`: `AppAnimatedChevron` — reduced-motion-aware 180-degree rotating chevron for dropdown/picker fields.
   - `app_animated_counter.dart`: `AppAnimatedCounter` — smooth numeric tween using `AppMotion` tokens.
   - `app_animated_entrance.dart`: `AppAnimatedEntrance` — one-shot fade + slide entrance with `Interval`-based stagger capped at `AppMotion.maxStaggerIndex` (`4`).
   - `app_animated_press.dart`: `AppAnimatedPress` — tactile `0.97` press-scale wrapper preserving pointer/gesture handling with zero tap delay.
   - `app_animated_switcher.dart`: `AppAnimatedSwitcher` — snappy, reduced-motion-aware `AnimatedSwitcher` (`AppSwitcherStyle.fade`, `fadeSlide`, `fadeScale`).
+- `overlays/`:
+  - `app_bottom_sheet.dart`: `showAppBottomSheet` & `AppBottomSheet` — top-accented M3 sheet stripping inherited `MediaQuery` vertical padding from scrollable bodies.
+  - `app_dialog.dart`: `showAppDialog`, `showAppConfirmDialog`, `showAppInfoDialog`, and `AppDialog` (`.confirm`, `.info`, `.custom`) using `AppAdaptiveButtonRow` and scroll-safe bodies.
+  - `app_selection_bottom_sheet.dart`: `showAppSelectionBottomSheet` & `AppSelectionOption<T>` — searchable single-select sheet matching standard overlay chrome.
 
 ## Rule
 
