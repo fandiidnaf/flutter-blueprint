@@ -1,7 +1,7 @@
 import 'package:dart_either/dart_either.dart';
 import 'package:flutter_blueprint/core/error/app_failure.dart';
 import 'package:flutter_blueprint/core/error/network_exception.dart';
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
 
 /// Executes a datasource/mapping [call], logs technical diagnostics via [logger],
 /// and maps exceptions into [AppFailure] without exposing raw technical text.

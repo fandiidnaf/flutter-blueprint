@@ -1,7 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_blueprint/core/config/env_config.dart';
 import 'package:flutter_blueprint/core/di/service_locator.dart';
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
+import 'package:flutter_blueprint/core/logging/observers/app_bloc_observer.dart';
 import 'package:flutter_blueprint/core/theme/app_theme.dart';
 import 'package:flutter_blueprint/core/theme/locale_cubit.dart';
 import 'package:flutter_blueprint/core/theme/theme_mode_cubit.dart';
@@ -17,6 +21,31 @@ Future<void> bootstrapApp(EnvConfig envConfig) async {
 
   await sl.reset();
   await initDependencies(envConfig);
+
+  final logger = sl<AppLogger>();
+  Bloc.observer = AppBlocObserver(logger: logger);
+
+  final previousFlutterErrorHandler = FlutterError.onError;
+  FlutterError.onError = (details) {
+    logger.fatal(
+      'FlutterError: ${details.exceptionAsString()}',
+      tag: 'FLUTTER',
+      error: details.exception,
+      stackTrace: details.stack,
+    );
+    previousFlutterErrorHandler?.call(details);
+  };
+
+  final previousPlatformErrorHandler = PlatformDispatcher.instance.onError;
+  PlatformDispatcher.instance.onError = (error, stackTrace) {
+    logger.fatal(
+      'Uncaught platform error: $error',
+      tag: 'PLATFORM',
+      error: error,
+      stackTrace: stackTrace,
+    );
+    return previousPlatformErrorHandler?.call(error, stackTrace) ?? false;
+  };
 
   runApp(
     BlueprintApp(

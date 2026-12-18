@@ -1,6 +1,7 @@
 import 'package:flutter_blueprint/core/config/env_config.dart';
 import 'package:flutter_blueprint/core/di/core_module.dart';
 import 'package:flutter_blueprint/core/di/service_locator.dart';
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
 import 'package:flutter_blueprint/core/storage/session_store.dart';
 import 'package:flutter_blueprint/features/example/di/example_module.dart';
 import 'package:flutter_blueprint/navigation/app_router.dart';
@@ -30,6 +31,7 @@ Future<void> initDependencies(EnvConfig envConfig, {GetIt? locator}) async {
     () => AppRouter(
       authSessionNotifier: target<AuthSessionNotifier>(),
       envConfig: target<EnvConfig>(),
+      logger: target<AppLogger>(),
     ),
   );
 }

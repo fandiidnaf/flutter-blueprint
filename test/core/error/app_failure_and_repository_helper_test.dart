@@ -1,7 +1,7 @@
 import 'package:flutter_blueprint/core/error/app_failure.dart';
 import 'package:flutter_blueprint/core/error/network_exception.dart';
 import 'package:flutter_blueprint/core/error/repository_helper.dart';
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
 import 'package:flutter_blueprint/l10n/gen/app_localizations_en.dart';
 import 'package:flutter_blueprint/l10n/gen/app_localizations_id.dart';
 import 'package:flutter_test/flutter_test.dart';

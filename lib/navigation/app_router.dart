@@ -1,4 +1,6 @@
 import 'package:flutter_blueprint/core/config/env_config.dart';
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
+import 'package:flutter_blueprint/navigation/config/app_route_observer.dart';
 import 'package:flutter_blueprint/navigation/config/auth_session_notifier.dart';
 import 'package:flutter_blueprint/navigation/routes/example_routes.dart';
 import 'package:flutter_blueprint/navigation/routes/home_routes.dart';
@@ -11,10 +13,15 @@ import 'package:material_ui/material_ui.dart';
 /// [StatefulShellRoute] (`home`, `example`, `settings`) and centralized
 /// session redirect hook.
 class AppRouter {
-  AppRouter({required this.authSessionNotifier, required this.envConfig});
+  AppRouter({
+    required this.authSessionNotifier,
+    required this.envConfig,
+    this.logger,
+  });
 
   final AuthSessionNotifier authSessionNotifier;
   final EnvConfig envConfig;
+  final AppLogger? logger;
 
   final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -22,6 +29,9 @@ class AppRouter {
     navigatorKey: _rootNavigatorKey,
     initialLocation: HomeRoutes.home.path,
     refreshListenable: authSessionNotifier,
+    observers: <NavigatorObserver>[
+      if (logger != null) AppRouteObserver(logger: logger!),
+    ],
     redirect: (context, state) {
       // Wire auth route guards here once authentication screens are added.
       return null;
@@ -29,7 +39,10 @@ class AppRouter {
     routes: <RouteBase>[
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return MainShellPage(navigationShell: navigationShell);
+          return MainShellPage(
+            navigationShell: navigationShell,
+            logger: logger,
+          );
         },
         branches: <StatefulShellBranch>[
           StatefulShellBranch(routes: buildHomeRoutes(envConfig)),

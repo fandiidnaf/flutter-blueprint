@@ -2,9 +2,14 @@ import 'package:dio/dio.dart';
 import 'package:flutter_blueprint/core/config/api_host.dart';
 import 'package:flutter_blueprint/core/config/env_config.dart';
 import 'package:flutter_blueprint/core/error/network_exception.dart';
-import 'package:flutter_blueprint/core/network/api_interceptors.dart';
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
+import 'package:flutter_blueprint/core/network/dio_error_mapper.dart';
+import 'package:flutter_blueprint/core/network/interceptors/auth_header_interceptor.dart';
+import 'package:flutter_blueprint/core/network/interceptors/base_url_interceptor.dart';
+import 'package:flutter_blueprint/core/network/interceptors/session_error_interceptor.dart';
+import 'package:flutter_blueprint/core/network/logging/network_logging_interceptor.dart';
+import 'package:flutter_blueprint/core/network/request_extra_keys.dart';
 import 'package:flutter_blueprint/core/storage/session_store.dart';
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
 
 /// Centralized HTTP client wrapping [Dio] with multi-host routing and error mapping.
 class ApiClient {
@@ -27,8 +32,12 @@ class ApiClient {
     _dio.interceptors.addAll(<Interceptor>[
       BaseUrlInterceptor(envConfig: envConfig),
       AuthHeaderInterceptor(envConfig: envConfig, sessionStore: sessionStore),
+      NetworkLoggingInterceptor(
+        logger: logger,
+        config: envConfig.logging,
+        consoleLoggingEnabled: envConfig.enableLogging,
+      ),
       SessionErrorInterceptor(onUnauthorized: onUnauthorized),
-      if (envConfig.enableLogging) SafeLoggingInterceptor(logger: logger),
     ]);
   }
 
@@ -61,13 +70,14 @@ class ApiClient {
     Map<String, dynamic>? queryParameters,
     Options? options,
     CancelToken? cancelToken,
+    Map<String, String>? headers,
   }) {
     return _execute(
       () => _dio.post<T>(
         path,
         data: data,
         queryParameters: queryParameters,
-        options: _withHost(options, host),
+        options: _withHost(options, host, headers),
         cancelToken: cancelToken,
       ),
     );
@@ -130,13 +140,45 @@ class ApiClient {
     );
   }
 
-  Options _withHost(Options? options, ApiHost host) {
+  /// Uploads a single file as `multipart/form-data` with additional fields.
+  Future<Response<dynamic>> postMultipart(
+    String path, {
+    ApiHost host = ApiHost.assets,
+    required Map<String, dynamic> fields,
+    required String fileField,
+    required String filePath,
+    String? filename,
+  }) async {
+    final callerStack = StackTrace.current;
+    final form = FormData.fromMap(<String, dynamic>{
+      ...fields,
+      fileField: await MultipartFile.fromFile(filePath, filename: filename),
+    });
+    return _execute(
+      () => _dio.post<dynamic>(
+        path,
+        data: form,
+        options: _withHost(null, host, null, callerStack),
+      ),
+    );
+  }
+
+  Options _withHost(
+    Options? options,
+    ApiHost host, [
+    Map<String, String>? headers,
+    StackTrace? callerStack,
+  ]) {
     final resolved = options ?? Options();
     final extra = Map<String, dynamic>.from(
       resolved.extra ?? const <String, dynamic>{},
     );
     extra[apiHostExtraKey] = host;
-    return resolved.copyWith(extra: extra);
+    extra[callerStackExtraKey] ??= callerStack ?? StackTrace.current;
+    final mergedHeaders = headers == null
+        ? null
+        : <String, dynamic>{...?resolved.headers, ...headers};
+    return resolved.copyWith(extra: extra, headers: mergedHeaders);
   }
 
   Future<Response<T>> _execute<T>(

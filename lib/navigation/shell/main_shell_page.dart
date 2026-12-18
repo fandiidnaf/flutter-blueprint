@@ -1,3 +1,4 @@
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
 import 'package:flutter_blueprint/core/widgets/layout/responsive_builder.dart';
 import 'package:flutter_blueprint/navigation/shell/app_bottom_navigation_bar.dart';
 import 'package:flutter_blueprint/navigation/shell/app_navigation_rail.dart';
@@ -11,12 +12,19 @@ import 'package:material_ui/material_ui.dart';
 /// scrollable [AppNavigationRail] on `medium` (`600–839dp`), and extended
 /// scrollable [AppNavigationRail] on `expanded` (`>= 840dp`).
 class MainShellPage extends StatelessWidget {
-  const MainShellPage({required this.navigationShell, this.role, super.key});
+  const MainShellPage({
+    required this.navigationShell,
+    this.role,
+    this.logger,
+    super.key,
+  });
 
   final StatefulNavigationShell navigationShell;
   final MainShellRole? role;
+  final AppLogger? logger;
 
   void _onSelectTab(MainShellTab tab) {
+    logger?.nav('/${tab.name}', action: 'SwitchTab');
     navigationShell.goBranch(
       tab.index,
       initialLocation: tab.index == navigationShell.currentIndex,

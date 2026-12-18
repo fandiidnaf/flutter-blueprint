@@ -1,11 +1,12 @@
 # `core/config`
 
-Compile-time environment configuration and backend host definitions.
+Compile-time environment configuration, logging policy, and backend host definitions.
 
 ## Files & Responsibilities
 
 - `api_host.dart`: Defines `ApiHost` (`main`, `auth`, `assets`).
 - `env_config.dart`: Defines `AppFlavor` (`dev`, `staging`, `prod`) and `EnvConfig`. Reads `--dart-define-from-file=.config/<env>.json` via `String.fromEnvironment` / `bool.fromEnvironment`.
+- `logging_config.dart`: Defines `LogOutputSink` (`console`, `developer`, `both`), `NetLogMode` (`off`, `summary`, `smallBodies`, `full`), and `LoggingConfig` per-flavor defaults with `--dart-define` overrides.
 
 ## How It Works
 

@@ -5,9 +5,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter_blueprint/core/config/api_host.dart';
 import 'package:flutter_blueprint/core/config/env_config.dart';
 import 'package:flutter_blueprint/core/error/network_exception.dart';
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
 import 'package:flutter_blueprint/core/network/api_client.dart';
 import 'package:flutter_blueprint/core/storage/session_store.dart';
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

@@ -1,7 +1,7 @@
 import 'package:dart_either/dart_either.dart';
 import 'package:flutter_blueprint/core/error/app_failure.dart';
 import 'package:flutter_blueprint/core/error/repository_helper.dart';
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
 import 'package:flutter_blueprint/features/example/data/datasource/example_remote_datasource.dart';
 import 'package:flutter_blueprint/features/example/domain/entity/example_item.dart';
 import 'package:flutter_blueprint/features/example/domain/repository/example_repository.dart';

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_blueprint/core/error/network_exception.dart';
+import 'package:flutter_blueprint/core/logging/models/log_fields_convertible.dart';
 import 'package:flutter_blueprint/l10n/gen/app_localizations.dart';
 
 /// Domain-level failure category returned inside `Either<AppFailure, T>`.
@@ -16,7 +17,7 @@ enum AppFailureType {
 }
 
 /// Pure-Dart domain failure model decoupled from Dio/HTTP details.
-class AppFailure extends Equatable {
+class AppFailure extends Equatable implements LogFieldsConvertible {
   const AppFailure({
     required this.type,
     this.message,
@@ -149,6 +150,24 @@ class AppFailure extends Equatable {
       AppFailureType.validation ||
       AppFailureType.unexpected => l10n.errorUnexpected,
     };
+  }
+
+  @override
+  Map<String, Object?> toLogFields() => <String, Object?>{
+    'type': type.name,
+    if (message != null && message!.trim().isNotEmpty) 'message': message,
+    if (code != null && code!.trim().isNotEmpty) 'code': code,
+    if (statusCode != null) 'statusCode': statusCode,
+    if (debugDetail != null && debugDetail!.trim().isNotEmpty)
+      'debugDetail': debugDetail,
+  };
+
+  @override
+  String toString() {
+    final fields = toLogFields().entries
+        .map((e) => '${e.key}: ${e.value}')
+        .join(', ');
+    return 'AppFailure($fields)';
   }
 
   @override

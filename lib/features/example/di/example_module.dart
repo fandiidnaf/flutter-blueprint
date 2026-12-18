@@ -1,4 +1,4 @@
-import 'package:flutter_blueprint/core/utils/app_logger.dart';
+import 'package:flutter_blueprint/core/logging/app_logger.dart';
 import 'package:flutter_blueprint/features/example/data/datasource/example_remote_datasource.dart';
 import 'package:flutter_blueprint/features/example/data/repository/example_repository_impl.dart';
 import 'package:flutter_blueprint/features/example/domain/repository/example_repository.dart';

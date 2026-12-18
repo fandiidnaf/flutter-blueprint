@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_blueprint/core/config/api_host.dart';
+import 'package:flutter_blueprint/core/config/logging_config.dart';
 
 /// Supported application environment flavors.
 enum AppFlavor {
@@ -29,6 +30,7 @@ class EnvConfig extends Equatable {
     required this.appId,
     required this.hostUrls,
     required this.enableLogging,
+    this.logging = const LoggingConfig.devDefaults(),
   });
 
   /// Builds [EnvConfig] from `--dart-define` values with safe per-flavor defaults.
@@ -64,6 +66,10 @@ class EnvConfig extends Equatable {
             : defaults.hostUrls[ApiHost.assets]!,
       },
       enableLogging: enableLogging,
+      logging: LoggingConfig.fromEnvironment(
+        defaults: defaults.logging,
+        enableLogging: enableLogging,
+      ),
     );
   }
 
@@ -71,6 +77,7 @@ class EnvConfig extends Equatable {
   final String appId;
   final Map<ApiHost, String> hostUrls;
   final bool enableLogging;
+  final LoggingConfig logging;
 
   bool get isProd => flavor == AppFlavor.prod;
 
@@ -103,6 +110,7 @@ class EnvConfig extends Equatable {
           appId: 'dev.blueprint.app.flutter_blueprint.dev',
           hostUrls: _devHostUrls,
           enableLogging: true,
+          logging: LoggingConfig.devDefaults(),
         );
       case AppFlavor.staging:
         return const EnvConfig(
@@ -110,6 +118,7 @@ class EnvConfig extends Equatable {
           appId: 'dev.blueprint.app.flutter_blueprint.staging',
           hostUrls: _stagingHostUrls,
           enableLogging: true,
+          logging: LoggingConfig.stagingDefaults(),
         );
       case AppFlavor.prod:
         return const EnvConfig(
@@ -117,10 +126,17 @@ class EnvConfig extends Equatable {
           appId: 'dev.blueprint.app.flutter_blueprint',
           hostUrls: _prodHostUrls,
           enableLogging: false,
+          logging: LoggingConfig.prodDefaults(),
         );
     }
   }
 
   @override
-  List<Object?> get props => <Object?>[flavor, appId, hostUrls, enableLogging];
+  List<Object?> get props => <Object?>[
+    flavor,
+    appId,
+    hostUrls,
+    enableLogging,
+    logging,
+  ];
 }
