@@ -8,13 +8,13 @@
       tag: "Foundation",
       summary: "Framework-level primitives shared across every feature: flavor config, Dio network client, error mapping, storage, M3 tokens, reusable widgets, and motion wrappers.",
       files: [
-        { name: "config/", desc: "AppFlavor, EnvConfig, and typed ApiHost (main, auth, assets) loaded from --dart-define-from-file." },
-        { name: "di/", desc: "get_it service locator instance (sl) and registerCoreModule wiring." },
-        { name: "error/", desc: "AppFailure hierarchy, NetworkException, and safeRepositoryCall helper returning Either." },
-        { name: "network/", desc: "ApiClient backed by Dio with BaseUrl, AuthHeader, SessionError, and SafeLogging interceptors." },
-        { name: "theme/", desc: "AppTheme.light/dark, AppExtendedColors, AppSpacing, AppRadius, AppMotion, ThemeModeCubit, LocaleCubit." },
-        { name: "widgets/", desc: "AppButton, AppTextFormField, QuantityStepper, SegmentedTabSwitch, AppEmptyView, AppErrorView, @AppPreview, motion wrappers." },
-        { name: "utils/", desc: "JsonParser (schema-resilient parsing), CurrencyFormatter, DateFormatter, and AppLogger." }
+        { name: "bloc/ & config/", desc: "SafeEmitMixin for async Cubits, AppFlavor, EnvConfig, LoggingConfig, and typed ApiHost (main, auth, assets)." },
+        { name: "di/ & error/", desc: "get_it service locator (sl), registerCoreModule, AppFailure (LogFieldsConvertible), and safeRepositoryCall." },
+        { name: "logging/", desc: "AppLogger, ILogBuffer ring buffer, LogRedactor, AppBlocObserver, and AppUserActionTracker." },
+        { name: "network/", desc: "ApiClient backed by Dio with modular interceptors/ and logging/ (NetworkLoggingInterceptor, CurlFormatter, StackTraceCleaner)." },
+        { name: "theme/", desc: "AppTheme.light/dark (reduced-motion PageTransitionsTheme), AppExtendedColors, AppSpacing, AppRadius, AppMotion." },
+        { name: "widgets/", desc: "AppButton, AppAdaptiveButtonRow, AppBottomSheet, AppDialog, AppSnackBar, AppShimmer, FormErrorScrollHelper, AppAnimatedChevron." },
+        { name: "utils/", desc: "JsonParser, EmailValidator, captureRepaintBoundaryPng, CurrencyFormatter, DateFormatter, and AppLogger barrel." }
       ]
     },
     {
@@ -34,31 +34,31 @@
       tag: "GoRouter",
       summary: "Centralized declarative routing, typed AppRoute constants, AuthSessionNotifier refresh stream, page transitions, and adaptive MainShellPage.",
       files: [
-        { name: "app_router.dart", desc: "StatefulShellRoute navigation tree and route guards wired to AuthSessionNotifier." },
-        { name: "app_routes.dart", desc: "Compile-time route path and name constants verified by the route_string_literals lint rule." },
+        { name: "app_router.dart", desc: "StatefulShellRoute navigation tree, AppRouteObserver, and route guards wired to AuthSessionNotifier." },
+        { name: "config/", desc: "AppRoute contracts, AppRouteObserver, AuthSessionNotifier, and AppPageTransitions (adaptive, fadeThrough, slideFade)." },
         { name: "shell/main_shell_page.dart", desc: "Responsive scaffold switching between AppBottomNavigationBar (<600dp) and collapsed/extended AppNavigationRail (>=600dp)." }
       ]
     },
     {
       id: "packages-lints",
       path: "packages/app_lints/",
-      tag: "11 Rules",
-      summary: "Standalone Dart analyzer plugin enforcing Clean Architecture boundaries, M3 design token compliance, and UX guardrails across IDE diagnostics and CI.",
+      tag: "18 Rules",
+      summary: "Standalone Dart analyzer plugin enforcing Clean Architecture boundaries, M3 design tokens, observability, overlay centralization, and form/async safety.",
       files: [
-        { name: "lib/app_lints.dart", desc: "Plugin entrypoint registering 6 ERROR rules and 5 WARNING rules." },
-        { name: "lib/src/rules/", desc: "Dedicated visitor implementations for architecture, tokens, spacing, motion, strings, routes, and overflow." },
-        { name: "test/", desc: "13 automated rule tests verifying true positives and zero false negatives." }
+        { name: "lib/main.dart", desc: "Plugin entrypoint registering 14 ERROR rules and 4 WARNING rules." },
+        { name: "lib/src/rules/", desc: "18 visitor rules covering architecture, tokens, logging, modals, form fields, async emit safety, and scroll invariants." },
+        { name: "test/", desc: "27 automated unit tests verifying true positives and zero false negatives." }
       ]
     },
     {
       id: "test",
       path: "test/",
-      tag: "42 Tests",
-      summary: "Multi-layer verification pyramid covering domain/utils unit tests, Bloc/Cubit state tests, accessibility contrast/tap-target checks, and full DI boot tests.",
+      tag: "84 Tests",
+      summary: "Multi-layer verification pyramid covering logging/network/utils unit tests, Bloc/Cubit safety, widget/overlay tests, accessibility checks, and DI/router smoke tests.",
       files: [
-        { name: "core/", desc: "JsonParser resilience, CurrencyFormatter, DateFormatter, and Error/Failure mapping specs." },
+        { name: "core/", desc: "Logging redaction/buffer, Dio interceptor/cURL, SafeEmitMixin, EmailValidator, JsonParser, and overlay/input widget tests." },
         { name: "features/", desc: "HomePage, ExampleCubit/ExamplePage, and Settings interaction tests." },
-        { name: "navigation/", desc: "MainShellPage responsive breakpoint and contrast guideline tests." },
+        { name: "navigation/", desc: "AppRouter unique routes, AppRouteObserver, AppPageTransitions, and MainShellPage responsive tests." },
         { name: "integration_test/ / helpers/", desc: "Pump helpers with Localization/Theme harness and full dependency graph boot checks." }
       ]
     },
@@ -66,24 +66,24 @@
       id: "docs-adr",
       path: "docs/ & ADR/",
       tag: "Engineering Specs",
-      summary: "Long-lived engineering handbooks and Architecture Decision Records explaining why tradeoffs were chosen instead of relying on chat history.",
+      summary: "Long-lived engineering handbooks, API endpoint registry, and Architecture Decision Records explaining why tradeoffs were chosen instead of relying on chat history.",
       files: [
         { name: "AGENTS.md", desc: "Single source of truth for human developers and AI agents working inside the repo." },
-        { name: "docs/engineering/", desc: "architecture.md, design-system.md, rules.md, and testing.md." },
-        { name: "docs/operations/", desc: "new-project-checklist.md and template-sync.md." },
-        { name: "ADR/", desc: "Numbered Architecture Decision Records documenting Clean Architecture, state, tokens, and zero-codegen rationale." }
+        { name: "docs/engineering/", desc: "architecture.md, design-system.md, rules.md, logging.md, platforms.md, and testing.md." },
+        { name: "docs/contracts/ & operations/", desc: "api_endpoint_registry.md template, new-project-checklist.md, and template-sync.md." },
+        { name: "ADR/", desc: "Numbered ADRs covering Clean Architecture (0001), Motion (0002), Observability/Logging (0004), and Android/iOS/Tooling (0005)." }
       ]
     },
     {
       id: "agent-skills",
       path: ".agent/skills/ & .config/",
       tag: "Automation",
-      summary: "Environment flavor definitions, GitHub Actions CI/Pages workflows, bootstrap scripts, and general AI skills for clean feature delivery.",
+      summary: "Environment flavor definitions, GitHub Actions CI/Pages workflows, dependency audit scripts, and general AI skills for clean feature delivery.",
       files: [
         { name: ".agent/skills/", desc: "clean-arch-feature, conventional-commit, figma-slicing, flutter-docs-lookup, pubspec-upgrade, template-sync." },
         { name: ".config/", desc: "dev.json, staging.json, and prod.json API host & environment templates." },
         { name: ".github/workflows/", desc: "ci.yml (analyze + lint tests + flutter test) and pages.yml (automated documentation deployment)." },
-        { name: "init.zsh & tool/run.sh", desc: "Interactive template initialization script and flavor launch wrapper." }
+        { name: "tool/*.sh", desc: "run.sh flavor launcher, check_deps.sh lockfile/override auditor, and sync_widget_preview_overrides.sh." }
       ]
     }
   ];
@@ -122,21 +122,70 @@
       severity: "ERROR",
       summary: "Requires standardized AppSpacing constants in EdgeInsets and SizedBox gaps instead of arbitrary numbers like 13.0 or 17.0.",
       bad: "Padding(padding: EdgeInsets.all(14), child: child)",
-      good: "Padding(padding: EdgeInsets.all(AppSpacing.md), child: child)"
+      good: "Padding(padding: EdgeInsets.all(AppSpacing.space200), child: child)"
     },
     {
       name: "radius_tokens",
       severity: "ERROR",
       summary: "Enforces AppRadius tokens in BorderRadius.circular(...) so cards, inputs, sheets, and buttons share uniform corner geometry.",
       bad: "BorderRadius.circular(11)",
-      good: "BorderRadius.circular(AppRadius.md)"
+      good: "BorderRadius.circular(AppRadius.medium)"
     },
     {
       name: "avoid_single_child_scroll_view_column",
-      severity: "WARNING",
-      summary: "Flags SingleChildScrollView wrapping Column directly, encouraging CustomScrollView / ListView to prevent viewport allocation issues.",
+      severity: "ERROR",
+      summary: "Blocks vertical SingleChildScrollView wrapping Column (directly or via Padding/Center/Align/SafeArea/ConstrainedBox); requires lazy ListView or CustomScrollView.",
       bad: "SingleChildScrollView(child: Column(children: items))",
-      good: "ListView(padding: EdgeInsets.all(AppSpacing.md), children: items)"
+      good: "ListView(padding: EdgeInsets.all(AppSpacing.space200), children: items)"
+    },
+    {
+      name: "avoid_nested_scroll_column_or_width_wrapper",
+      severity: "ERROR",
+      summary: "Blocks ListView(Column), outer Center/Align/width-ConstrainedBox wrapping ListView, and SliverFillRemaining(hasScrollBody: false) Column without MainAxisSize.min.",
+      bad: "SliverFillRemaining(hasScrollBody: false, child: Column(children: items))",
+      good: "SliverFillRemaining(\n  hasScrollBody: false,\n  child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: items)),\n)"
+    },
+    {
+      name: "avoid_raw_logging_calls",
+      severity: "ERROR",
+      summary: "Blocks raw print(...), debugPrint*(...), and import 'dart:developer' outside lib/core/logging/ so logs pass through AppLogger redaction.",
+      bad: "debugPrint('Login response: $payload');",
+      good: "logger.debug('Login succeeded', fields: {'user_id': user.id});"
+    },
+    {
+      name: "avoid_raw_modals_and_snackbars",
+      severity: "ERROR",
+      summary: "Blocks raw showModalBottomSheet, showDialog, ScaffoldMessenger, Dialog, AlertDialog, BottomSheet, and SnackBar outside core/widgets and core/theme.",
+      bad: "showDialog(context: context, builder: (_) => AlertDialog(title: Text('Confirm')));",
+      good: "showAppConfirmDialog(context, title: context.l10n.confirm, confirmLabel: context.l10n.ok);"
+    },
+    {
+      name: "log_fields_convertible",
+      severity: "ERROR",
+      summary: "Requires every Equatable domain entity and BLoC/Cubit state or event to implement LogFieldsConvertible (toLogFields()) for structured redacted telemetry.",
+      bad: "class ExampleItem extends Equatable { ... }",
+      good: "class ExampleItem extends Equatable implements LogFieldsConvertible {\n  @override\n  Map<String, Object?> toLogFields() => {'id': id, 'title': title};\n}"
+    },
+    {
+      name: "avoid_unsafe_emit_after_await",
+      severity: "ERROR",
+      summary: "Disallows unguarded emit(...) after await or inside async callbacks without SafeEmitMixin.safeEmit(...) or isClosed / emit.isDone checks.",
+      bad: "final result = await repo.getItems();\nemit(state.copyWith(items: result));",
+      good: "final result = await repo.getItems();\nsafeEmit(state.copyWith(items: result));"
+    },
+    {
+      name: "text_field_input_action",
+      severity: "ERROR",
+      summary: "Requires editable AppTextFormField and TextFormField widgets (excluding .search, .compact, readOnly, or onTap pickers) to set an explicit textInputAction.",
+      bad: "AppTextFormField(controller: emailController, labelText: l10n.email)",
+      good: "AppTextFormField(\n  controller: emailController,\n  labelText: l10n.email,\n  textInputAction: TextInputAction.next,\n)"
+    },
+    {
+      name: "numeric_input_validation",
+      severity: "ERROR",
+      summary: "Requires editable numeric or phone fields (TextInputType.number, .phone, .numberWithOptions) to define non-empty inputFormatters and a validator or errorText.",
+      bad: "AppTextFormField(keyboardType: TextInputType.phone, textInputAction: TextInputAction.done)",
+      good: "AppTextFormField(\n  keyboardType: TextInputType.phone,\n  textInputAction: TextInputAction.done,\n  inputFormatters: AppTextFormField.phoneInputFormatters,\n  validator: validatePhone,\n)"
     },
     {
       name: "hardcoded_ui_strings",
@@ -148,16 +197,16 @@
     {
       name: "route_string_literals",
       severity: "WARNING",
-      summary: "Discourages raw '/path' literals inside context.go/push calls in favor of typed AppRoute constants.",
+      summary: "Discourages raw '/path' literals inside context.go/push calls in favor of typed <Feature>Routes helpers and AppRoute descriptors.",
       bad: "context.go('/settings')",
-      good: "context.go(AppRoute.settings)"
+      good: "SettingsRoutes.goRoot(context)"
     },
     {
       name: "motion_tokens",
       severity: "WARNING",
-      summary: "Flags ad-hoc Duration(milliseconds: ...) in animated widgets so transitions honor AppMotion curves and durations.",
+      summary: "Flags ad-hoc Duration(milliseconds: ...) and Curves.* in animated widgets so transitions honor AppMotion tokens and reduced motion.",
       bad: "AnimatedOpacity(duration: Duration(milliseconds: 220), ...)",
-      good: "AnimatedOpacity(duration: AppMotion.standard, curve: AppMotion.standardCurve, ...)"
+      good: "AnimatedOpacity(\n  duration: AppMotion.resolveDuration(context, AppMotion.medium),\n  curve: AppMotion.standard,\n  ...\n)"
     },
     {
       name: "overflow_tooltip_text",

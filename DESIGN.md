@@ -174,7 +174,7 @@ Controlled, understated radii match the Flutter `AppRadius` progression proporti
 - **Running Masthead**: `58px` sticky bar displaying the `28px` rounded-square brand mark, live scroll section readout, theme switcher, and `2px` scroll progress bar (`guide-track`).
 - **Shoulder Navigation Rail**: Sticky numbered chapter index highlighting the active section via scroll position, paired with compact SDK/test summary rows.
 - **Bordered Specimen Plate**: Reusable `14px`-rounded container featuring a muted top header strip (`11px 16px`) and main body workspace (Repo Explorer, 3-Layer Stack, Swatch Table, Lint Inspector).
-- **Interactive Severity Filter & Diff Panel**: Single-row pill tabs filtering 11 rules across `All`, `ERROR`, and `WARNING` alongside color-coded `Avoid (flagged)` and `Prefer (compliant)` Dart snippets.
+- **Interactive Severity Filter & Diff Panel**: Single-row pill tabs filtering 18 rules across `All`, `ERROR`, and `WARNING` alongside color-coded `Avoid (flagged)` and `Prefer (compliant)` Dart snippets.
 
 ## Do's and Don'ts
 

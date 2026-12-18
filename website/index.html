@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>flutter-blueprint — Engineering Reference &amp; Template Guide</title>
-  <meta name="description" content="End-to-end engineering documentation for flutter-blueprint: Lean 3-Layer Clean Architecture, Material 3 tokens, 11 custom app_lints rules, multi-flavor workflow, and AI skill lifecycle.">
+  <meta name="description" content="End-to-end engineering documentation for flutter-blueprint: Lean 3-Layer Clean Architecture, Material 3 tokens, 18 custom app_lints rules, structured observability, multi-flavor workflow, and AI skill lifecycle.">
   <meta name="theme-color" content="#2B44B3">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -78,12 +78,12 @@
       </nav>
 
       <div class="rail-meta">
-        <div class="rail-meta-row"><span>Template</span><strong>v1.0.1</strong></div>
+        <div class="rail-meta-row"><span>Template</span><strong>v1.1.0</strong></div>
         <div class="rail-meta-row"><span>Flutter SDK</span><strong>3.50.1</strong></div>
         <div class="rail-meta-row"><span>Dart SDK</span><strong>3.14.0</strong></div>
         <div class="rail-meta-row"><span>Android</span><strong>Gradle 9.9.4 / AGP 9.5.3</strong></div>
-        <div class="rail-meta-row"><span>Custom Lints</span><strong>11 rules</strong></div>
-        <div class="rail-meta-row"><span>Test Suite</span><strong>42 + 13</strong></div>
+        <div class="rail-meta-row"><span>Custom Lints</span><strong>18 rules</strong></div>
+        <div class="rail-meta-row"><span>Test Suite</span><strong>84 + 27</strong></div>
         <div class="rail-meta-row"><span>License</span><strong>MIT</strong></div>
       </div>
     </aside>
@@ -92,7 +92,7 @@
       <section id="overview" class="hero" data-section-title="00 Quick Start &amp; Stack">
         <div class="prose-col">
           <div class="hero-badges">
-            <span class="spec-pill">GitHub Template v1.0.1</span>
+            <span class="spec-pill">GitHub Template v1.1.0</span>
             <span class="spec-pill">FVM 3.50.1 / Dart 3.14.0</span>
             <span class="spec-pill">Gradle 9.9.4-all / AGP 9.5.3</span>
             <span class="spec-pill">Zero Runtime Codegen</span>
@@ -101,7 +101,7 @@
           <h1>A production-hardened Flutter template built for clarity from day one.</h1>
 
           <p class="hero-lead">
-            <code>flutter-blueprint</code> packages a Lean 3-Layer Clean Architecture, Material 3 design tokens, 11 custom Dart analyzer guardrails, multi-flavor Android/iOS builds, and portable AI engineering skills into a single reusable starting point.
+            <code>flutter-blueprint</code> packages a Lean 3-Layer Clean Architecture, Material 3 design tokens, structured observability, 18 custom Dart analyzer guardrails, multi-flavor Android/iOS builds, and portable AI engineering skills into a single reusable starting point.
           </p>
 
           <div class="hero-actions">
@@ -132,6 +132,7 @@
             <pre><code id="quickstart-code">git clone git@github.com:fandiidnaf/flutter-blueprint.git my_app
 cd my_app &amp;&amp; ./init.zsh
 ./tool/run.sh dev
+sh tool/check_deps.sh
 fvm flutter analyze &amp;&amp; fvm flutter test
 cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code></pre>
           </div>
@@ -144,7 +145,7 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
               <path d="M8 7.2v4.1M8 4.8h.01" />
             </svg>
             <p>
-              <strong>Explicit over magical:</strong> code generation is intentionally limited to assets (<code>flutter_gen_runner ^5.15.1</code>) and localization (<code>flutter gen-l10n</code>). State management, DI, routing, UI tokens, and DTO parsing use latest stable plain Dart packages (<code>material_ui ^1.14.0</code>, <code>bloc ^9.2.3</code>, <code>flutter_bloc ^9.1.3</code>, <code>get_it ^9.3.0</code>, <code>go_router ^18.2.1</code>, <code>dio ^5.11.1</code>, and <code>JsonParser</code>).
+              <strong>Explicit over magical:</strong> code generation is intentionally limited to assets (<code>flutter_gen_runner ^5.15.1</code>) and localization (<code>flutter gen-l10n</code>). State management, DI, routing, observability, UI tokens, and DTO parsing use latest stable plain Dart packages (<code>material_ui ^1.14.0</code>, <code>bloc ^9.2.3</code>, <code>flutter_bloc ^9.1.4</code>, <code>get_it ^9.3.0</code>, <code>go_router ^18.2.1</code>, <code>dio ^5.11.1</code>, and <code>JsonParser</code>).
             </p>
           </div>
         </div>
@@ -211,7 +212,7 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
                   <span class="arch-layer-rule">lib/features/&lt;f&gt;/presentation/</span>
                 </div>
                 <p>
-                  Pages, thin components (<code>_HeaderSection</code>), and <code>Cubit</code> / <code>Bloc</code> with sealed UI states (<code>Initial</code>, <code>Loading</code>, <code>Loaded</code>, <code>Error</code>). Consumes <code>AppTheme</code> tokens and localized strings only. Never imports <code>data/</code>.
+                  Pages, thin components (<code>_HeaderSection</code>), <code>SafeEmitMixin</code> async-safe <code>Cubit</code> / <code>Bloc</code>, and <code>LogFieldsConvertible</code> states. Consumes <code>AppTheme</code> tokens, shared overlays, and localized strings only. Never imports <code>data/</code>.
                 </p>
               </div>
 
@@ -228,7 +229,7 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
                   <span class="arch-layer-rule">lib/features/&lt;f&gt;/domain/</span>
                 </div>
                 <p>
-                  Pure Dart entities (<code>Equatable</code>) and abstract <code>I*Repository</code> contracts returning <code>Future&lt;Either&lt;AppFailure, T&gt;&gt;</code> via <code>dart_either</code>. Zero Flutter, Dio, or concrete JSON dependency.
+                  Pure Dart entities (<code>Equatable</code> + <code>LogFieldsConvertible</code>) and abstract <code>Repository</code> contracts returning <code>Future&lt;Either&lt;AppFailure, T&gt;&gt;</code> via <code>dart_either</code>. Zero Flutter, Dio, or concrete JSON dependency.
                 </p>
               </div>
 
@@ -245,7 +246,7 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
                   <span class="arch-layer-rule">lib/features/&lt;f&gt;/data/</span>
                 </div>
                 <p>
-                  Remote/local datasources using <code>ApiClient</code> (<code>Dio</code> with <code>BaseUrl</code>, <code>AuthHeader</code>, <code>SessionError</code>, and <code>SafeLogging</code> interceptors), fault-tolerant DTOs backed by <code>JsonParser</code>, and <code>safeRepositoryCall</code> exception mapping.
+                  Remote/local datasources using <code>ApiClient</code> (<code>Dio</code> with <code>BaseUrl</code>, <code>AuthHeader</code>, <code>SessionError</code>, and <code>NetworkLoggingInterceptor</code>), fault-tolerant DTOs backed by <code>JsonParser</code>, and <code>safeRepositoryCall</code> exception mapping.
                 </p>
               </div>
             </div>
@@ -327,15 +328,15 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
         <div class="two-col-plates">
           <div class="plate">
             <div class="plate-head">
-              <span class="plate-title">AppSpacing (8dp grid)</span>
+              <span class="plate-title">AppSpacing (8dp baseline grid)</span>
             </div>
             <div class="plate-body scale-list">
-              <div class="scale-row"><code>xs</code><span>4dp</span><div class="scale-bar" style="width: 12px;"></div></div>
-              <div class="scale-row"><code>sm</code><span>8dp</span><div class="scale-bar" style="width: 24px;"></div></div>
-              <div class="scale-row"><code>md</code><span>16dp</span><div class="scale-bar" style="width: 48px;"></div></div>
-              <div class="scale-row"><code>lg</code><span>24dp</span><div class="scale-bar" style="width: 72px;"></div></div>
-              <div class="scale-row"><code>xl</code><span>32dp</span><div class="scale-bar" style="width: 96px;"></div></div>
-              <div class="scale-row"><code>xxl</code><span>48dp</span><div class="scale-bar" style="width: 144px;"></div></div>
+              <div class="scale-row"><code>space50</code><span>4dp</span><div class="scale-bar" style="width: 12px;"></div></div>
+              <div class="scale-row"><code>space100</code><span>8dp</span><div class="scale-bar" style="width: 24px;"></div></div>
+              <div class="scale-row"><code>space200</code><span>16dp</span><div class="scale-bar" style="width: 48px;"></div></div>
+              <div class="scale-row"><code>space300</code><span>24dp</span><div class="scale-bar" style="width: 72px;"></div></div>
+              <div class="scale-row"><code>space400</code><span>32dp</span><div class="scale-bar" style="width: 96px;"></div></div>
+              <div class="scale-row"><code>space600</code><span>48dp</span><div class="scale-bar" style="width: 144px;"></div></div>
             </div>
           </div>
 
@@ -346,10 +347,10 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
             <div class="data-table-wrap">
               <table class="data-table">
                 <tbody>
-                  <tr><td><code>AppRadius.sm / md / lg</code></td><td><code>8dp / 12dp / 16dp</code></td></tr>
-                  <tr><td><code>AppRadius.xl / pill</code></td><td><code>24dp / 999dp</code></td></tr>
-                  <tr><td><code>AppMotion.fast / standard</code></td><td><code>150ms / 250ms</code></td></tr>
-                  <tr><td><code>AppMotion.emphasized</code></td><td><code>350ms (Curves.easeOutCubic)</code></td></tr>
+                  <tr><td><code>AppRadius.small / medium / large</code></td><td><code>8dp / 12dp / 16dp</code></td></tr>
+                  <tr><td><code>AppRadius.extraLarge / full</code></td><td><code>28dp / 9999dp</code></td></tr>
+                  <tr><td><code>AppMotion.fast / medium / slow</code></td><td><code>100ms / 200ms / 300ms</code></td></tr>
+                  <tr><td><code>AppMotion.emphasis / standard</code></td><td><code>400ms / M3 Cubic(0.2, 0, 0, 1)</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -374,10 +375,10 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
             <span class="section-index">04</span>
             <h2>Custom Guardrails (<code>packages/app_lints</code>)</h2>
           </div>
-          <p>
-            Architecture and design-system conventions are not left to code review memory. An integrated Dart analyzer plugin enforces <strong>11 custom rules</strong> (6 build-breaking <code>ERROR</code> rules and 5 <code>WARNING</code> rules) locally and in CI, backed by 13 dedicated rule unit tests.
-          </p>
-        </div>
+            <p>
+              Architecture and design-system conventions are not left to code review memory. An integrated Dart analyzer plugin enforces <strong>18 custom rules</strong> (14 build-breaking <code>ERROR</code> rules and 4 <code>WARNING</code> rules) locally and in CI, backed by 27 dedicated rule unit tests.
+            </p>
+          </div>
 
         <div class="plate">
           <div class="plate-head specimen-toolbar">
@@ -389,9 +390,9 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
               <span>Interactive Lint Rule Inspector</span>
             </span>
             <div id="lint-filter-tabs" class="filter-tabs" role="tablist" aria-label="Filter lint rules by severity">
-              <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All (11)</button>
-              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ERROR">ERROR (6)</button>
-              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="WARNING">WARNING (5)</button>
+              <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All (18)</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ERROR">ERROR (14)</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="WARNING">WARNING (4)</button>
             </div>
           </div>
 
@@ -471,17 +472,22 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
                 <tr>
                   <td data-label="Check">Custom lint plugin</td>
                   <td data-label="Command"><code>cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code></td>
-                  <td data-label="Coverage Scope">13 unit tests across all 11 analyzer rules</td>
+                  <td data-label="Coverage Scope">27 unit tests across all 18 analyzer rules</td>
                 </tr>
                 <tr>
                   <td data-label="Check">Root static analysis</td>
                   <td data-label="Command"><code>fvm flutter analyze</code></td>
-                  <td data-label="Coverage Scope"><code>flutter_lints</code> + strict types + all 11 <code>app_lints</code> rules</td>
+                  <td data-label="Coverage Scope"><code>flutter_lints</code> + strict types + all 18 <code>app_lints</code> rules</td>
                 </tr>
                 <tr>
                   <td data-label="Check">App test pyramid</td>
                   <td data-label="Command"><code>fvm flutter test</code></td>
-                  <td data-label="Coverage Scope">42 unit, widget, accessibility contrast/tap-target, and DI boot tests</td>
+                  <td data-label="Coverage Scope">84 unit, widget, accessibility contrast/tap-target, and DI/router tests</td>
+                </tr>
+                <tr>
+                  <td data-label="Check">Dependency hygiene</td>
+                  <td data-label="Command"><code>sh tool/check_deps.sh</code></td>
+                  <td data-label="Coverage Scope">Enforces lockfile-aligned caret floors, blocks <code>any</code> &amp; unapproved overrides</td>
                 </tr>
                 <tr>
                   <td data-label="Check">Localization &amp; Assets</td>
@@ -491,7 +497,7 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
                 <tr>
                   <td data-label="Check">Android toolchain</td>
                   <td data-label="Command"><code>cd android &amp;&amp; ./gradlew tasks --group=build</code></td>
-                  <td data-label="Coverage Scope">Gradle <code>9.9.4-all</code> (<code>GHSA-586q-8676-p43g</code> patched), AGP <code>9.5.3</code>, <code>newDsl</code> &amp; <code>builtInKotlin</code></td>
+                  <td data-label="Coverage Scope">Gradle <code>9.9.4-all</code> (<code>GHSA-586q-8676-p43g</code> patched), AGP <code>9.5.3</code>, <code>minSdk &gt;= 24</code>, <code>newDsl</code> &amp; <code>builtInKotlin</code></td>
                 </tr>
               </tbody>
             </table>
