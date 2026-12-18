@@ -15,7 +15,7 @@ class AvoidSingleChildScrollViewColumnRule extends AnalysisRule {
     'Avoid wrapping Column inside vertical SingleChildScrollView.',
     correctionMessage:
         'Use ListView (or CustomScrollView) instead for lazy layout and cleaner scrolling.',
-    severity: DiagnosticSeverity.WARNING,
+    severity: DiagnosticSeverity.ERROR,
   );
 
   AvoidSingleChildScrollViewColumnRule()

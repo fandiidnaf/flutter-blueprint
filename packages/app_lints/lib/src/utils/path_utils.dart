@@ -1,7 +1,7 @@
 import 'package:analyzer/analysis_rule/rule_context.dart';
 
 /// Extracts the normalized project-relative path starting at `lib/` (e.g.
-/// `lib/features/kasir/presentation/pages/kasir_page.dart`), or `null` if the
+/// `lib/features/example/presentation/pages/example_page.dart`), or `null` if the
 /// file is outside `lib/` or inside generated directories.
 String? relativeLibPath(RuleContext context) {
   final raw = (context.currentUnit ?? context.definingUnit).file.path;

@@ -43,3 +43,40 @@ bool containsUiLetters(Expression expr) {
   }
   return false;
 }
+
+/// Returns `true` when [list] contains a named argument [name] with a
+/// non-`null` expression.
+bool hasNonNullNamedArgument(ArgumentList list, String name) {
+  final arg = findNamedArgument(list, name);
+  return arg != null && arg.argumentExpression is! NullLiteral;
+}
+
+/// Returns `true` when [node] constructs `TextFormField(...)` or
+/// `AppTextFormField(...)` (excluding constructors in [excludedAppConstructors]).
+bool isTargetTextFormField(
+  InstanceCreationExpression node, {
+  Set<String> excludedAppConstructors = const <String>{},
+}) {
+  final typeName = node.constructorName.type.name.lexeme;
+  final ctorName = node.constructorName.name?.name;
+  if (typeName == 'TextFormField') {
+    return ctorName == null;
+  }
+  if (typeName == 'AppTextFormField') {
+    return ctorName == null || !excludedAppConstructors.contains(ctorName);
+  }
+  return false;
+}
+
+/// Returns `true` when a text field acts as a non-editable picker trigger
+/// (`readOnly: true` or a non-`null` `onTap:` callback).
+bool isReadOnlyOrTapTriggerField(ArgumentList list) {
+  final readOnlyArg = findNamedArgument(list, 'readOnly');
+  if (readOnlyArg != null) {
+    final expr = readOnlyArg.argumentExpression;
+    if (expr is BooleanLiteral && expr.value) {
+      return true;
+    }
+  }
+  return hasNonNullNamedArgument(list, 'onTap');
+}
