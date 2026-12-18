@@ -1,11 +1,12 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_blueprint/core/error/app_failure.dart';
+import 'package:flutter_blueprint/core/logging/models/log_fields_convertible.dart';
 import 'package:flutter_blueprint/features/example/domain/entity/example_item.dart';
 
 enum ExampleStatus { initial, loading, success, failure }
 
 /// Immutable presentation state for `ExamplePage`.
-class ExampleState extends Equatable {
+class ExampleState extends Equatable implements LogFieldsConvertible {
   const ExampleState({
     this.status = ExampleStatus.initial,
     this.items = const <ExampleItem>[],
@@ -35,6 +36,14 @@ class ExampleState extends Equatable {
           : (snackBarFailure ?? this.snackBarFailure),
     );
   }
+
+  @override
+  Map<String, Object?> toLogFields() => <String, Object?>{
+    'status': status.name,
+    'items': items,
+    'failure': failure,
+    'snackBarFailure': snackBarFailure,
+  };
 
   @override
   List<Object?> get props => <Object?>[status, items, failure, snackBarFailure];
