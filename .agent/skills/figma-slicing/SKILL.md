@@ -19,11 +19,14 @@ Follow these rules whenever translating screens or components from Figma via `fi
    - **`"FILL"` -> Expand to Parent Bounds**:
      - Emit `Expanded`, `Flexible`, `double.infinity`, or `CrossAxisAlignment.stretch`.
 
-3. **Standardize Inputs & Buttons on Core Components**:
+3. **Standardize Inputs, Buttons & Scroll-to-Error Reveal**:
    - Always use **`TextFormField`** (never raw `TextField`) via `lib/core/widgets/inputs/` (`AppTextFormField`, `AppTextFormField.search`, `AppTextFormField.compact`).
-   - Do **not** customize colors, borders, radii, padding, or text styles per caller—rely on `AppTextFormField` + `AppTheme.inputDecorationTheme` for consistent M3 states (`enabled`, `focused`, `disabled`, `error`, `onTapOutside` unfocus).
-   - Always use shared **`AppButton`** (`.filled`, `.outlined`, `.tonal`, `.text`) for standard action buttons.
+   - Always pass an explicit `textInputAction:` on editable fields (`text_field_input_action`, `ERROR`), and provide non-empty `inputFormatters:` + `validator:`/`errorText:` on `number`/`phone` fields (`numeric_input_validation`, `ERROR`). Animate picker/dropdown chevrons with `AppAnimatedChevron`.
+   - Do **not** customize colors, borders, radii, padding, or text styles per caller—rely on `AppTextFormField` + `AppTheme.inputDecorationTheme` for consistent M3 states (`enabled`, `focused`, `disabled`, `error`, `onTapOutside` unfocus) and `"HUG"` sizing across all screens.
+   - For scrollable forms, wire `FormErrorScrollHelper.scheduleScrollToFirstError` (`lib/core/widgets/inputs/form_error_scroll_helper.dart`) with top-to-bottom `FormErrorTarget` entries (attaching `focusNode` only to editable inputs and passing `scrollController:` if targets can be lazily evicted).
+   - Always use shared **`AppButton`** (`.filled`, `.outlined`, `.tonal`, `.text`) + `AppAdaptiveButtonRow` for standard action buttons.
 
-4. **Theme Tokens & Scroll Safety**:
+4. **Overlays, Theme Tokens & Scroll Safety**:
    - Map colors/spacing/radii/motion strictly through `context.colorScheme`, `context.extendedColors`, `context.textTheme`, `AppSpacing`, `AppRadius`, and `AppMotion`.
-   - Use `ListView` (never vertical `SingleChildScrollView(child: Column(...))`), and wrap scrollable feeds with `RefreshIndicator` + `AlwaysScrollableScrollPhysics`.
+   - Always use centralized overlays & feedback (`showAppBottomSheet`, `showAppSelectionBottomSheet`, `showAppDialog` / `Confirm` / `Info`, and `AppSnackBar.show` / `showFailure`) instead of raw Flutter modal/snackbar calls (`avoid_raw_modals_and_snackbars`, `ERROR`).
+   - Flatten children directly inside `ListView` (never vertical `SingleChildScrollView(child: Column(...))` or `ListView(children: [Column(...)])`) and center readable widths via `LayoutBuilder` + `AppBreakpoints.readableHorizontalPadding` on `ListView.padding`; on `CustomScrollView` + `SliverFillRemaining(hasScrollBody: false)`, always set `mainAxisSize: MainAxisSize.min` on vertical `Column`s (`avoid_nested_scroll_column_or_width_wrapper`, `ERROR`). Wrap scrollable feeds with `RefreshIndicator` + `AlwaysScrollableScrollPhysics`.

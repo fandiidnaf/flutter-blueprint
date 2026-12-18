@@ -9,6 +9,7 @@ Flutter (`3.50.1`), Dart (`3.14.0`), `material_ui`, and core packages evolve rap
 
 ## When to Use
 
+- Before adding, configuring, or upgrading **any** `pubspec.yaml` plugin or package (check both Dart APIs and native Android/iOS setup).
 - Before implementing new framework features (`material_ui`, `gen-l10n`, `go_router`, `flutter_bloc`, `dart_either`, `flutter_gen_runner`).
 - Before designing `jnigen` / `ffigen` native bridges or `analysis_server_plugin` rules.
 - When resolving deprecation warnings or analyzer errors after SDK/package updates.
@@ -17,13 +18,17 @@ Flutter (`3.50.1`), Dart (`3.14.0`), `material_ui`, and core packages evolve rap
 
 1. **Check local SDK & package versions first**:
    - Inspect `.fvmrc` and `pubspec.yaml` / `pubspec.lock`.
-   - For already-installed packages (such as `material_ui` or `go_router`), inspect the exact API in `~/.pub-cache/hosted/pub.dev/`.
+   - For already-installed packages (such as `material_ui` or `go_router`), inspect the exact API and `README.md` / `CHANGELOG.md` in `~/.pub-cache/hosted/pub.dev/<pkg>-<version>/` alongside online `pub.dev`.
 2. **Search authoritative online sources**:
    - Flutter & i18n docs: `https://docs.flutter.dev` (e.g., `docs.flutter.dev/ui/internationalization`)
    - Material 3 specs & tokens: `https://m3.material.io`
    - Dart language & interop (`jnigen`/`ffigen`): `https://dart.dev`
-   - Package changelogs & API docs: `https://pub.dev/packages/<package>`
-3. **Align with project rules**:
-   - Cross-check any official example against `docs/engineering/architecture.md` and `docs/engineering/design-system.md` (e.g., no `freezed`, no custom `AppText`, use `dart_either` instead of `fpdart`).
-4. **Record material decisions**:
-   - If a new official pattern changes project conventions, document it in `docs/engineering/` or add an ADR under `ADR/`.
+   - Package setup, changelogs & API docs: `https://pub.dev/packages/<package>`
+3. **Verify Native Platform & Lifecycle Requirements (Mandatory for Plugins)**:
+   - **Android**: Check `AndroidManifest.xml` (`allowBackup`, permissions, manifest placeholders) and `android/app/build.gradle.kts` (`minSdk`, `compileSdk`).
+   - **iOS (Swift Package Manager)**: Check `ios/Runner/Info.plist`, `ios/Runner/AppDelegate.swift`, `IPHONEOS_DEPLOYMENT_TARGET`, and any SPM environment variables (never apply stale CocoaPods `Podfile` instructions unless a `Podfile` actually exists).
+   - **Dart Runtime Lifecycle**: Check required `AppLifecycleState` (`WidgetsBindingObserver`), init/dispose contracts, and major-version parameter removals.
+4. **Align with project rules**:
+   - Cross-check any official example against `docs/engineering/architecture.md`, `docs/engineering/design-system.md`, and `docs/engineering/rules.md` (e.g., no `freezed`, no custom `AppText`, use `dart_either` instead of `fpdart`).
+5. **Record material decisions**:
+   - Keep `lib/core/services/<service>/README.md` or `lib/core/storage/README.md` updated with verified setup steps; if a new official pattern changes project conventions, document it in `docs/engineering/` or add an ADR under `ADR/`.

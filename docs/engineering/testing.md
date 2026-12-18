@@ -17,7 +17,7 @@ test/                                   # Mirrors lib/ 1:1 (Unit & Widget tests)
 integration_test/
 └─ app_boot_test.dart                   # Boot, navigation, theme & locale E2E smoke test
 
-packages/app_lints/test/                # Positive & negative AST tests for all 11 lint rules
+packages/app_lints/test/                # Positive & negative AST tests for all 18 lint rules
 ```
 
 ---
@@ -34,7 +34,15 @@ packages/app_lints/test/                # Positive & negative AST tests for all 
 
 ---
 
-## 3. Verification Commands
+## 3. Key Testing Rules
+
+1. **Offline & Deterministic**: Never make live HTTP calls in `test/`; mock `Dio` / `DataSource` / `Repository` via `mocktail` or fake adapters.
+2. **Vertical `HUG` Assertions on `SliverFillRemaining` Cards**: For vertically centered screens using `CustomScrollView` + `SliverFillRemaining(hasScrollBody: false)`, assert both vertical centering and compact card height so a missing `mainAxisSize: MainAxisSize.min` inside a cross-file card widget cannot slip through.
+3. **Accessibility Checks**: Run `await expectAccessibilityGuidelines(tester)` in widget tests for interactive pages, shell chrome, and shared `core/widgets/`.
+
+---
+
+## 4. Verification Commands
 
 ```bash
 # Unit & Widget tests
@@ -42,6 +50,9 @@ fvm flutter test
 
 # Custom lint package tests
 cd packages/app_lints && fvm dart analyze && fvm dart test
+
+# Check pubspec bounds, lockfiles, and dependency_overrides
+sh tool/check_deps.sh
 
 # E2E integration tests (on connected Android/iOS emulator or device)
 fvm flutter test integration_test/ -t lib/main_dev.dart --flavor dev --dart-define-from-file=.config/dev.json

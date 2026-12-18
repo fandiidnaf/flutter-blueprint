@@ -58,7 +58,7 @@ Never hardcode `fontSize` in `TextStyle(...)` or `.copyWith(fontSize: ...)` insi
 - **`AppMotion`**:
   - Durations: `zero` (`0ms`), `fast` (`100ms`), `medium` (`200ms`), `slow` (`300ms`), `emphasis` (`400ms`), `staggerStep` (`35ms`, capped at `maxStaggerIndex = 4`).
   - Curves: `standard`, `emphasizedDecelerate`, `emphasizedAccelerate`, `decelerate`, `accelerate`, `pop`.
-  - Always respect `MediaQuery.disableAnimationsOf(context)` via `AppMotion.resolveDuration` / `AppMotion.isReducedMotion` and shared widgets (`AppAnimatedCounter`, `AppAnimatedEntrance`, `AppAnimatedPress`, `AppAnimatedSwitcher`, `AppPageTransitions`).
+  - Always respect `MediaQuery.disableAnimationsOf(context)` via `AppMotion.resolveDuration` / `AppMotion.isReducedMotion` and shared widgets (`AppAnimatedCounter`, `AppAnimatedEntrance`, `AppAnimatedPress`, `AppAnimatedSwitcher`, `AppAnimatedChevron`, `AppPageTransitions.adaptive` / `fadeThrough`).
 
 ---
 
@@ -72,4 +72,33 @@ Never hardcode `fontSize` in `TextStyle(...)` or `.copyWith(fontSize: ...)` insi
 
 ## 7. Widget Previews (`@AppPreview`)
 
-Use `@AppPreview(...)` from `package:flutter_blueprint/core/widgets/widget_preview.dart` instead of raw `@Preview(...)` so previews automatically mount `AppTheme`, `AppLocalizations`, and `0.85–2.0` text-scale clamping. Run with `fvm flutter widget-preview start`.
+Use `@AppPreview(...)` from `package:flutter_blueprint/core/widgets/widget_preview.dart` instead of raw `@Preview(...)` so previews automatically mount `AppTheme`, `AppLocalizations`, and `0.85–2.0` text-scale clamping. Run with `fvm flutter widget-preview start` (and if root `pubspec.yaml` ever carries ADR-approved `dependency_overrides`, sync `.widget_preview/pubspec.yaml` via `sh tool/sync_widget_preview_overrides.sh`).
+
+---
+
+## 8. Figma Auto Layout (`HUG` / `FIXED` / `FILL`) & Form Input Standard
+
+- **`"HUG"` / `"FIXED"` / `"FILL"`**: Let `Padding` + child sizing determine `"HUG"` nodes organically (no hardcoded height boxes), lock dimensions only on `"FIXED"` nodes, and use `Expanded`/`Flexible`/`CrossAxisAlignment.stretch` on `"FILL"`.
+- **Text Inputs**: Always use `AppTextFormField` / `AppTextFormField.search` (`lib/core/widgets/inputs/`), never standalone raw `TextField`.
+- **Input Actions & Numeric Validation**:
+  - Every editable `AppTextFormField` / `TextFormField` in `lib/features/**` and `lib/navigation/**` MUST set `textInputAction:` explicitly (`text_field_input_action` `ERROR` rule).
+  - Every numeric/phone field (`TextInputType.phone`, `.number`, `.numberWithOptions`) MUST configure non-empty `inputFormatters:` AND `validator:` / `errorText:` (`numeric_input_validation` `ERROR` rule).
+  - Validate emails with `EmailValidator` (`lib/core/utils/email_validator.dart`). Picker fields opening bottom sheets should render `AppAnimatedChevron(isExpanded: ...)` (`lib/core/widgets/motion/app_animated_chevron.dart`).
+- **Scrollable Form Error Reveal (`FormErrorScrollHelper`)**:
+  - Use `FormErrorScrollHelper` + `FormErrorTarget` (`lib/core/widgets/inputs/form_error_scroll_helper.dart`) to smoothly reveal off-screen invalid fields (`AppMotion.slow` + `AppMotion.decelerate`, respecting reduced motion) without jumping when already visible. Pass caller-managed `FocusNode` only for editable inputs, and pass `scrollController:` on lazy/multi-item `ListView`s.
+
+---
+
+## 9. Standardized Overlays, Shimmers & SnackBars (`overlays/` & `feedback/`)
+
+Never call raw `showModalBottomSheet`, `showDialog`, `showGeneralDialog`, `ScaffoldMessenger`, or construct `Dialog`, `AlertDialog`, `BottomSheet`, or `SnackBar` inside `lib/features/**` or `lib/navigation/**` (`avoid_raw_modals_and_snackbars`, `ERROR`):
+
+- **Bottom Sheets (`lib/core/widgets/overlays/app_bottom_sheet.dart`, `app_selection_bottom_sheet.dart`)**:
+  - Rounded top `AppRadius.large`, `4dp` top accent border (`AppBottomSheetTone`), `SafeArea(top: false)`, keyboard `viewInsets`, `Semantics(header: true)`, close button, and optional `footer`.
+  - Use `showAppBottomSheet<T>(..., routeName: ...)` or `showAppSelectionBottomSheet<T>(..., searchable: ...)` for single-select / searchable pickers.
+- **Dialogs (`lib/core/widgets/overlays/app_dialog.dart`)**:
+  - Uses `showGeneralDialog` with reduced-motion-aware fade+scale transition and `AppAdaptiveButtonRow` (`lib/core/widgets/buttons/app_adaptive_button_row.dart`) so long localized actions stack cleanly at `2.0x` text scale.
+  - Variants: `showAppConfirmDialog` (`AppDialog.confirm`), `showAppInfoDialog` (`AppDialog.info`), and `showAppDialog` (`AppDialog.custom`).
+- **SnackBars & Shimmers (`lib/core/widgets/feedback/app_snack_bar.dart`, `app_shimmer.dart`)**:
+  - Use `AppSnackBar.show(...)` (`info`, `success`, `warning`, `error`) and `AppSnackBar.showFailure(...)` (with `hideCurrentSnackBar()` and `Semantics(liveRegion: true)`).
+  - Use `AppShimmer` / `AppShimmerBox` for loading skeleton placeholders with reduced-motion static fallback.

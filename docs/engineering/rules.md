@@ -10,6 +10,7 @@ Standards enforced across human engineers and AI agents in `flutter-blueprint`.
 - **English Code Identifiers**: All feature folders, file names (`snake_case.dart`), classes/enums/extensions (`PascalCase`), methods/variables (`camelCase`), and route identifiers (`AppRoute.name`, `AppRoute.path`) MUST be in **English**. Localized copy lives exclusively in `lib/l10n/*.arb`.
 - **Anti-Redundancy / Core Reuse**: Check `lib/core/{utils,widgets,extensions}/` before creating helpers or UI widgets; extract shared logic/UI intended for `>= 2` features into `lib/core/`.
 - **Analyzer Hygiene**: `always_use_package_imports: true`, `directives_ordering: true`, `cancel_subscriptions: true`, `close_sinks: true`, `prefer_single_quotes: true`.
+- **Centralized Observability & Logging**: Route all logs through `AppLogger` (`lib/core/logging/app_logger.dart`), `AppRouteObserver`, `AppBlocObserver`, `AppUserActionTracker`, and `NetworkLoggingInterceptor`. Never use raw `print(...)`, `debugPrint(...)`, or `dart:developer` outside `lib/core/logging/`. Implement `LogFieldsConvertible` (`toLogFields()`) on every `Equatable` domain entity and BLoC/Cubit state/event (see [Observability Guide](logging.md)).
 - **Per-Folder `README.md`**: Every `lib/core/*` folder, `lib/navigation/`, and `lib/features/<feature>/` root must contain a concise `README.md`.
 
 ### File Modularization & Subfolder Grouping
@@ -22,7 +23,7 @@ Standards enforced across human engineers and AI agents in `flutter-blueprint`.
 
 ## 2. Custom Lints (`packages/app_lints`)
 
-Built using Dart's native **`analysis_server_plugin`** and wired into root `analysis_options.yaml`.
+Built using Dart's native **`analysis_server_plugin`** (18 rules: 14 `ERROR`, 4 `WARNING`) and wired into root `analysis_options.yaml`.
 
 | Rule ID | Severity | Scope | What It Enforces |
 | --- | --- | --- | --- |
@@ -32,7 +33,14 @@ Built using Dart's native **`analysis_server_plugin`** and wired into root `anal
 | `hardcoded_font_sizes` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Blocks `TextStyle(fontSize: ...)` and `.copyWith(fontSize: ...)` |
 | `spacing_tokens` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Enforces `AppSpacing.space*` in `EdgeInsets.*` and spacer `SizedBox` |
 | `radius_tokens` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Enforces `AppRadius.*` in `BorderRadius.circular` / `Radius.circular` |
-| `avoid_single_child_scroll_view_column` | `WARNING` | `lib/**` | Warns on vertical `SingleChildScrollView` wrapping `Column`; prefer `ListView` |
+| `avoid_single_child_scroll_view_column` | `ERROR` | `lib/**` | Blocks vertical `SingleChildScrollView` wrapping `Column`; use `ListView` or `CustomScrollView` |
+| `avoid_nested_scroll_column_or_width_wrapper` | `ERROR` | `lib/**` | Blocks `ListView(Column)`, outer `Center`/`Align`/width-`ConstrainedBox` around `ListView`, and `SliverFillRemaining(Column)` without `MainAxisSize.min` |
+| `avoid_raw_logging_calls` | `ERROR` | `lib/**` (except `core/logging/`) | Blocks raw `print`, `debugPrint*`, and `import 'dart:developer'` outside `lib/core/logging/` |
+| `avoid_raw_modals_and_snackbars` | `ERROR` | `lib/**` (except `core/widgets/`, `core/theme/`) | Blocks raw `showModalBottomSheet`, `showDialog`, `ScaffoldMessenger`, `Dialog`/`SnackBar`/`BottomSheet`; use `AppBottomSheet`/`AppDialog`/`AppSnackBar` |
+| `text_field_input_action` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Requires editable `AppTextFormField` / `TextFormField` (except `.search`, `.compact`, `readOnly`, or `onTap` pickers) to set `textInputAction:` |
+| `numeric_input_validation` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Requires editable numeric/phone fields to configure both `inputFormatters:` and `validator:`/`errorText:` |
+| `log_fields_convertible` | `ERROR` | entities, states & events | Requires every `Equatable` domain entity and BLoC/Cubit state/event to implement `LogFieldsConvertible` (`toLogFields()`) |
+| `avoid_unsafe_emit_after_await` | `ERROR` | `lib/**` (`Bloc` & `Cubit`) | Disallows unguarded `emit(...)` after `await` without `safeEmit(...)` or `isClosed`/`emit.isDone` checks |
 | `hardcoded_ui_strings` | `WARNING` | `lib/features/**`, `lib/navigation/**` | Flags inline string literals in `Text(...)` and `InputDecoration(labelText/hintText)` |
 | `route_string_literals` | `WARNING` | `lib/features/**`, `lib/navigation/**` | Encourages `<Feature>Routes.*` / `AppRoute` over inline `context.go('/...')` strings |
 | `motion_tokens` | `WARNING` | `lib/features/**`, `lib/navigation/**` | Encourages `AppMotion.*` tokens over hardcoded `Duration(...)`, `Curves.*`, and `Cubic(...)` |
@@ -40,7 +48,14 @@ Built using Dart's native **`analysis_server_plugin`** and wired into root `anal
 
 ---
 
-## 3. Git & Commit Rules
+## 3. API Endpoint Registry & Dependency Hygiene
+
+- **API Endpoint Registry Sync Rule**: Any change adding, altering, or connecting a `DataSource` to `ApiClient` MUST update [`docs/contracts/api_endpoint_registry.md`](../contracts/api_endpoint_registry.md) and the owning feature's `README.md`.
+- **Latest Dependencies & Verification (`tool/check_deps.sh`)**: Follow the Strict Latest Policy on `pub.dev` (see [Platforms & Dependency Tooling](platforms.md)), keep `^X.Y.Z` bounds synced with `pubspec.lock`, and run `sh tool/check_deps.sh` after any change to `pubspec.yaml` or `packages/app_lints/pubspec.yaml`.
+
+---
+
+## 4. Git & Commit Rules
 
 - **No Automatic Commits**: Never commit changes unless explicitly asked by the user.
 - **Conventional Commits with Scope**: `<type>(<scope>): <short imperative summary>` (`feat`, `fix`, `refactor`, `docs`, `chore`, `test`, `ci`, `build`, `perf`).

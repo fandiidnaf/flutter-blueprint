@@ -8,8 +8,9 @@ Production-ready, AI-assisted Flutter template implementing a **Lean 3-Layer Cle
 
 - **Lean 3-Layer Clean Architecture**: Feature vertical slices (`domain/`, `data/`, `presentation/`, `di/`) with optional UseCases, `Equatable` entities, strict `JsonParser` DTOs, `dart_either` `Either<AppFailure, T>`, and `GetIt` composition roots.
 - **Material 3 Native Design System**: Light + Dark `ColorScheme`, `AppExtendedColors`, `AppSpacing` (8dp grid), `AppRadius`, `AppMotion` (reduced-motion aware), `AppBreakpoints`, and `PlusJakartaSans` typography—with zero `AppText` wrappers.
-- **Custom Static Guardrails (`packages/app_lints`)**: 11 native `analysis_server_plugin` rules enforcing layer boundaries, M3 design tokens, localized strings, typed routing, and scroll performance.
-- **Reusable Core UI & Layout Showcase**: `AppButton`, `AppTextFormField`, `AppErrorView`, `AppEmptyView`, `AppOverflowTooltip`, `QuantityStepper`, `SegmentedTabSwitch`, `AppHeaderBackground`, `AppStickyActionBottomBar`, `ResponsiveBuilder`, and `AppAnimated*` primitives.
+- **Custom Static Guardrails (`packages/app_lints`)**: 18 native `analysis_server_plugin` rules (14 `ERROR`, 4 `WARNING`) enforcing layer boundaries, M3 design tokens, localized strings, typed routing, logging/redaction, modal/snackbar centralization, form input safety, async Cubit safety, and scroll performance.
+- **Structured Observability & Modular Networking**: `AppLogger`, `ILogBuffer` / `InMemoryLogBuffer` ring buffer with `LogRedactor`, `AppBlocObserver`, `AppRouteObserver`, `AppUserActionTracker`, and split Dio interceptors (`NetworkLoggingInterceptor` with cURL & cleaned stack traces).
+- **Reusable Core UI & Overlays**: `AppButton`, `AppAdaptiveButtonRow`, `AppTextFormField`, `FormErrorScrollHelper`, `AppBottomSheet`, `AppSelectionBottomSheet`, `AppDialog`, `AppSnackBar`, `AppShimmer`, `AppErrorView`, `AppEmptyView`, `AppOverflowTooltip`, `QuantityStepper`, `SegmentedTabSwitch`, `AppHeaderBackground`, `AppStickyActionBottomBar`, `ResponsiveBuilder`, and `AppAnimated*` primitives (`SafeEmitMixin` for async Cubits).
 - **AI-Native Engineering**: Includes [AGENTS.md](AGENTS.md), engineering docs, ADRs, and reusable `.agent/skills/` workflows.
 
 ---
@@ -73,6 +74,9 @@ fvm flutter test
 # Custom lint plugin tests
 cd packages/app_lints && fvm dart analyze && fvm dart test
 
+# Dependency bounds & override hygiene check
+sh tool/check_deps.sh
+
 # E2E integration tests (requires connected emulator/device)
 fvm flutter test integration_test/ -t lib/main_dev.dart --flavor dev --dart-define-from-file=.config/dev.json
 
@@ -101,8 +105,11 @@ fvm flutter widget-preview start
 - [docs/README.md](docs/README.md) — Documentation index
 - [docs/engineering/architecture.md](docs/engineering/architecture.md) — Lean 3-Layer Clean Architecture & multi-host networking
 - [docs/engineering/design-system.md](docs/engineering/design-system.md) — Material 3 tokens, accessibility, motion & `l10n`
-- [docs/engineering/rules.md](docs/engineering/rules.md) — Coding conventions, `app_lints` rules & modularization
+- [docs/engineering/rules.md](docs/engineering/rules.md) — Coding conventions, 18 `app_lints` rules & modularization
+- [docs/engineering/logging.md](docs/engineering/logging.md) — Structured observability, redaction & `ILogBuffer` guide
+- [docs/engineering/platforms.md](docs/engineering/platforms.md) — Android `newDsl`/`builtInKotlin` + security, iOS SPM & `tool/check_deps.sh`
 - [docs/engineering/testing.md](docs/engineering/testing.md) — Unit, Widget, accessibility & E2E standards
+- [docs/contracts/api_endpoint_registry.md](docs/contracts/api_endpoint_registry.md) — Code-verified API endpoint registry template
 - [docs/operations/new-project-checklist.md](docs/operations/new-project-checklist.md) — Starting a new project from this template
 - [docs/operations/template-sync.md](docs/operations/template-sync.md) — Porting improvements back from active apps
 - [ADR/README.md](ADR/README.md) — Architectural Decision Records

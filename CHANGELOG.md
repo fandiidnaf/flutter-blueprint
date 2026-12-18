@@ -2,6 +2,16 @@
 
 All notable template updates and generalizations synced into `flutter-blueprint` are documented here.
 
+## [1.1.0] - 2026-12-18
+
+### Added & Synced from `pesantrenqu-mpos-mobile-v2`
+- **Structured Observability & Logging (`lib/core/logging/`, `ADR-0004`):** Ported `LoggingConfig`, `AppLogLevel`, `LogFieldsConvertible`, `LogRedactor`, `ILogBuffer` / `InMemoryLogBuffer`, `LogPrinter`, `AppLogger`, `AppBlocObserver`, `AppUserActionTracker`, and `AppRouteObserver`, wired into `bootstrapApp`, `core_module.dart`, and `AppRouter`.
+- **Modular Dio Interceptors & Network Logging (`lib/core/network/`):** Split networking into `interceptors/{auth_header,base_url,session_error}_interceptor.dart` and `logging/{curl_formatter,network_logging_interceptor,stack_trace_cleaner}.dart`, plus `postMultipart` and `callerStackExtraKey` support in `ApiClient`.
+- **Async Cubit Safety & Utilities:** Added `SafeEmitMixin<State>` (`lib/core/bloc/safe_emit_mixin.dart`), zero-dependency `EmailValidator`, and `captureRepaintBoundaryPng` (`lib/core/utils/`).
+- **Overlays, Shimmers, Adaptive Transitions & Form UX (`lib/core/widgets/`, `lib/navigation/`):** Added `AppBottomSheet`, `AppSelectionBottomSheet`, `AppDialog`, `AppSnackBar`, `AppShimmer`, `AppAdaptiveText`, `AppAdaptiveButtonRow`, `FormErrorScrollHelper`, `AppAnimatedChevron`, and `AppPageTransitions.adaptive`.
+- **Expanded Custom Lints (`packages/app_lints`):** Expanded from 11 to **18 rules** (14 `ERROR`, 4 `WARNING`), promoting `avoid_single_child_scroll_view_column` to `ERROR` and adding `avoid_nested_scroll_column_or_width_wrapper`, `avoid_raw_logging_calls`, `avoid_raw_modals_and_snackbars`, `log_fields_convertible`, `avoid_unsafe_emit_after_await`, `text_field_input_action`, and `numeric_input_validation` (27 lint unit tests).
+- **Tooling, Deps & Android Security Defaults (`ADR-0005`):** Added `tool/{check_deps.sh,run.sh,sync_widget_preview_overrides.sh}`, set `minSdk >= 24`, `android:allowBackup="false"`, and `android:enableOnBackInvokedCallback="true"`, synced `pubspec.yaml` & `packages/app_lints/pubspec.yaml` latest bounds, added `docs/contracts/api_endpoint_registry.md` template, updated ADRs, engineering guides, `AGENTS.md`, and `.agent/skills/*`.
+
 ## [1.0.1] - 2026-12-15
 
 ### Security & Tooling

@@ -11,8 +11,9 @@ lib/navigation/
 ├─ app_router.dart                 # Master GoRouter instance (initial: /home), shell & redirects
 ├─ config/                         # Core router contracts, auth guard & transitions
 │  ├─ app_route.dart               # AppRoute (name + path) & NavigationContextExt
+│  ├─ app_route_observer.dart      # AppRouteObserver forwarding push/pop/replace to AppLogger
 │  ├─ auth_session_notifier.dart   # ChangeNotifier driving GoRouter.refreshListenable
-│  └─ app_page_transitions.dart    # GoRouter CustomTransitionPage builders (slideFade, fadeThrough)
+│  └─ app_page_transitions.dart    # GoRouter transition builders (adaptive, slideFade, fadeThrough)
 ├─ shell/                          # 3-tab adaptive shell (page, tab enum, bottom bar, rail)
 │  ├─ main_shell_page.dart         # ResponsiveBuilder coordinator for compact/medium/expanded
 │  ├─ main_shell_tab.dart          # MainShellTab enum, active/inactive SVGs, role visibility hook

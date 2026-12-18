@@ -50,7 +50,8 @@ Page/Widget ─▶ Bloc/Cubit ─▶ [Optional UseCase] ─▶ Repository (inter
 
 ### Presentation Layer (`features/<f>/presentation/`)
 - **Prefer Cubit** for simple flows; **use Bloc** for complex event transformers/debouncing or multi-input orchestration.
-- **Single immutable State** extending `Equatable` (typically `status` enum + data + `AppFailure`).
+- **Async Emit Safety**: On any `Cubit` with `async` methods, mix in `SafeEmitMixin<State>` (`lib/core/bloc/safe_emit_mixin.dart`), emit via `safeEmit(...)` after `await`, and check `if (isClosed) return;` before subsequent async steps; on `Bloc`, check `if (emit.isDone || isClosed) return;` after `await` (enforced by `avoid_unsafe_emit_after_await` in `app_lints`).
+- **Single immutable State** extending `Equatable` (typically `status` enum + data + `AppFailure`) and implementing `LogFieldsConvertible` (`toLogFields()`) so `AppBlocObserver` logs clean per-field state diffs (enforced by `log_fields_convertible` in `app_lints`).
 - Dispatch initial loads inside the route's `BlocProvider(create: (_) => sl<MyCubit>()..load())`, never inside `Widget.build`.
 - Keep `pages/*_page.dart` focused on screen composition and split reusable sections into `presentation/widgets/`.
 
@@ -68,11 +69,12 @@ Page/Widget ─▶ Bloc/Cubit ─▶ [Optional UseCase] ─▶ Repository (inter
 ## 4. Multi-Host Networking (`dio`)
 
 - `ApiHost` (`lib/core/config/api_host.dart`) models target backend services (`main`, `auth`, `assets`; extend per project).
-- `ApiClient` (`lib/core/network/api_client.dart`) attaches:
-  1. `BaseUrlInterceptor`: resolves `options.baseUrl` from `ApiHost` + `EnvConfig`
-  2. `AuthHeaderInterceptor`: injects `X-App-ID`, `Authorization: Bearer <token>`, `X-User-ID`, `X-Tenant-ID`, `X-Device-Session`
-  3. `SessionErrorInterceptor`: triggers `onUnauthorized` on HTTP `401`
-  4. `SafeLoggingInterceptor`: debug/non-prod logging without leaking sensitive headers
+- `ApiClient` (`lib/core/network/api_client.dart`) attaches modular interceptors:
+  1. `BaseUrlInterceptor`: resolves `options.baseUrl` from `ApiHost` + `EnvConfig` (`lib/core/network/interceptors/`)
+  2. `AuthHeaderInterceptor`: injects `X-App-ID`, `Authorization: Bearer <token>`, `X-User-ID`, `X-Tenant-ID`, `X-Device-Session` (`lib/core/network/interceptors/`)
+  3. `NetworkLoggingInterceptor`: copy-friendly borderless console logging in dev/staging + always-on sanitized in-memory buffer capture (`lib/core/network/logging/` with `CurlFormatter` and `StackTraceCleaner`)
+  4. `SessionErrorInterceptor`: triggers `onUnauthorized` on HTTP `401` (`lib/core/network/interceptors/`)
+  5. `mapDioException` (`lib/core/network/dio_error_mapper.dart`): normalizes `DioException` -> `NetworkException`
 
 ---
 

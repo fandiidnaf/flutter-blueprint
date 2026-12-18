@@ -21,16 +21,18 @@ lib/
 ├─ l10n/                         # app_en.arb (template), app_id.arb, gen/
 ├─ di/injection.dart             # App-level GetIt composition root
 ├─ core/
-│  ├─ config/                    # EnvConfig, AppFlavor, ApiHost
+│  ├─ bloc/                      # SafeEmitMixin for async Cubit safety
+│  ├─ config/                    # EnvConfig, LoggingConfig, AppFlavor, ApiHost
 │  ├─ di/                        # service_locator.dart & registerCoreModule
 │  ├─ error/                     # AppFailure, NetworkException, safeRepositoryCall
 │  ├─ extensions/                # context.textTheme, context.colorScheme, context.l10n, TextStyleExt
-│  ├─ network/                   # Dio ApiClient & interceptors
+│  ├─ logging/                   # AppLogger, ILogBuffer, LogRedactor, AppBlocObserver, AppUserActionTracker
+│  ├─ network/                   # Dio ApiClient, modular interceptors/, and logging/ (cURL & stack cleaner)
 │  ├─ services/                  # Platform/vendor interfaces (I*Service) & Noop/Impl
 │  ├─ storage/                   # ISessionStore & persistence adapters
 │  ├─ theme/                     # M3 ColorScheme (light/dark), AppExtendedColors, AppSpacing, AppRadius, AppMotion
-│  ├─ utils/                     # JsonParser, formatters, AppLogger
-│  └─ widgets/                   # Reusable Material 3 widgets & @AppPreview helpers
+│  ├─ utils/                     # JsonParser, EmailValidator, repaint_boundary_capture, AppLogger barrel
+│  └─ widgets/                   # Reusable Material 3 widgets, overlays/, feedback/, inputs/ & @AppPreview
 ├─ features/
 │  └─ <feature>/
 │     ├─ domain/                 # entity/ (Equatable), repository/ (abstract), [usecase/] (optional)
@@ -45,6 +47,7 @@ lib/
 1. **Pure 3-Layer Clean Architecture**:
    - `domain/` is pure Dart (no Flutter, Dio, GetIt, GoRouter, Bloc, or `data/` imports).
    - `usecase/` is **optional**—create a UseCase only when business validation or multi-step orchestration exists; simple CRUD calls the `Repository` interface directly from `Bloc`/`Cubit`.
+   - **Async Emit Safety & Logging Models**: On `Cubit` with `async` methods, mix in `SafeEmitMixin<State>` (`lib/core/bloc/safe_emit_mixin.dart`) and emit via `safeEmit(...)` (`avoid_unsafe_emit_after_await`); on `Bloc`, check `if (emit.isDone || isClosed) return;` after `await`. Implement `LogFieldsConvertible` (`toLogFields()`) on every `Equatable` domain entity and BLoC/Cubit state/event (`log_fields_convertible`).
    - Features MUST NOT import other features directly; cross-feature state/contracts live in `lib/core/`.
    - `get_it` (`sl`) is resolved only in DI/composition roots, navigation, and `main_*.dart`—never inside widgets, repositories, or datasources.
 2. **Material 3 Native Only**:
@@ -53,7 +56,11 @@ lib/
    - **Motion & Animation Rule**: Keep motion snappy and purposeful (`AppMotion` tokens in `100–300ms`, `lib/core/widgets/motion/app_animated_*.dart`, `AppPageTransitions`). Always respect `MediaQuery.disableAnimationsOf(context)` via `AppMotion.resolveDuration` / `AppMotion.isReducedMotion`.
    - All user-facing strings must live in `lib/l10n/*.arb` and be read via `context.l10n`.
    - **Edge-to-Edge & SafeArea Rule**: App runs edge-to-edge (`SystemUiMode.edgeToEdge`) with transparent Light/Dark `SystemUiOverlayStyle`. **Never** wrap an outer `Scaffold` in `SafeArea`; keep backgrounds flowing behind system bars while placing `SafeArea` inside `Scaffold.body` (or bottom bar `SafeArea(top: false)`).
-   - **Figma `HUG` / `FIXED` / `FILL` & Input Rule**: Use natural `Padding` / intrinsic sizing for `"HUG"` nodes, fixed dimensions only for `"FIXED"` nodes, and `Expanded`/`stretch` for `"FILL"`. Always use shared `AppTextFormField` widgets instead of raw `TextField`.
+   - **Figma `HUG` / `FIXED` / `FILL`, Inputs, Overlays & Validation Rule**:
+     - Use natural `Padding` / intrinsic sizing for `"HUG"` nodes, fixed dimensions only for `"FIXED"` nodes, and `Expanded`/`stretch` for `"FILL"`.
+     - Always use shared `AppTextFormField` widgets instead of raw `TextField`; pass explicit `textInputAction:` on editable fields (`text_field_input_action`), provide `inputFormatters:` + `validator:`/`errorText:` on numeric/phone fields (`numeric_input_validation`), use `FormErrorScrollHelper` to reveal off-screen errors smoothly, and animate sheet chevrons with `AppAnimatedChevron`.
+     - Always route modals and snackbars through `AppBottomSheet` / `AppSelectionBottomSheet`, `AppDialog`, and `AppSnackBar` (`avoid_raw_modals_and_snackbars`).
+   - **Observability Rule**: Never call `print`, `debugPrint*`, or `dart:developer` outside `lib/core/logging/` (`avoid_raw_logging_calls`). Route logs through `AppLogger`, `ILogBuffer`, `AppRouteObserver`, `AppBlocObserver`, `AppUserActionTracker`, and `NetworkLoggingInterceptor`.
    - **Accessibility Rule (4 Pillars)**:
      - Mark headings with `Semantics(header: true)`, dynamic error containers with `Semantics(liveRegion: true, container: true)`, icon-only controls with `tooltip:` / `semanticsLabel:`, decorative icons/SVGs with `excludeFromSemantics: true` / `ExcludeSemantics`, and custom tabs with `MergeSemantics` + `SemanticsRole`.
      - Standard interactive controls must be at least `48×48dp` (`kMinInteractiveDimension`), except intentionally compact controls (`QuantityStepper`, `SegmentedTabSwitch`).
@@ -75,12 +82,14 @@ lib/
    - **Services Subfolder Rule**: Group each platform/vendor service under `lib/core/services/<service>/` with separate interface and implementation files.
    - **Subfolder Grouping Rule**: Whenever a folder across `lib/core/*`, `lib/features/<feature>/domain/{entity,repository,usecase}`, `lib/features/<feature>/data/{datasource,model,repository}`, `lib/features/<feature>/presentation/{bloc,cubit,widgets}`, or `lib/navigation/*` reaches `>= 4` Dart files across `>= 2` distinct topics, group into `<topic>/` subfolders (`>= 2` files per subfolder) and mirror 1:1 in `test/`.
    - **File Modularization Rule**: Keep one primary public widget or responsibility per file (`~200` lines as a review signal to split).
+   - **API Endpoint Registry & Dependency Hygiene**: Any change adding/modifying remote endpoints in a `DataSource` MUST update `docs/contracts/api_endpoint_registry.md`. Follow the strict latest `pub.dev` dependency policy and run `sh tool/check_deps.sh` after `pubspec.yaml` updates.
 
 ## Verification Commands
 
 - Analyze & custom lints: `fvm flutter analyze`
 - Unit & Widget tests: `fvm flutter test`
 - Custom lint tests: `cd packages/app_lints && fvm dart analyze && fvm dart test`
+- Dependency audit & lockfile sync: `sh tool/check_deps.sh`
 - E2E integration tests: `fvm flutter test integration_test/ -t lib/main_dev.dart --flavor dev --dart-define-from-file=.config/dev.json`
 - Generate l10n: `fvm flutter gen-l10n`
 - Generate assets/fonts: `fvm dart run build_runner build --delete-conflicting-outputs`

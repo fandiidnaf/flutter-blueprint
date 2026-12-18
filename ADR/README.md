@@ -9,3 +9,7 @@ Create a new ADR whenever a decision changes layer boundaries, core packages, st
 | --- | --- | --- |
 | [0001](0001-base-architecture-and-stack.md) | Base Architecture, Core Stack, M3 Design System, and Tooling | Accepted |
 | [0002](0002-motion-and-animation-system.md) | Motion & Animation System | Accepted |
+| [0004](0004-observability-and-logging.md) | Structured Observability, Redacted Log Buffer & Developer Logging | Accepted |
+| [0005](0005-android-built-in-kotlin-ios-spm-and-tooling.md) | Android Modern Gradle (`newDsl` / `builtInKotlin`), iOS SPM & Dependency Hygiene | Accepted |
+
+*(Note: ADR-0003 is reserved for downstream app session/domain context decisions not applicable to the generic blueprint.)*

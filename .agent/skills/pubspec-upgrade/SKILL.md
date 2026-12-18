@@ -1,21 +1,33 @@
 ---
 name: pubspec-upgrade
-description: Audit pubspec.yaml for outdated dependencies, research changelogs and breaking changes online, propose a safe upgrade plan, apply upgrades, fix breakages, and verify with analyze and tests.
+description: Enforce strict latest-package policy when adding dependencies, audit pubspec.yaml and packages/app_lints for outdated dependencies, research changelogs online, apply upgrades, and verify with check_deps.sh, analyze, and tests.
 ---
 
-# Pubspec Outdated Checker & Safe Upgrader
+# Pubspec Latest Enforcer & Safe Upgrader
 
-Use this skill when the user asks to check, audit, or upgrade packages in `pubspec.yaml` (or `packages/app_lints/pubspec.yaml`).
+Use this skill whenever adding a new package/plugin OR checking, auditing, or upgrading dependencies in `pubspec.yaml` and `packages/app_lints/pubspec.yaml`.
 
-## Workflow
+## Adding a New Package (Strict Latest Rule)
+
+1. **Always resolve from `pub.dev` latest**:
+   - Prefer `fvm flutter pub add <package>` (or `cd packages/app_lints && fvm dart pub add <package>`) rather than typing version constraints by hand.
+   - If editing `pubspec.yaml` manually, verify the latest stable version on `https://pub.dev/packages/<package>` first and write the exact `^<latest>` caret floor.
+2. **Check official latest setup docs & native compliance (`pub.dev` README)**:
+   - Verify and apply all required Android (`AndroidManifest.xml`, `build.gradle.kts` `minSdk`/`compileSdk`, `allowBackup`), iOS (`Info.plist`, `AppDelegate.swift`, Swift Package Manager), and Dart lifecycle requirements.
+3. **Verify compatibility**:
+   - Check SDK constraint compatibility with `.fvmrc` (`Flutter 3.50.1` / `Dart 3.14.0`).
+
+## Upgrade Workflow
 
 ### 1. Inspect Current & Outdated Versions
-Run inside the project root:
+Run inside the project root and `packages/app_lints`:
 ```bash
 fvm flutter pub outdated
+(cd packages/app_lints && fvm dart pub outdated)
+sh tool/check_deps.sh
 ```
 Separate findings into:
-- **Patch / Minor updates** (compatible under current constraints)
+- **Patch / Minor / Stale Floor updates** (sync `^X.Y.Z` caret floors to match `pubspec.lock` / `pub.dev` latest)
 - **Major / Breaking updates** (new major version in `Resolvable` or `Latest`)
 
 ### 2. Check Changelogs & Breaking Changes Online
@@ -31,14 +43,21 @@ Before editing `pubspec.yaml` for major upgrades, summarize for the user:
 - Any blocked packages (and why)
 
 ### 4. Apply Upgrade & Handle Breakages
-1. Update version constraints in `pubspec.yaml` (avoid blind `any` or unnecessary `dependency_overrides`).
-2. Run `fvm flutter pub get`.
+1. Update version constraints in `pubspec.yaml` / `packages/app_lints/pubspec.yaml` so every `^X.Y.Z` lower bound matches the latest resolved version (never use `any` or unapproved `dependency_overrides`; if `.widget_preview/` exists alongside `dependency_overrides`, run `sh tool/sync_widget_preview_overrides.sh`).
+2. Run:
+   ```bash
+   fvm flutter pub upgrade
+   fvm flutter pub get
+   (cd packages/app_lints && fvm dart pub upgrade)
+   ```
 3. Regenerate assets/l10n if relevant (`fvm flutter gen-l10n` and `fvm dart run build_runner build --delete-conflicting-outputs`).
-4. Fix all analyzer/compiler breakages and deprecated API calls in `lib/` and `test/`.
+4. Fix all analyzer/compiler breakages and deprecated API calls in `lib/`, `packages/app_lints/`, and `test/`.
 
 ### 5. Mandatory Verification
 Run and confirm all pass with zero errors:
 ```bash
+sh tool/sync_widget_preview_overrides.sh
+sh tool/check_deps.sh
 fvm flutter analyze
 fvm flutter test
 cd packages/app_lints && fvm dart analyze && fvm dart test
