@@ -3,7 +3,8 @@ import 'package:flutter_blueprint/core/logging/app_logger.dart';
 import 'package:flutter_blueprint/core/logging/buffer/app_log_buffer.dart';
 import 'package:flutter_blueprint/core/logging/observers/app_user_action_tracker.dart';
 import 'package:flutter_blueprint/core/network/api_client.dart';
-import 'package:flutter_blueprint/core/storage/session_store.dart';
+import 'package:flutter_blueprint/core/storage/prefs/prefs_storage.dart';
+import 'package:flutter_blueprint/core/storage/session/session_store.dart';
 import 'package:flutter_blueprint/core/theme/locale_cubit.dart';
 import 'package:flutter_blueprint/core/theme/theme_mode_cubit.dart';
 import 'package:get_it/get_it.dart';
@@ -14,6 +15,7 @@ void registerCoreModule(
   GetIt target,
   EnvConfig envConfig, {
   void Function()? onUnauthorized,
+  IPrefsStorage? prefsStorage,
 }) {
   target.registerSingleton<EnvConfig>(envConfig);
   target.registerLazySingleton<ILogBuffer>(
@@ -33,6 +35,9 @@ void registerCoreModule(
     dispose: (_) => AppUserActionTracker.unbind(),
   );
   target.registerLazySingleton<ISessionStore>(InMemorySessionStore.new);
+  target.registerLazySingleton<IPrefsStorage>(
+    () => prefsStorage ?? SharedPrefsStorage(logger: target<AppLogger>()),
+  );
   target.registerLazySingleton<ApiClient>(
     () => ApiClient(
       envConfig: target<EnvConfig>(),
@@ -41,6 +46,10 @@ void registerCoreModule(
       onUnauthorized: onUnauthorized ?? () {},
     ),
   );
-  target.registerLazySingleton<ThemeModeCubit>(ThemeModeCubit.new);
-  target.registerLazySingleton<LocaleCubit>(LocaleCubit.new);
+  target.registerLazySingleton<ThemeModeCubit>(
+    () => ThemeModeCubit(prefsStorage: target<IPrefsStorage>()),
+  );
+  target.registerLazySingleton<LocaleCubit>(
+    () => LocaleCubit(prefsStorage: target<IPrefsStorage>()),
+  );
 }

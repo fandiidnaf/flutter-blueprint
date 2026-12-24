@@ -9,7 +9,7 @@ import 'package:flutter_blueprint/core/network/interceptors/base_url_interceptor
 import 'package:flutter_blueprint/core/network/interceptors/session_error_interceptor.dart';
 import 'package:flutter_blueprint/core/network/logging/network_logging_interceptor.dart';
 import 'package:flutter_blueprint/core/network/request_extra_keys.dart';
-import 'package:flutter_blueprint/core/storage/session_store.dart';
+import 'package:flutter_blueprint/core/storage/session/session_store.dart';
 
 /// Centralized HTTP client wrapping [Dio] with multi-host routing and error mapping.
 class ApiClient {

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_blueprint/core/config/env_config.dart';
-import 'package:flutter_blueprint/core/storage/session_store.dart';
+import 'package:flutter_blueprint/core/storage/session/session_store.dart';
 
 /// Injects standard client and session headers onto outgoing requests.
 class AuthHeaderInterceptor extends Interceptor {

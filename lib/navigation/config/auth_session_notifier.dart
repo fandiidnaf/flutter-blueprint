@@ -1,4 +1,4 @@
-import 'package:flutter_blueprint/core/storage/session_store.dart';
+import 'package:flutter_blueprint/core/storage/session/session_store.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Notifies [GoRouter] when authentication state changes so redirects re-run.

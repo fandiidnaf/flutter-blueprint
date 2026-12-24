@@ -1,6 +1,7 @@
 import 'package:flutter_blueprint/core/config/env_config.dart';
 import 'package:flutter_blueprint/core/network/api_client.dart';
-import 'package:flutter_blueprint/core/storage/session_store.dart';
+import 'package:flutter_blueprint/core/storage/prefs/prefs_storage.dart';
+import 'package:flutter_blueprint/core/storage/session/session_store.dart';
 import 'package:flutter_blueprint/core/theme/locale_cubit.dart';
 import 'package:flutter_blueprint/core/theme/theme_mode_cubit.dart';
 import 'package:flutter_blueprint/di/injection.dart';
@@ -20,6 +21,7 @@ void main() {
 
     expect(locator<EnvConfig>(), envConfig);
     expect(locator<ISessionStore>(), isA<InMemorySessionStore>());
+    expect(locator<IPrefsStorage>(), isA<SharedPrefsStorage>());
     expect(locator<AuthSessionNotifier>(), isA<AuthSessionNotifier>());
     expect(locator<ApiClient>(), isA<ApiClient>());
     expect(locator<ThemeModeCubit>(), isA<ThemeModeCubit>());
