@@ -176,11 +176,53 @@ abstract class AppLocalizations {
   /// **'The server took too long to respond. Please try again in a moment.'**
   String get errorTimeout;
 
+  /// Friendly connection timeout error message
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to the server in time. Please check your connection and try again.'**
+  String get errorConnectionTimeout;
+
+  /// Friendly send timeout error message
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your request took too long. Please check your connection and try again.'**
+  String get errorSendTimeout;
+
+  /// Friendly receive timeout error message
+  ///
+  /// In en, this message translates to:
+  /// **'The server took too long to reply. Please try again in a moment.'**
+  String get errorReceiveTimeout;
+
+  /// Friendly TLS certificate verification error message
+  ///
+  /// In en, this message translates to:
+  /// **'A secure connection could not be verified. Please try again on a trusted network.'**
+  String get errorBadCertificate;
+
+  /// Friendly cancelled request message
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled.'**
+  String get errorCancelled;
+
   /// Friendly unauthorized session error message
   ///
   /// In en, this message translates to:
   /// **'Your session has expired. Please sign in again to continue.'**
   String get errorUnauthorized;
+
+  /// Friendly forbidden error message
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to perform this action.'**
+  String get errorForbidden;
+
+  /// Friendly not-found error message
+  ///
+  /// In en, this message translates to:
+  /// **'The requested resource could not be found.'**
+  String get errorNotFound;
 
   /// Friendly server error message
   ///

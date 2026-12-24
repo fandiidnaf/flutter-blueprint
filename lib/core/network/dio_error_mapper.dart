@@ -19,13 +19,26 @@ String? extractApiErrorMessage(Object? data) {
 
 /// Translates [DioException] into a typed [NetworkException] without leaking
 /// raw technical transport strings into [NetworkException.message].
+///
+/// Server `badResponse` messages always take priority over generic fallbacks.
 NetworkException mapDioException(DioException error) {
   switch (error.type) {
     case DioExceptionType.connectionTimeout:
+      return NetworkException(
+        type: NetworkExceptionType.connectionTimeout,
+        cause: error,
+      );
     case DioExceptionType.sendTimeout:
+      return NetworkException(
+        type: NetworkExceptionType.sendTimeout,
+        cause: error,
+      );
     case DioExceptionType.receiveTimeout:
     case DioExceptionType.transformTimeout:
-      return NetworkException(type: NetworkExceptionType.timeout, cause: error);
+      return NetworkException(
+        type: NetworkExceptionType.receiveTimeout,
+        cause: error,
+      );
     case DioExceptionType.cancel:
       return NetworkException(
         type: NetworkExceptionType.cancelled,
@@ -34,6 +47,11 @@ NetworkException mapDioException(DioException error) {
     case DioExceptionType.connectionError:
       return NetworkException(
         type: NetworkExceptionType.noConnection,
+        cause: error,
+      );
+    case DioExceptionType.badCertificate:
+      return NetworkException(
+        type: NetworkExceptionType.badCertificate,
         cause: error,
       );
     case DioExceptionType.badResponse:
@@ -63,7 +81,6 @@ NetworkException mapDioException(DioException error) {
         message: message,
         cause: error,
       );
-    case DioExceptionType.badCertificate:
     case DioExceptionType.unknown:
       if (error.error is SocketException) {
         return NetworkException(

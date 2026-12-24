@@ -53,8 +53,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server took too long to respond. Please try again in a moment.';
 
   @override
+  String get errorConnectionTimeout =>
+      'Could not connect to the server in time. Please check your connection and try again.';
+
+  @override
+  String get errorSendTimeout =>
+      'Sending your request took too long. Please check your connection and try again.';
+
+  @override
+  String get errorReceiveTimeout =>
+      'The server took too long to reply. Please try again in a moment.';
+
+  @override
+  String get errorBadCertificate =>
+      'A secure connection could not be verified. Please try again on a trusted network.';
+
+  @override
+  String get errorCancelled => 'The request was cancelled.';
+
+  @override
   String get errorUnauthorized =>
       'Your session has expired. Please sign in again to continue.';
+
+  @override
+  String get errorForbidden =>
+      'You do not have permission to perform this action.';
+
+  @override
+  String get errorNotFound => 'The requested resource could not be found.';
 
   @override
   String get errorServer =>

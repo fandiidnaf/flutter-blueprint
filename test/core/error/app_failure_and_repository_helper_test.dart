@@ -17,9 +17,9 @@ void main() {
       );
       expect(
         AppFailure.fromNetworkException(
-          const NetworkException(type: NetworkExceptionType.timeout),
+          const NetworkException(type: NetworkExceptionType.receiveTimeout),
         ).type,
-        AppFailureType.timeout,
+        AppFailureType.receiveTimeout,
       );
       expect(
         AppFailure.fromNetworkException(

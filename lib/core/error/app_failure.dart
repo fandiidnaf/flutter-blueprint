@@ -7,6 +7,11 @@ import 'package:flutter_blueprint/l10n/gen/app_localizations.dart';
 enum AppFailureType {
   network,
   timeout,
+  connectionTimeout,
+  sendTimeout,
+  receiveTimeout,
+  badCertificate,
+  cancelled,
   unauthorized,
   forbidden,
   notFound,
@@ -33,6 +38,21 @@ class AppFailure extends Equatable implements LogFieldsConvertible {
 
   const AppFailure.timeout({String? message})
     : this(type: AppFailureType.timeout, message: message);
+
+  const AppFailure.connectionTimeout({String? message})
+    : this(type: AppFailureType.connectionTimeout, message: message);
+
+  const AppFailure.sendTimeout({String? message})
+    : this(type: AppFailureType.sendTimeout, message: message);
+
+  const AppFailure.receiveTimeout({String? message})
+    : this(type: AppFailureType.receiveTimeout, message: message);
+
+  const AppFailure.badCertificate({String? message})
+    : this(type: AppFailureType.badCertificate, message: message);
+
+  const AppFailure.cancelled({String? message})
+    : this(type: AppFailureType.cancelled, message: message);
 
   const AppFailure.unauthorized({String? message})
     : this(
@@ -83,7 +103,19 @@ class AppFailure extends Equatable implements LogFieldsConvertible {
       NetworkExceptionType.noConnection => AppFailure.network(
         message: error.message,
       ),
-      NetworkExceptionType.timeout => AppFailure.timeout(
+      NetworkExceptionType.connectionTimeout => AppFailure.connectionTimeout(
+        message: error.message,
+      ),
+      NetworkExceptionType.sendTimeout => AppFailure.sendTimeout(
+        message: error.message,
+      ),
+      NetworkExceptionType.receiveTimeout => AppFailure.receiveTimeout(
+        message: error.message,
+      ),
+      NetworkExceptionType.badCertificate => AppFailure.badCertificate(
+        message: error.message,
+      ),
+      NetworkExceptionType.cancelled => AppFailure.cancelled(
         message: error.message,
       ),
       NetworkExceptionType.unauthorized => AppFailure.unauthorized(
@@ -110,8 +142,9 @@ class AppFailure extends Equatable implements LogFieldsConvertible {
         code: error.errorCode ?? dataFormatCode,
         debugDetail: error.debugDetail,
       ),
-      NetworkExceptionType.cancelled || NetworkExceptionType.unknown =>
-        AppFailure.unexpected(message: error.message),
+      NetworkExceptionType.unknown => AppFailure.unexpected(
+        message: error.message,
+      ),
     };
   }
 
@@ -120,6 +153,21 @@ class AppFailure extends Equatable implements LogFieldsConvertible {
   final String? code;
   final int? statusCode;
   final String? debugDetail;
+
+  /// Whether this failure stems from client connectivity rather than server rejection.
+  bool get isClientNetworkIssue => switch (type) {
+    AppFailureType.network || AppFailureType.connectionTimeout => true,
+    _ => false,
+  };
+
+  /// Whether this failure represents a timeout phase.
+  bool get isTimeout => switch (type) {
+    AppFailureType.timeout ||
+    AppFailureType.connectionTimeout ||
+    AppFailureType.sendTimeout ||
+    AppFailureType.receiveTimeout => true,
+    _ => false,
+  };
 
   /// Short user-facing reference code for support reporting when available.
   String? get displayCode {
@@ -134,6 +182,7 @@ class AppFailure extends Equatable implements LogFieldsConvertible {
   }
 
   /// Resolves a user-friendly localized message using [AppLocalizations].
+  /// Server messages (when provided) always take priority over generic fallbacks.
   String toLocalizedMessage(AppLocalizations l10n) {
     final raw = message?.trim();
     if (raw != null && raw.isNotEmpty) {
@@ -142,11 +191,16 @@ class AppFailure extends Equatable implements LogFieldsConvertible {
     return switch (type) {
       AppFailureType.network => l10n.errorNetwork,
       AppFailureType.timeout => l10n.errorTimeout,
+      AppFailureType.connectionTimeout => l10n.errorConnectionTimeout,
+      AppFailureType.sendTimeout => l10n.errorSendTimeout,
+      AppFailureType.receiveTimeout => l10n.errorReceiveTimeout,
+      AppFailureType.badCertificate => l10n.errorBadCertificate,
+      AppFailureType.cancelled => l10n.errorCancelled,
       AppFailureType.unauthorized => l10n.errorUnauthorized,
+      AppFailureType.forbidden => l10n.errorForbidden,
+      AppFailureType.notFound => l10n.errorNotFound,
       AppFailureType.server => l10n.errorServer,
       AppFailureType.parse => l10n.errorDataFormat,
-      AppFailureType.forbidden ||
-      AppFailureType.notFound ||
       AppFailureType.validation ||
       AppFailureType.unexpected => l10n.errorUnexpected,
     };

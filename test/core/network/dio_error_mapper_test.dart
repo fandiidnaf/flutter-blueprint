@@ -34,7 +34,25 @@ void main() {
   });
 
   group('mapDioException', () {
-    test('maps timeouts, cancel, and connectionError', () {
+    test('maps timeout phases, badCertificate, cancel, and connectionError', () {
+      expect(
+        mapDioException(
+          DioException(
+            requestOptions: requestOptions,
+            type: DioExceptionType.connectionTimeout,
+          ),
+        ).type,
+        NetworkExceptionType.connectionTimeout,
+      );
+      expect(
+        mapDioException(
+          DioException(
+            requestOptions: requestOptions,
+            type: DioExceptionType.sendTimeout,
+          ),
+        ).type,
+        NetworkExceptionType.sendTimeout,
+      );
       expect(
         mapDioException(
           DioException(
@@ -42,7 +60,16 @@ void main() {
             type: DioExceptionType.receiveTimeout,
           ),
         ).type,
-        NetworkExceptionType.timeout,
+        NetworkExceptionType.receiveTimeout,
+      );
+      expect(
+        mapDioException(
+          DioException(
+            requestOptions: requestOptions,
+            type: DioExceptionType.badCertificate,
+          ),
+        ).type,
+        NetworkExceptionType.badCertificate,
       );
       expect(
         mapDioException(

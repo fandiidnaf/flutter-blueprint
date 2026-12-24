@@ -1,4 +1,5 @@
 import 'package:flutter_blueprint/core/config/env_config.dart';
+import 'package:flutter_blueprint/core/error/network_error_notifier.dart';
 import 'package:flutter_blueprint/core/logging/app_logger.dart';
 import 'package:flutter_blueprint/core/logging/buffer/app_log_buffer.dart';
 import 'package:flutter_blueprint/core/logging/observers/app_user_action_tracker.dart';
@@ -38,11 +39,16 @@ void registerCoreModule(
   target.registerLazySingleton<IPrefsStorage>(
     () => prefsStorage ?? SharedPrefsStorage(logger: target<AppLogger>()),
   );
+  target.registerLazySingleton<NetworkErrorNotifier>(
+    NetworkErrorNotifier.new,
+    dispose: (notifier) => notifier.dispose(),
+  );
   target.registerLazySingleton<ApiClient>(
     () => ApiClient(
       envConfig: target<EnvConfig>(),
       sessionStore: target<ISessionStore>(),
       logger: target<AppLogger>(),
+      errorNotifier: target<NetworkErrorNotifier>(),
       onUnauthorized: onUnauthorized ?? () {},
     ),
   );

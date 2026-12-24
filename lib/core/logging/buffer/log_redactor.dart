@@ -15,6 +15,8 @@ abstract final class LogRedactor {
 
   static const Set<String> defaultBodyKeys = <String>{
     'password',
+    'password_old',
+    'password_confirm',
     'password_confirmation',
     'current_password',
     'new_password',
@@ -26,6 +28,9 @@ abstract final class LogRedactor {
     'fcm_id',
     'otp',
     'pin',
+    'pin_old',
+    'pin_confirm',
+    'user_pin',
     'secret',
     'client_secret',
     'authorization',

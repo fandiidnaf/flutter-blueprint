@@ -57,9 +57,37 @@
   "@errorTimeout": {
     "description": "Friendly request timeout error message"
   },
+  "errorConnectionTimeout": "Could not connect to the server in time. Please check your connection and try again.",
+  "@errorConnectionTimeout": {
+    "description": "Friendly connection timeout error message"
+  },
+  "errorSendTimeout": "Sending your request took too long. Please check your connection and try again.",
+  "@errorSendTimeout": {
+    "description": "Friendly send timeout error message"
+  },
+  "errorReceiveTimeout": "The server took too long to reply. Please try again in a moment.",
+  "@errorReceiveTimeout": {
+    "description": "Friendly receive timeout error message"
+  },
+  "errorBadCertificate": "A secure connection could not be verified. Please try again on a trusted network.",
+  "@errorBadCertificate": {
+    "description": "Friendly TLS certificate verification error message"
+  },
+  "errorCancelled": "The request was cancelled.",
+  "@errorCancelled": {
+    "description": "Friendly cancelled request message"
+  },
   "errorUnauthorized": "Your session has expired. Please sign in again to continue.",
   "@errorUnauthorized": {
     "description": "Friendly unauthorized session error message"
+  },
+  "errorForbidden": "You do not have permission to perform this action.",
+  "@errorForbidden": {
+    "description": "Friendly forbidden error message"
+  },
+  "errorNotFound": "The requested resource could not be found.",
+  "@errorNotFound": {
+    "description": "Friendly not-found error message"
   },
   "errorServer": "Our server is currently busy. Please try again shortly.",
   "@errorServer": {

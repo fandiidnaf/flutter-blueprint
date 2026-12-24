@@ -53,8 +53,34 @@ class AppLocalizationsId extends AppLocalizations {
       'Respon server terlalu lama. Silakan coba kirim ulang sebentar lagi.';
 
   @override
+  String get errorConnectionTimeout =>
+      'Gagal terhubung ke server tepat waktu. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String get errorSendTimeout =>
+      'Pengiriman data terlalu lama. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String get errorReceiveTimeout =>
+      'Server terlalu lama membalas permintaan. Silakan coba beberapa saat lagi.';
+
+  @override
+  String get errorBadCertificate =>
+      'Koneksi aman ke server tidak dapat diverifikasi. Coba gunakan jaringan tepercaya.';
+
+  @override
+  String get errorCancelled => 'Permintaan dibatalkan.';
+
+  @override
   String get errorUnauthorized =>
       'Sesi Anda sudah berakhir. Silakan masuk kembali untuk melanjutkan.';
+
+  @override
+  String get errorForbidden =>
+      'Anda tidak memiliki akses untuk melakukan tindakan ini.';
+
+  @override
+  String get errorNotFound => 'Data atau halaman yang diminta tidak ditemukan.';
 
   @override
   String get errorServer =>

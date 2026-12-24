@@ -35,9 +35,15 @@ class AppErrorView extends StatelessWidget {
 
   IconData _resolveIcon() {
     return switch (failure.type) {
-      AppFailureType.network || AppFailureType.timeout => Icons.cloud_off,
+      AppFailureType.network ||
+      AppFailureType.timeout ||
+      AppFailureType.connectionTimeout ||
+      AppFailureType.sendTimeout ||
+      AppFailureType.receiveTimeout => Icons.cloud_off,
+      AppFailureType.badCertificate ||
       AppFailureType.unauthorized ||
       AppFailureType.forbidden => Icons.lock_outline,
+      AppFailureType.cancelled ||
       AppFailureType.notFound ||
       AppFailureType.validation ||
       AppFailureType.server ||

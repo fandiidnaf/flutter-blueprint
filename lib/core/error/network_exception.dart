@@ -1,7 +1,10 @@
 /// Typed exception thrown by remote and local datasources before repository mapping.
 enum NetworkExceptionType {
   noConnection,
-  timeout,
+  connectionTimeout,
+  sendTimeout,
+  receiveTimeout,
+  badCertificate,
   unauthorized,
   forbidden,
   notFound,
