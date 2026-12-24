@@ -4,7 +4,7 @@ import 'package:flutter_blueprint/core/extensions/text_style_ext.dart';
 import 'package:flutter_blueprint/core/theme/app_radius.dart';
 import 'package:flutter_blueprint/core/theme/app_spacing.dart';
 import 'package:flutter_blueprint/core/widgets/buttons/app_button.dart';
-import 'package:flutter_blueprint/core/widgets/feedback/app_snack_bar.dart';
+import 'package:flutter_blueprint/core/widgets/feedback/app_toast.dart';
 import 'package:flutter_blueprint/core/widgets/widget_preview.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -218,14 +218,14 @@ class _FriendlyIconBadge extends StatelessWidget {
   }
 }
 
-/// Shows a floating, calm M3 [SnackBar] for an [AppFailure] with optional retry.
+/// Shows a top-floating Material 3 toast for an [AppFailure] with optional retry.
 void showAppErrorSnackBar(
   BuildContext context,
   AppFailure failure, {
   VoidCallback? onRetry,
   String? retryLabel,
 }) {
-  AppSnackBar.showFailure(
+  AppToast.showFailure(
     context,
     failure,
     onRetry: onRetry,

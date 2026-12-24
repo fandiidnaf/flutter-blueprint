@@ -140,6 +140,30 @@ abstract class AppLocalizations {
   /// **'No matching results'**
   String get commonSearchEmpty;
 
+  /// Heading for the app exit confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Exit application?'**
+  String get exitAppTitle;
+
+  /// Confirmation message for leaving the app
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to leave {appName}?'**
+  String exitAppMessage({required String appName});
+
+  /// Cancel button label on exit confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get exitAppCancel;
+
+  /// Confirm button label on exit confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get exitAppConfirm;
+
   /// Tooltip to reveal obscured input text
   ///
   /// In en, this message translates to:

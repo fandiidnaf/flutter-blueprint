@@ -13,10 +13,10 @@ Shared, reusable Material 3 UI components used across multiple features, organiz
   - `app_adaptive_text.dart`: `AppAdaptiveText` — intrinsic-safe hybrid single-line scale-down (`0.85x`) with multi-line fallback before truncation.
 - `feedback/`:
   - `app_empty_view.dart`: `AppEmptyView` — reusable empty-state view centered within `readableMaxWidth` using `Assets.illustrations.empty` (`excludeFromSemantics: true`) with optional `title`, `subtitle`, `button`, and `scrollable` pull-to-refresh support.
-  - `app_error_view.dart`: `AppErrorView.page(...)`, `AppErrorView.inline(...)`, and `showAppErrorSnackBar(...)` (delegating to `AppSnackBar.showFailure`) for calm, friendly M3 error UX with retry actions.
+  - `app_error_view.dart`: `AppErrorView.page(...)`, `AppErrorView.inline(...)`, and `showAppErrorSnackBar(...)` (delegating to `AppToast.showFailure`) for calm, friendly M3 error UX with retry actions.
   - `app_overflow_tooltip.dart`: `AppOverflowTooltip` — conditional floating card overlay (`OverlayPortal`) around standard `Text` (SafeArea-bounded, adaptive `maxWidth`/`maxHeight`, conditional `Scrollbar`, 3s inactivity auto-dismiss, haptic feedback) showing full text on hover or long-press only when the text overflows (`didExceedMaxLines`).
   - `app_shimmer.dart`: `AppShimmer` & `AppShimmerBox` — reduced-motion-aware animated loading placeholder sweep.
-  - `app_snack_bar.dart`: `AppSnackBar` & `AppSnackBarContent` — centralized floating M3 snackbar (`info`, `success`, `warning`, `error`) and `AppFailure` formatter with live-region accessibility semantics.
+  - `app_toast.dart`: `AppToast` & `AppToastCard` — centralized top-floating M3 toast backed by `toastification` (`info`, `success`, `warning`, `error`, `showPersistent`, `showFailure`) with upward swipe-to-dismiss and live-region accessibility semantics.
 - `inputs/`:
   - `app_text_form_field.dart`: `AppTextFormField` (including `.search(...)` and `.compact(...)`) — single shared Material 3 `StatefulWidget` `TextFormField` unifying interaction states (`enabled`, `focused`, `disabled`, `error`, `focusedError`, `onTapOutside` unfocus, reactive `showClearButton`, `isObscure` toggle).
   - `form_error_scroll_helper.dart`: `FormErrorScrollHelper` & `FormErrorTarget` — smooth auto-scroll & focus helper for off-screen validation errors.
@@ -37,7 +37,8 @@ Shared, reusable Material 3 UI components used across multiple features, organiz
 - `overlays/`:
   - `app_bottom_sheet.dart`: `showAppBottomSheet` & `AppBottomSheet` — top-accented M3 sheet stripping inherited `MediaQuery` vertical padding from scrollable bodies.
   - `app_dialog.dart`: `showAppDialog`, `showAppConfirmDialog`, `showAppInfoDialog`, and `AppDialog` (`.confirm`, `.info`, `.custom`) using `AppAdaptiveButtonRow` and scroll-safe bodies.
-  - `app_selection_bottom_sheet.dart`: `showAppSelectionBottomSheet` & `AppSelectionOption<T>` — searchable single-select sheet matching standard overlay chrome.
+  - `app_exit_confirmation_dialog.dart`: `showAppExitConfirmationDialog` — neutral exit confirmation dialog invoked by `MainShellPage` on Back presses at the Home tab.
+  - `app_selection_bottom_sheet.dart`: `showAppSelectionBottomSheet`, `AppSelectionSheetContent`, & `AppSelectionOption<T>` — searchable single-select sheet supporting shimmer loading, pull-to-refresh, and retry states.
 
 ## Rule
 

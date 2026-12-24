@@ -31,6 +31,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get commonSearchEmpty => 'Tidak ada hasil yang cocok';
 
   @override
+  String get exitAppTitle => 'Keluar dari aplikasi?';
+
+  @override
+  String exitAppMessage({required String appName}) {
+    return 'Yakin ingin keluar dari $appName?';
+  }
+
+  @override
+  String get exitAppCancel => 'Batal';
+
+  @override
+  String get exitAppConfirm => 'Keluar';
+
+  @override
   String get inputShowPasswordTooltip => 'Tampilkan kata sandi';
 
   @override

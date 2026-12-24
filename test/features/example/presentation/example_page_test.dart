@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_blueprint/core/widgets/feedback/app_toast.dart';
 import 'package:flutter_blueprint/features/example/data/datasource/example_remote_datasource.dart';
 import 'package:flutter_blueprint/features/example/data/repository/example_repository_impl.dart';
 import 'package:flutter_blueprint/features/example/presentation/cubit/example_cubit.dart';
@@ -45,6 +46,8 @@ void main() {
       expect(find.textContaining('server is currently busy'), findsOneWidget);
 
       await expectAccessibilityGuidelines(tester, checkContrast: true);
+      AppToast.dismissAll(delayForAnimation: false);
+      await tester.pumpAndSettle();
     },
   );
 }

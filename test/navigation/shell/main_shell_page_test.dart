@@ -172,5 +172,43 @@ void main() {
         );
       },
     );
+
+    testWidgets(
+      'Back button returns to Home tab first and shows exit confirmation on Home',
+      (tester) async {
+        tester.view.physicalSize = const Size(412, 917);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await sl.reset();
+        await initDependencies(
+          EnvConfig.fromEnvironment(fallbackFlavor: AppFlavor.dev),
+        );
+        addTearDown(sl.reset);
+
+        await tester.pumpWidget(
+          BlueprintApp(
+            appRouter: sl<AppRouter>(),
+            themeModeCubit: sl<ThemeModeCubit>(),
+            localeCubit: sl<LocaleCubit>(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Settings').last);
+        await tester.pumpAndSettle();
+        expect(find.byType(SettingsPage), findsOneWidget);
+
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.byType(HomePage), findsOneWidget);
+        expect(find.text('Exit application?'), findsNothing);
+
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.text('Exit application?'), findsOneWidget);
+      },
+    );
   });
 }

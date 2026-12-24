@@ -41,69 +41,79 @@ class AppEmptyView extends StatelessWidget {
     final hasTitle = resolvedTitle.isNotEmpty;
     final hasSubtitle = resolvedSubtitle.isNotEmpty;
 
-    final content = Semantics(
-      container: true,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: AppBreakpoints.readableMaxWidth,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            (illustration ?? Assets.illustrations.empty).svg(
-              height: illustrationHeight,
-              excludeFromSemantics: true,
-            ),
-            if (hasTitle) ...<Widget>[
-              const SizedBox(height: AppSpacing.space200),
-              Semantics(
-                header: true,
-                child: Text(
-                  resolvedTitle,
-                  style: context.textTheme.titleMedium?.withColor(
-                    colorScheme.primary,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
-            if (hasSubtitle) ...<Widget>[
-              SizedBox(
-                height: hasTitle ? AppSpacing.space100 : AppSpacing.space200,
-              ),
-              Text(
-                resolvedSubtitle,
-                style: context.textTheme.bodyMedium?.withColor(
-                  extendedColors.onBackground,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-            if (button != null) ...<Widget>[
-              const SizedBox(height: AppSpacing.space300),
-              button!,
-            ],
-          ],
-        ),
+    final items = <Widget>[
+      (illustration ?? Assets.illustrations.empty).svg(
+        height: illustrationHeight,
+        excludeFromSemantics: true,
       ),
-    );
-
-    const contentPadding = EdgeInsets.symmetric(
-      horizontal: AppSpacing.space300,
-      vertical: AppSpacing.space400,
-    );
+      if (hasTitle) ...<Widget>[
+        const SizedBox(height: AppSpacing.space200),
+        Semantics(
+          header: true,
+          child: Text(
+            resolvedTitle,
+            style: context.textTheme.titleMedium?.withColor(
+              colorScheme.primary,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ],
+      if (hasSubtitle) ...<Widget>[
+        SizedBox(height: hasTitle ? AppSpacing.space100 : AppSpacing.space200),
+        Text(
+          resolvedSubtitle,
+          style: context.textTheme.bodyMedium?.withColor(
+            extendedColors.onBackground,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ],
+      if (button != null) ...<Widget>[
+        const SizedBox(height: AppSpacing.space300),
+        button!,
+      ],
+    ];
 
     if (!scrollable) {
       return Center(
-        child: Padding(padding: contentPadding, child: content),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.space300,
+            vertical: AppSpacing.space400,
+          ),
+          child: Semantics(
+            container: true,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppBreakpoints.readableMaxWidth,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: items,
+              ),
+            ),
+          ),
+        ),
       );
     }
 
-    return ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: contentPadding,
-      children: <Widget>[Center(child: content)],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final horizontalPadding = AppBreakpoints.readableHorizontalPadding(
+          constraints.maxWidth,
+          minPadding: AppSpacing.space300,
+        );
+        return ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.symmetric(
+            horizontal: horizontalPadding,
+            vertical: AppSpacing.space400,
+          ),
+          children: items,
+        );
+      },
     );
   }
 }

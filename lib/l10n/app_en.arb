@@ -28,6 +28,27 @@
   "@commonSearchEmpty": {
     "description": "Empty state text for searchable selection lists"
   },
+  "exitAppTitle": "Exit application?",
+  "@exitAppTitle": {
+    "description": "Heading for the app exit confirmation dialog"
+  },
+  "exitAppMessage": "Are you sure you want to leave {appName}?",
+  "@exitAppMessage": {
+    "description": "Confirmation message for leaving the app",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "exitAppCancel": "Stay",
+  "@exitAppCancel": {
+    "description": "Cancel button label on exit confirmation dialog"
+  },
+  "exitAppConfirm": "Exit",
+  "@exitAppConfirm": {
+    "description": "Confirm button label on exit confirmation dialog"
+  },
   "inputShowPasswordTooltip": "Show password",
   "@inputShowPasswordTooltip": {
     "description": "Tooltip to reveal obscured input text"

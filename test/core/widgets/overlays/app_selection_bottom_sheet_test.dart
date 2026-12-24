@@ -1,4 +1,7 @@
+import 'package:flutter_blueprint/core/error/app_failure.dart';
 import 'package:flutter_blueprint/core/widgets/buttons/app_button.dart';
+import 'package:flutter_blueprint/core/widgets/feedback/app_error_view.dart';
+import 'package:flutter_blueprint/core/widgets/feedback/app_shimmer.dart';
 import 'package:flutter_blueprint/core/widgets/overlays/app_selection_bottom_sheet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,6 +66,46 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(selected, 'b');
+      },
+    );
+
+    testWidgets(
+      'renders shimmer loading state and retryable failure state',
+      (tester) async {
+        var refreshed = false;
+
+        await pumpTestApp(
+          tester,
+          const Scaffold(
+            body: AppSelectionSheetContent<String>(
+              title: 'Branches',
+              options: <AppSelectionOption<String>>[],
+              isLoading: true,
+              searchable: true,
+            ),
+          ),
+          settle: false,
+        );
+        expect(find.byType(AppShimmer), findsOneWidget);
+
+        await pumpTestApp(
+          tester,
+          Scaffold(
+            body: AppSelectionSheetContent<String>(
+              title: 'Branches',
+              options: const <AppSelectionOption<String>>[],
+              failure: const AppFailure.network(),
+              onRefresh: () async {
+                refreshed = true;
+              },
+            ),
+          ),
+        );
+
+        expect(find.byType(AppErrorView), findsOneWidget);
+        await tester.tap(find.text('Retry'));
+        await tester.pumpAndSettle();
+        expect(refreshed, isTrue);
       },
     );
   });

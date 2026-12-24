@@ -31,6 +31,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonSearchEmpty => 'No matching results';
 
   @override
+  String get exitAppTitle => 'Exit application?';
+
+  @override
+  String exitAppMessage({required String appName}) {
+    return 'Are you sure you want to leave $appName?';
+  }
+
+  @override
+  String get exitAppCancel => 'Stay';
+
+  @override
+  String get exitAppConfirm => 'Exit';
+
+  @override
   String get inputShowPasswordTooltip => 'Show password';
 
   @override
