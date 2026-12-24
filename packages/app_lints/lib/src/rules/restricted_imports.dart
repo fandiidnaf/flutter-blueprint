@@ -6,14 +6,17 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:app_lints/src/utils/path_utils.dart';
 
-/// Restricts `get_it` to DI/composition roots & navigation, and `dio` to
-/// `lib/core/network/`.
+/// Restricts `get_it` to DI/composition roots & navigation, `dio` to
+/// `lib/core/network/`, and `toastification` to `lib/core/widgets/feedback/`
+/// and `lib/app.dart`.
 class RestrictedImportsRule extends AnalysisRule {
   static const LintCode code = LintCode(
     'restricted_imports',
     'Restricted package import "{0}" is not allowed in this layer.',
     correctionMessage:
-        'Use get_it only in DI/navigation/main_*.dart and dio only in lib/core/network/.',
+        'Use get_it only in DI/navigation/main_*.dart, dio only in '
+        'lib/core/network/, and toastification only in '
+        'lib/core/widgets/feedback/ or lib/app.dart (use AppToast instead).',
     severity: DiagnosticSeverity.ERROR,
   );
 
@@ -21,7 +24,8 @@ class RestrictedImportsRule extends AnalysisRule {
     : super(
         name: 'restricted_imports',
         description:
-            'Restricts get_it to DI/navigation roots and dio to core/network.',
+            'Restricts get_it to DI/navigation roots, dio to core/network, '
+            'and toastification to core/widgets/feedback and app.dart.',
       );
 
   @override
@@ -56,6 +60,10 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   bool get _allowsDio => relPath.startsWith('lib/core/network/');
 
+  bool get _allowsToastification =>
+      relPath.startsWith('lib/core/widgets/feedback/') ||
+      relPath == 'lib/app.dart';
+
   @override
   void visitImportDirective(ImportDirective node) {
     final uri = node.uri.stringValue;
@@ -68,6 +76,11 @@ class _Visitor extends SimpleAstVisitor<void> {
 
     if (uri.startsWith('package:dio/') && !_allowsDio) {
       rule.reportAtNode(node, arguments: <Object>['package:dio']);
+      return;
+    }
+
+    if (uri.startsWith('package:toastification/') && !_allowsToastification) {
+      rule.reportAtNode(node, arguments: <Object>['package:toastification']);
     }
   }
 }

@@ -193,6 +193,7 @@ extension GoRouterCtx on BuildContext {
 
     newPackage('get_it').addFile('lib/get_it.dart', 'class GetIt {}');
     newPackage('dio').addFile('lib/dio.dart', 'class Dio {}');
+    newPackage('toastification').addFile('lib/toastification.dart', 'class ToastificationItem {}');
     newPackage('equatable').addFile('lib/equatable.dart', '''
 abstract class Equatable {
   const Equatable();
@@ -355,21 +356,23 @@ import 'user.dart';
 
     tearDown(() => harness.dispose());
 
-    test('blocks get_it and dio outside allowed folders', () async {
+    test('blocks get_it, dio, and toastification outside allowed folders', () async {
       final badPage = harness.newFile(
         '${harness.testPackageRootPath}/lib/features/auth/presentation/login_page.dart',
         '''
 import 'package:get_it/get_it.dart';
 import 'package:dio/dio.dart';
+import 'package:toastification/toastification.dart';
 ''',
       );
       await harness.assertDiagnosticsInFile(badPage.path, [
         harness.lint(0, 36),
         harness.lint(37, 30),
+        harness.lint(68, 52),
       ]);
     });
 
-    test('allows get_it in DI/navigation and dio in core/network', () async {
+    test('allows get_it in DI/navigation, dio in core/network, and toastification in feedback/app.dart', () async {
       final goodAppDi = harness.newFile(
         '${harness.testPackageRootPath}/lib/di/injection.dart',
         "import 'package:get_it/get_it.dart';",
@@ -387,6 +390,18 @@ import 'package:dio/dio.dart';
         "import 'package:dio/dio.dart';",
       );
       await harness.assertNoDiagnosticsInFile(goodNet.path);
+
+      final goodToast = harness.newFile(
+        '${harness.testPackageRootPath}/lib/core/widgets/feedback/app_toast.dart',
+        "import 'package:toastification/toastification.dart';",
+      );
+      await harness.assertNoDiagnosticsInFile(goodToast.path);
+
+      final goodApp = harness.newFile(
+        '${harness.testPackageRootPath}/lib/app.dart',
+        "import 'package:toastification/toastification.dart';",
+      );
+      await harness.assertNoDiagnosticsInFile(goodApp.path);
     });
   });
 
@@ -1081,6 +1096,7 @@ void openModals(BuildContext context) {
           'showGeneralDialog<void>(\n    context: context,\n    pageBuilder: (_, _, _) => const Dialog.fullscreen(),\n  )',
           'const Dialog.fullscreen()',
           'ScaffoldMessenger.of(context)',
+          '..hideCurrentSnackBar()',
           "..showSnackBar(const SnackBar(content: Text('hi')))",
           "const SnackBar(content: Text('hi'))",
         ])
@@ -1118,7 +1134,7 @@ void notify(BuildContext context) {
       ]);
     });
 
-    test('allows raw modal/snackbar inside lib/core/widgets/ and allows showDatePicker in features', () async {
+    test('allows raw modal inside lib/core/widgets/ but forbids raw SnackBar even in core/widgets', () async {
       final coreOverlay = harness.newFile(
         '${harness.testPackageRootPath}/lib/core/widgets/overlays/app_dialog.dart',
         '''
@@ -1133,6 +1149,35 @@ Future<void> showAppDialog(BuildContext context) {
 ''',
       );
       await harness.assertNoDiagnosticsInFile(coreOverlay.path);
+
+      final badCoreSnackSource = '''
+import 'package:material_ui/material_ui.dart';
+
+void notify(BuildContext context) {
+  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('core')));
+}
+''';
+      final badCoreSnack = harness.newFile(
+        '${harness.testPackageRootPath}/lib/core/widgets/feedback/legacy_snack.dart',
+        badCoreSnackSource,
+      );
+      await harness.assertDiagnosticsInFile(badCoreSnack.path, [
+        harness.lint(
+          badCoreSnackSource.indexOf('ScaffoldMessenger.of(context)'),
+          'ScaffoldMessenger.of(context)'.length,
+        ),
+        harness.lint(
+          badCoreSnackSource.indexOf(
+            "ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('core')))",
+          ),
+          "ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('core')))"
+              .length,
+        ),
+        harness.lint(
+          badCoreSnackSource.indexOf("const SnackBar(content: Text('core'))"),
+          "const SnackBar(content: Text('core'))".length,
+        ),
+      ]);
 
       final okFeature = harness.newFile(
         '${harness.testPackageRootPath}/lib/features/demo/presentation/pages/ok_page.dart',
