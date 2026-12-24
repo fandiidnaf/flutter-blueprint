@@ -28,7 +28,7 @@ Built using Dart's native **`analysis_server_plugin`** (18 rules: 14 `ERROR`, 4 
 | Rule ID | Severity | Scope | What It Enforces |
 | --- | --- | --- | --- |
 | `architecture_imports` | `ERROR` | `lib/**` | Domain purity, no `core -> features`, no `feature -> feature` |
-| `restricted_imports` | `ERROR` | `lib/**` | `get_it` restricted to DI/navigation/`main_*.dart`; `dio` restricted to `core/network/` |
+| `restricted_imports` | `ERROR` | `lib/**` | `get_it` restricted to DI/navigation/`main_*.dart`; `dio` to `core/network/`; `toastification` to `core/widgets/feedback/` & `app.dart` |
 | `hardcoded_ui_colors` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Blocks `Color(...)`, `Colors.*` (except `Colors.transparent`), `CupertinoColors.*` |
 | `hardcoded_font_sizes` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Blocks `TextStyle(fontSize: ...)` and `.copyWith(fontSize: ...)` |
 | `spacing_tokens` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Enforces `AppSpacing.space*` in `EdgeInsets.*` and spacer `SizedBox` |
@@ -36,7 +36,7 @@ Built using Dart's native **`analysis_server_plugin`** (18 rules: 14 `ERROR`, 4 
 | `avoid_single_child_scroll_view_column` | `ERROR` | `lib/**` | Blocks vertical `SingleChildScrollView` wrapping `Column`; use `ListView` or `CustomScrollView` |
 | `avoid_nested_scroll_column_or_width_wrapper` | `ERROR` | `lib/**` | Blocks `ListView(Column)`, outer `Center`/`Align`/width-`ConstrainedBox` around `ListView`, and `SliverFillRemaining(Column)` without `MainAxisSize.min` |
 | `avoid_raw_logging_calls` | `ERROR` | `lib/**` (except `core/logging/`) | Blocks raw `print`, `debugPrint*`, and `import 'dart:developer'` outside `lib/core/logging/` |
-| `avoid_raw_modals_and_snackbars` | `ERROR` | `lib/**` (except `core/widgets/`, `core/theme/`) | Blocks raw `showModalBottomSheet`, `showDialog`, `ScaffoldMessenger`, `Dialog`/`SnackBar`/`BottomSheet`; use `AppBottomSheet`/`AppDialog`/`AppSnackBar` |
+| `avoid_raw_modals_and_snackbars` | `ERROR` | `lib/**` (modals allowed in `core/widgets/`, `core/theme/`) | Blocks raw `SnackBar`, `ScaffoldMessenger`, `.showSnackBar`, `.hideCurrentSnackBar` everywhere in `lib/**`, and raw modals outside `core/widgets/`/`core/theme/`; use `AppBottomSheet`/`AppDialog`/`AppToast` |
 | `text_field_input_action` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Requires editable `AppTextFormField` / `TextFormField` (except `.search`, `.compact`, `readOnly`, or `onTap` pickers) to set `textInputAction:` |
 | `numeric_input_validation` | `ERROR` | `lib/features/**`, `lib/navigation/**` | Requires editable numeric/phone fields to configure both `inputFormatters:` and `validator:`/`errorText:` |
 | `log_fields_convertible` | `ERROR` | entities, states & events | Requires every `Equatable` domain entity and BLoC/Cubit state/event to implement `LogFieldsConvertible` (`toLogFields()`) |

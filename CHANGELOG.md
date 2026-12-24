@@ -2,6 +2,16 @@
 
 All notable template updates and generalizations synced into `flutter-blueprint` are documented here.
 
+## [1.2.0] - 2026-12-24
+
+### Added & Synced from `pesantrenqu-mpos-mobile-v2` (`e548842..3152015`)
+- **Non-Sensitive Preferences Storage (`lib/core/storage/{session,prefs}/`):** Added `shared_preferences` (`^2.5.6`), `PrefsKeys` allow-list, `IPrefsStorage`, `InMemoryPrefsStorage`, and `SharedPrefsStorage` (`SharedPreferencesWithCache` with safe fallback). Split `session_store.dart` into `session/` and wired `ThemeModeCubit` & `LocaleCubit` to persist across restarts.
+- **Granular Error & Network Hardening (`lib/core/error/`, `lib/core/network/`):** Split `NetworkExceptionType` & `AppFailureType` (`connectionTimeout`, `sendTimeout`, `receiveTimeout`, `badCertificate`, `cancelled`), added `isClientNetworkIssue` / `isTimeout`, server-first localized messages (`en`/`id`), `NetworkErrorNotifier` (deduplicated root listener in `BlueprintApp`), `ApiTimeoutProfile` (`standard`, `payment`, `upload`), and generic `ApiEnvelope`.
+- **Log Redaction Expansion:** Added `password_old`, `password_confirm`, `pin_old`, `pin_confirm`, and `user_pin` to `LogRedactor.defaultBodyKeys`.
+- **Unified `AppToast`, Reactive Selection Sheet & Exit Confirmation (`lib/core/widgets/`, `lib/navigation/`):** Added `toastification` (`^3.2.2`), replaced `AppSnackBar` with top-floating `AppToast` (`maxToastLimit: 1`, swipe-to-dismiss, `showPersistent`, `showFailure`), upgraded `AppSelectionBottomSheet` with shimmer loading, pull-to-refresh, and retry states, updated `AppEmptyView` with flattened `LayoutBuilder` `ListView`, and added `AppExitConfirmationDialog` + `PopScope` in `MainShellPage`.
+- **Tightened Custom Lints (`packages/app_lints`):** Updated `avoid_raw_modals_and_snackbars` to forbid raw `SnackBar` / `ScaffoldMessenger` / `hideCurrentSnackBar` everywhere in `lib/**`, and updated `restricted_imports` to restrict `package:toastification/` to `lib/core/widgets/feedback/` and `lib/app.dart`.
+- **Architecture Reference Docs & Verification Rules:** Added opt-in [`ADR-0006`](ADR/0006-drift-local-database-and-offline-sync.md) (Drift & modular offline sync pattern) and [`docs/engineering/native-interop.md`](docs/engineering/native-interop.md) (`jnigen` Kotlin + `ffigen` Swift bridge guide), expanded `flutter-docs-lookup` & `AGENTS.md` with mandatory live official web docs + `~/.pub-cache` native source verification, and documented native Android/iOS test commands in `docs/engineering/testing.md`.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added & Synced from `pesantrenqu-mpos-mobile-v2`

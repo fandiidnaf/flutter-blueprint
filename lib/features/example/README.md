@@ -1,6 +1,6 @@
 # Feature: `example` (Clean Architecture Reference)
 
-Demonstrates Lean 3-Layer Clean Architecture (`domain` / `data` / `presentation` / `di`), nullable DTO Models (`ExampleItemModel`) with strict `JsonParser` -> strict `ExampleItem` entity validation, `safeRepositoryCall` (`dart_either`), `Equatable`, Material 3 theme roles, `l10n`, and friendly error + retry UX (`AppErrorView` with `Code: DATA_FORMAT` & `showAppErrorSnackBar`).
+Demonstrates Lean 3-Layer Clean Architecture (`domain` / `data` / `presentation` / `di`), nullable DTO Models (`ExampleItemModel`) with strict `JsonParser` -> strict `ExampleItem` entity validation, `safeRepositoryCall` (`dart_either`), `Equatable`, Material 3 theme roles, `l10n`, and friendly error + retry UX (`AppErrorView` with `Code: DATA_FORMAT` & `showAppErrorSnackBar` delegating to `AppToast.showFailure`).
 
 ## How It Works
 

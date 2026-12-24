@@ -56,4 +56,12 @@ sh tool/check_deps.sh
 
 # E2E integration tests (on connected Android/iOS emulator or device)
 fvm flutter test integration_test/ -t lib/main_dev.dart --flavor dev --dart-define-from-file=.config/dev.json
+
+# Native Android unit tests & Android Lint (built-in AGP; no extra CLI install required)
+cd android && ./gradlew :app:testProdDebugUnitTest :app:lintProdDebug --console=plain
+
+# Native iOS Swift Testing unit tests (RunnerTests)
+xcodebuild test -workspace ios/Runner.xcworkspace -scheme prod -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
+
+*Note*: `ktlint` and `swiftlint` are optional local style linters and are not required for teammates or builds.

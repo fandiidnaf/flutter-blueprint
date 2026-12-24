@@ -15,7 +15,7 @@ lib/navigation/
 │  ├─ auth_session_notifier.dart   # ChangeNotifier driving GoRouter.refreshListenable
 │  └─ app_page_transitions.dart    # GoRouter transition builders (adaptive, slideFade, fadeThrough)
 ├─ shell/                          # 3-tab adaptive shell (page, tab enum, bottom bar, rail)
-│  ├─ main_shell_page.dart         # ResponsiveBuilder coordinator for compact/medium/expanded
+│  ├─ main_shell_page.dart         # ResponsiveBuilder coordinator + PopScope exit confirmation on Home tab
 │  ├─ main_shell_tab.dart          # MainShellTab enum, active/inactive SVGs, role visibility hook
 │  ├─ app_bottom_navigation_bar.dart # Bottom navbar for compact screens
 │  └─ app_navigation_rail.dart     # Scrollable collapsed (medium) / extended (expanded) rail

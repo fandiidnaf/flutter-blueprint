@@ -89,16 +89,18 @@ Use `@AppPreview(...)` from `package:flutter_blueprint/core/widgets/widget_previ
 
 ---
 
-## 9. Standardized Overlays, Shimmers & SnackBars (`overlays/` & `feedback/`)
+## 9. Standardized Overlays, Shimmers & Toasts (`overlays/` & `feedback/`)
 
-Never call raw `showModalBottomSheet`, `showDialog`, `showGeneralDialog`, `ScaffoldMessenger`, or construct `Dialog`, `AlertDialog`, `BottomSheet`, or `SnackBar` inside `lib/features/**` or `lib/navigation/**` (`avoid_raw_modals_and_snackbars`, `ERROR`):
+Never call raw `showModalBottomSheet`, `showDialog`, `showGeneralDialog`, or construct `Dialog`, `AlertDialog`, or `BottomSheet` outside `lib/core/widgets/` and `lib/core/theme/`, and never use raw `SnackBar`, `ScaffoldMessenger`, `.showSnackBar`, or `.hideCurrentSnackBar` anywhere in `lib/**` (`avoid_raw_modals_and_snackbars`, `ERROR`). Never import `package:toastification/` outside `lib/core/widgets/feedback/` and `lib/app.dart` (`restricted_imports`, `ERROR`).
 
 - **Bottom Sheets (`lib/core/widgets/overlays/app_bottom_sheet.dart`, `app_selection_bottom_sheet.dart`)**:
   - Rounded top `AppRadius.large`, `4dp` top accent border (`AppBottomSheetTone`), `SafeArea(top: false)`, keyboard `viewInsets`, `Semantics(header: true)`, close button, and optional `footer`.
-  - Use `showAppBottomSheet<T>(..., routeName: ...)` or `showAppSelectionBottomSheet<T>(..., searchable: ...)` for single-select / searchable pickers.
-- **Dialogs (`lib/core/widgets/overlays/app_dialog.dart`)**:
+  - Use `showAppBottomSheet<T>(..., routeName: ...)` or `showAppSelectionBottomSheet<T>(..., searchable: ..., isLoading: ..., failure: ..., onRefresh: ...)` (supports shimmer loading, pull-to-refresh, and retry).
+- **Dialogs (`lib/core/widgets/overlays/app_dialog.dart`, `app_exit_confirmation_dialog.dart`)**:
   - Uses `showGeneralDialog` with reduced-motion-aware fade+scale transition and `AppAdaptiveButtonRow` (`lib/core/widgets/buttons/app_adaptive_button_row.dart`) so long localized actions stack cleanly at `2.0x` text scale.
-  - Variants: `showAppConfirmDialog` (`AppDialog.confirm`), `showAppInfoDialog` (`AppDialog.info`), and `showAppDialog` (`AppDialog.custom`).
-- **SnackBars & Shimmers (`lib/core/widgets/feedback/app_snack_bar.dart`, `app_shimmer.dart`)**:
-  - Use `AppSnackBar.show(...)` (`info`, `success`, `warning`, `error`) and `AppSnackBar.showFailure(...)` (with `hideCurrentSnackBar()` and `Semantics(liveRegion: true)`).
+  - Variants: `showAppConfirmDialog` (`AppDialog.confirm`), `showAppInfoDialog` (`AppDialog.info`), `showAppDialog` (`AppDialog.custom`), and `showAppExitConfirmationDialog`.
+- **Toasts & Shimmers (`lib/core/widgets/feedback/app_toast.dart`, `app_shimmer.dart`)**:
+  - Backed by `toastification ^3.2.2` wrapped once in `ToastificationWrapper(config: AppToast.defaultConfig)` inside `BlueprintApp` (and `test/helpers/pump_app.dart`).
+  - Renders at `Alignment.topCenter`, `maxToastLimit: 1`, `AppBreakpoints.readableMaxWidth`, `AppRadius.mediumBorder`, `Semantics(liveRegion: true, container: true)`, upward swipe-to-dismiss, optional close & retry buttons, and 4 M3 tones (`info`, `success`, `warning`, `error`).
+  - Use `AppToast.show(...)`, `AppToast.showPersistent(...)`, and `AppToast.showFailure(...)` (or `showAppErrorSnackBar`). `NetworkErrorNotifier` forwards deduplicated unguarded failures to `AppToast.showFailure` inside `BlueprintApp`.
   - Use `AppShimmer` / `AppShimmerBox` for loading skeleton placeholders with reduced-motion static fallback.

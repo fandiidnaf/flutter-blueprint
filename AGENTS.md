@@ -24,12 +24,12 @@ lib/
 │  ├─ bloc/                      # SafeEmitMixin for async Cubit safety
 │  ├─ config/                    # EnvConfig, LoggingConfig, AppFlavor, ApiHost
 │  ├─ di/                        # service_locator.dart & registerCoreModule
-│  ├─ error/                     # AppFailure, NetworkException, safeRepositoryCall
+│  ├─ error/                     # AppFailure, NetworkException, NetworkErrorNotifier, safeRepositoryCall
 │  ├─ extensions/                # context.textTheme, context.colorScheme, context.l10n, TextStyleExt
 │  ├─ logging/                   # AppLogger, ILogBuffer, LogRedactor, AppBlocObserver, AppUserActionTracker
-│  ├─ network/                   # Dio ApiClient, modular interceptors/, and logging/ (cURL & stack cleaner)
+│  ├─ network/                   # Dio ApiClient, ApiTimeoutProfile, ApiEnvelope, interceptors/, logging/
 │  ├─ services/                  # Platform/vendor interfaces (I*Service) & Noop/Impl
-│  ├─ storage/                   # ISessionStore & persistence adapters
+│  ├─ storage/                   # session/ (ISessionStore) & prefs/ (PrefsStorage, PrefsKeys)
 │  ├─ theme/                     # M3 ColorScheme (light/dark), AppExtendedColors, AppSpacing, AppRadius, AppMotion
 │  ├─ utils/                     # JsonParser, EmailValidator, repaint_boundary_capture, AppLogger barrel
 │  └─ widgets/                   # Reusable Material 3 widgets, overlays/, feedback/, inputs/ & @AppPreview
@@ -59,7 +59,7 @@ lib/
    - **Figma `HUG` / `FIXED` / `FILL`, Inputs, Overlays & Validation Rule**:
      - Use natural `Padding` / intrinsic sizing for `"HUG"` nodes, fixed dimensions only for `"FIXED"` nodes, and `Expanded`/`stretch` for `"FILL"`.
      - Always use shared `AppTextFormField` widgets instead of raw `TextField`; pass explicit `textInputAction:` on editable fields (`text_field_input_action`), provide `inputFormatters:` + `validator:`/`errorText:` on numeric/phone fields (`numeric_input_validation`), use `FormErrorScrollHelper` to reveal off-screen errors smoothly, and animate sheet chevrons with `AppAnimatedChevron`.
-     - Always route modals and snackbars through `AppBottomSheet` / `AppSelectionBottomSheet`, `AppDialog`, and `AppSnackBar` (`avoid_raw_modals_and_snackbars`).
+     - Always route modals and notifications through `AppBottomSheet` / `AppSelectionBottomSheet`, `AppDialog` / `AppExitConfirmationDialog`, and `AppToast` (`toastification` restricted to `core/widgets/feedback/` & `app.dart`; raw `SnackBar`/`ScaffoldMessenger` blocked everywhere by `avoid_raw_modals_and_snackbars`).
    - **Observability Rule**: Never call `print`, `debugPrint*`, or `dart:developer` outside `lib/core/logging/` (`avoid_raw_logging_calls`). Route logs through `AppLogger`, `ILogBuffer`, `AppRouteObserver`, `AppBlocObserver`, `AppUserActionTracker`, and `NetworkLoggingInterceptor`.
    - **Accessibility Rule (4 Pillars)**:
      - Mark headings with `Semantics(header: true)`, dynamic error containers with `Semantics(liveRegion: true, container: true)`, icon-only controls with `tooltip:` / `semanticsLabel:`, decorative icons/SVGs with `excludeFromSemantics: true` / `ExcludeSemantics`, and custom tabs with `MergeSemantics` + `SemanticsRole`.
@@ -70,7 +70,8 @@ lib/
    - All feature folders, file names, classes, enums, methods, variables, and route descriptors MUST be in English.
    - Never duplicate helpers, formatters, validators, or UI widgets across features; promote shared code (`>= 2` features) to `lib/core/`.
 4. **Native Interop**:
-   - Prefer built-in Flutter APIs first, then vetted pub packages, then **`jnigen` / `ffigen`** over `MethodChannel` when custom native bridges are required.
+   - Prefer built-in Flutter APIs first, then vetted pub packages, then **`jnigen` / `ffigen`** over `MethodChannel` when custom native bridges are required (see `docs/engineering/native-interop.md`).
+   - **Mandatory Latest Official Web Docs Verification**: Before adding, upgrading, or removing configuration for ANY plugin (Android, iOS, or Dart API), verify both live official web docs across the full web (package docs site, GitHub releases/issues, Apple/Android/Firebase docs) and the plugin's actual native source under `~/.pub-cache/hosted/pub.dev/<pkg>-<ver>/` to catch cross-plugin interactions (`UIScene`, SPM bridging headers, delegate ordering).
 5. **Network & Reference Repo Safety**:
    - Never run `curl` or ad-hoc HTTP requests against remote production/staging hosts.
    - Treat optional upstream/downstream local reference repos (`.config/local_refs.env`) strictly read-only.

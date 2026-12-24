@@ -16,9 +16,10 @@ Flutter (`3.50.1`), Dart (`3.14.0`), `material_ui`, and core packages evolve rap
 
 ## Workflow
 
-1. **Check local SDK & package versions first**:
+1. **Verify live official web docs AND local SDK/package versions (Mandatory — never rely on memory)**:
    - Inspect `.fvmrc` and `pubspec.yaml` / `pubspec.lock`.
-   - For already-installed packages (such as `material_ui` or `go_router`), inspect the exact API and `README.md` / `CHANGELOG.md` in `~/.pub-cache/hosted/pub.dev/<pkg>-<version>/` alongside online `pub.dev`.
+   - Always search **live official web docs across the full web** — do **not** stop at `pub.dev` or `docs.flutter.dev`. Follow each package's linked documentation site, official GitHub repo/releases/issues, and platform/vendor docs (`firebase.google.com/docs`, `developer.apple.com`, `developer.android.com`, `dart.dev`, etc.), always targeting the **latest** stable release.
+   - Cross-check against the installed package's `README.md`, `CHANGELOG.md`, `example/`, and native Android/iOS source in `~/.pub-cache/hosted/pub.dev/<pkg>-<version>/` before adding, configuring, or removing native plugin hooks (especially `UIScene` + SPM bridging headers and delegate sharing).
 2. **Search authoritative online sources**:
    - Flutter & i18n docs: `https://docs.flutter.dev` (e.g., `docs.flutter.dev/ui/internationalization`)
    - Material 3 specs & tokens: `https://m3.material.io`

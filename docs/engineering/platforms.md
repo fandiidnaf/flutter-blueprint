@@ -21,6 +21,7 @@ Standards for keeping Android, iOS, dependencies, and Flutter IDE Widget Preview
 
 - Prefer Flutter Swift Package Manager compatibility (`enable-swift-package-manager`) for new plugins whenever supported upstream.
 - Always check both CocoaPods and SPM installation notes in `pub.dev` official documentation when adding native plugins (`permission_handler`, `geolocator`, `camera`, `flutter_secure_storage`, etc.) and document required `ios/Runner/Info.plist` usage descriptions in the owning `lib/core/services/<service>/README.md`.
+- For custom native Kotlin/Swift bridges using `jnigen` and `ffigen`, see **[Native Interop Guide](native-interop.md)**.
 
 ---
 
