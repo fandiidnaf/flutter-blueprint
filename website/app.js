@@ -9,11 +9,12 @@
       summary: "Framework-level primitives shared across every feature: flavor config, Dio network client, error mapping, storage, M3 tokens, reusable widgets, and motion wrappers.",
       files: [
         { name: "bloc/ & config/", desc: "SafeEmitMixin for async Cubits, AppFlavor, EnvConfig, LoggingConfig, and typed ApiHost (main, auth, assets)." },
-        { name: "di/ & error/", desc: "get_it service locator (sl), registerCoreModule, AppFailure (LogFieldsConvertible), and safeRepositoryCall." },
+        { name: "di/ & error/", desc: "get_it service locator, AppFailure (split timeouts/badCertificate), NetworkErrorNotifier, and safeRepositoryCall." },
         { name: "logging/", desc: "AppLogger, ILogBuffer ring buffer, LogRedactor, AppBlocObserver, and AppUserActionTracker." },
-        { name: "network/", desc: "ApiClient backed by Dio with modular interceptors/ and logging/ (NetworkLoggingInterceptor, CurlFormatter, StackTraceCleaner)." },
+        { name: "network/", desc: "ApiClient (Dio), ApiTimeoutProfile, ApiEnvelope, modular interceptors/, and logging/ (cURL & stack cleaner)." },
+        { name: "storage/", desc: "session/ (ISessionStore) and prefs/ (SharedPrefsStorage + PrefsKeys allow-list) backing ThemeMode & Locale." },
         { name: "theme/", desc: "AppTheme.light/dark (reduced-motion PageTransitionsTheme), AppExtendedColors, AppSpacing, AppRadius, AppMotion." },
-        { name: "widgets/", desc: "AppButton, AppAdaptiveButtonRow, AppBottomSheet, AppDialog, AppSnackBar, AppShimmer, FormErrorScrollHelper, AppAnimatedChevron." },
+        { name: "widgets/", desc: "AppButton, AppToast (toastification), AppBottomSheet, AppSelectionBottomSheet (shimmer/retry), AppExitConfirmationDialog." },
         { name: "utils/", desc: "JsonParser, EmailValidator, captureRepaintBoundaryPng, CurrencyFormatter, DateFormatter, and AppLogger barrel." }
       ]
     },
@@ -53,25 +54,25 @@
     {
       id: "test",
       path: "test/",
-      tag: "84 Tests",
-      summary: "Multi-layer verification pyramid covering logging/network/utils unit tests, Bloc/Cubit safety, widget/overlay tests, accessibility checks, and DI/router smoke tests.",
+      tag: "100 Tests",
+      summary: "Multi-layer verification pyramid covering storage persistence, logging/network/error unit tests, AppToast/overlay widgets, accessibility checks, and DI/router tests.",
       files: [
-        { name: "core/", desc: "Logging redaction/buffer, Dio interceptor/cURL, SafeEmitMixin, EmailValidator, JsonParser, and overlay/input widget tests." },
+        { name: "core/", desc: "PrefsStorage, Theme/Locale persistence, NetworkErrorNotifier, ApiEnvelope, LogRedactor, SafeEmitMixin, AppToast, and overlays." },
         { name: "features/", desc: "HomePage, ExampleCubit/ExamplePage, and Settings interaction tests." },
-        { name: "navigation/", desc: "AppRouter unique routes, AppRouteObserver, AppPageTransitions, and MainShellPage responsive tests." },
-        { name: "integration_test/ / helpers/", desc: "Pump helpers with Localization/Theme harness and full dependency graph boot checks." }
+        { name: "navigation/", desc: "AppRouter unique routes, AppRouteObserver, AppPageTransitions, and MainShellPage PopScope exit confirmation." },
+        { name: "integration_test/ / helpers/", desc: "Pump helpers with ToastificationWrapper + Localization/Theme harness and full dependency graph boot checks." }
       ]
     },
     {
       id: "docs-adr",
       path: "docs/ & ADR/",
       tag: "Engineering Specs",
-      summary: "Long-lived engineering handbooks, API endpoint registry, and Architecture Decision Records explaining why tradeoffs were chosen instead of relying on chat history.",
+      summary: "Long-lived engineering handbooks, API endpoint registry, native interop guide, and Architecture Decision Records explaining why tradeoffs were chosen.",
       files: [
         { name: "AGENTS.md", desc: "Single source of truth for human developers and AI agents working inside the repo." },
-        { name: "docs/engineering/", desc: "architecture.md, design-system.md, rules.md, logging.md, platforms.md, and testing.md." },
+        { name: "docs/engineering/", desc: "architecture.md, design-system.md, rules.md, logging.md, platforms.md, native-interop.md, and testing.md." },
         { name: "docs/contracts/ & operations/", desc: "api_endpoint_registry.md template, new-project-checklist.md, and template-sync.md." },
-        { name: "ADR/", desc: "Numbered ADRs covering Clean Architecture (0001), Motion (0002), Observability/Logging (0004), and Android/iOS/Tooling (0005)." }
+        { name: "ADR/", desc: "Numbered ADRs covering Clean Architecture (0001), Motion (0002), Observability (0004), Android/iOS/Tooling (0005), and Drift/Sync (0006)." }
       ]
     },
     {
@@ -99,9 +100,9 @@
     {
       name: "restricted_imports",
       severity: "ERROR",
-      summary: "Blocks deprecated packages and forbidden runtime codegen imports (freezed, json_serializable, injectable, auto_route, direct shared_preferences outside core storage).",
-      bad: "import 'package:freezed_annotation/freezed_annotation.dart';",
-      good: "import 'package:equatable/equatable.dart';"
+      summary: "Restricts get_it to DI/navigation/main_*.dart, dio to core/network/, and toastification to core/widgets/feedback/ and app.dart (use AppToast instead).",
+      bad: "import 'package:toastification/toastification.dart';",
+      good: "import 'package:flutter_blueprint/core/widgets/feedback/app_toast.dart';"
     },
     {
       name: "hardcoded_ui_colors",
@@ -155,9 +156,9 @@
     {
       name: "avoid_raw_modals_and_snackbars",
       severity: "ERROR",
-      summary: "Blocks raw showModalBottomSheet, showDialog, ScaffoldMessenger, Dialog, AlertDialog, BottomSheet, and SnackBar outside core/widgets and core/theme.",
-      bad: "showDialog(context: context, builder: (_) => AlertDialog(title: Text('Confirm')));",
-      good: "showAppConfirmDialog(context, title: context.l10n.confirm, confirmLabel: context.l10n.ok);"
+      summary: "Blocks raw SnackBar, ScaffoldMessenger, .showSnackBar, and .hideCurrentSnackBar everywhere in lib/**, and blocks raw modals outside core/widgets and core/theme.",
+      bad: "ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Saved')));",
+      good: "AppToast.show(context, message: context.l10n.saved, tone: AppToastTone.success);"
     },
     {
       name: "log_fields_convertible",
