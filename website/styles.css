@@ -1268,3 +1268,257 @@ html[data-theme="dark"] #theme-icon-moon {
     padding: 20px 16px 64px;
   }
 }
+
+/* v1.2.0 Handbook Extensions */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rail-search-wrap {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+.search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.search-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.search-input-inline {
+  max-width: 220px;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.search-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.search-result-item:hover {
+  background-color: var(--accent-tint);
+  color: var(--ink);
+}
+
+.search-result-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.search-result-kind {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.search-empty {
+  padding: 10px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.code-viewer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.compact-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.compact-list li + li {
+  margin-top: 6px;
+}
+
+.small-note {
+  margin: 12px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+}
+
+.filter-tabs-wrap {
+  flex-wrap: wrap;
+}
+
+.empty-row {
+  text-align: center;
+  color: var(--ink-muted);
+  padding: 20px;
+}
+
+.changelog-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.changelog-row {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.changelog-row:last-child {
+  border-bottom: 0;
+}
+
+.changelog-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.changelog-ver {
+  font-weight: 700;
+  color: var(--accent);
+  background-color: var(--accent-tint);
+  border-color: var(--border);
+}
+
+.changelog-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.changelog-row p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 760px) {
+  .search-input-inline {
+    max-width: none;
+  }
+
+  .catalog-controls {
+    align-items: stretch;
+  }
+}
+
+/* Visual QA polish fixes */
+.brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.two-col-plates .plate {
+  margin: 0;
+}
+
+.two-col-plates {
+  margin: 24px 0;
+}
+
+.widget-table th:nth-child(1),
+.widget-table td:nth-child(1) {
+  width: 22%;
+}
+
+.widget-table th:nth-child(2),
+.widget-table td:nth-child(2) {
+  width: 11%;
+  white-space: nowrap;
+}
+
+.widget-table th:nth-child(3),
+.widget-table td:nth-child(3) {
+  width: 25%;
+}
+
+.widget-table th:nth-child(4),
+.widget-table td:nth-child(4) {
+  width: 42%;
+}
+
+@media (max-width: 760px) {
+  .widget-table td:nth-child(n) {
+    width: auto;
+    white-space: normal;
+  }
+
+  .filter-tabs-wrap {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .masthead-github-label {
+    display: none;
+  }
+
+  .masthead-github-link {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+}
+
+.plate-head .spec-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.code-viewer-meta code {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
