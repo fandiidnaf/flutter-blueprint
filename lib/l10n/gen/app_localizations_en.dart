@@ -31,6 +31,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonSearchEmpty => 'No matching results';
 
   @override
+  String get commonLoadingMessage => 'Please wait...';
+
+  @override
+  String appVersionLabel({
+    required String appName,
+    required String version,
+    required String buildNumber,
+  }) {
+    return '$appName v$version ($buildNumber)';
+  }
+
+  @override
+  String appVersionLabelWithFlavor({
+    required String appName,
+    required String version,
+    required String buildNumber,
+    required String flavor,
+  }) {
+    return '$appName v$version ($buildNumber) · $flavor';
+  }
+
+  @override
   String get exitAppTitle => 'Exit application?';
 
   @override

@@ -140,6 +140,33 @@ abstract class AppLocalizations {
   /// **'No matching results'**
   String get commonSearchEmpty;
 
+  /// Default message shown inside blocking loading dialogs
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait...'**
+  String get commonLoadingMessage;
+
+  /// App version footer label on production builds
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} v{version} ({buildNumber})'**
+  String appVersionLabel({
+    required String appName,
+    required String version,
+    required String buildNumber,
+  });
+
+  /// App version footer label on non-production builds
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} v{version} ({buildNumber}) · {flavor}'**
+  String appVersionLabelWithFlavor({
+    required String appName,
+    required String version,
+    required String buildNumber,
+    required String flavor,
+  });
+
   /// Heading for the app exit confirmation dialog
   ///
   /// In en, this message translates to:

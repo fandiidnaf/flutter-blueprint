@@ -43,4 +43,12 @@ abstract final class DateFormatter {
     final minute = dateTime.minute.toString().padLeft(2, '0');
     return '${dateTime.day} $monthName ${dateTime.year} • $hour:$minute';
   }
+
+  /// Formats [dateTime] as `YYYY-MM-DD` for backend query/body filters.
+  static String formatIsoDate(DateTime dateTime) {
+    final year = dateTime.year.toString().padLeft(4, '0');
+    final month = dateTime.month.toString().padLeft(2, '0');
+    final day = dateTime.day.toString().padLeft(2, '0');
+    return '$year-$month-$day';
+  }
 }

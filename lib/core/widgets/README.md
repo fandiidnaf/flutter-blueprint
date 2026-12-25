@@ -26,6 +26,7 @@ Shared, reusable Material 3 UI components used across multiple features, organiz
   - `app_dashed_divider.dart`: `AppDashedDivider` — horizontal dashed hairline divider following M3 outline tokens.
   - `app_header_background.dart`: `AppHeaderBackground` — reusable edge-to-edge top header gradient backdrop supporting 3 families (`AppHeaderStyle.mintSky`, `skyBlue`, `brand`) and 3 adaptive sizes (`compact`, `medium`, `tall`).
   - `app_sticky_action_bottom_bar.dart`: `AppStickyActionBottomBar` — sticky top-rounded surface confirmation bar hosting a full-width `AppButton.filled` inside `SafeArea(top: false)`.
+  - `app_version_footer.dart`: `AppVersionInfo` & `AppVersionFooter` — centered flavor-aware app-version footer (`<appTitle> v<version> (<build>) · <flavor>` on non-prod builds).
   - `responsive_builder.dart`: `ResponsiveBuilder` (`LayoutBuilder`-based M3 `AppWindowSize` brancher with `expanded -> medium -> compact` fallback).
   - `tab_placeholder_view.dart`: `TabPlaceholderView` — shared adaptive M3 placeholder card used across scaffolded feature pages and shell tab placeholders.
 - `motion/`:
@@ -34,10 +35,12 @@ Shared, reusable Material 3 UI components used across multiple features, organiz
   - `app_animated_entrance.dart`: `AppAnimatedEntrance` — one-shot fade + slide entrance with `Interval`-based stagger capped at `AppMotion.maxStaggerIndex` (`4`).
   - `app_animated_press.dart`: `AppAnimatedPress` — tactile `0.97` press-scale wrapper preserving pointer/gesture handling with zero tap delay.
   - `app_animated_switcher.dart`: `AppAnimatedSwitcher` — snappy, reduced-motion-aware `AnimatedSwitcher` (`AppSwitcherStyle.fade`, `fadeSlide`, `fadeScale`).
+  - `app_staggered_dots_wave.dart`: `AppStaggeredDotsWave` — pure-Flutter 5-bar staggered loading wave with reduced-motion static fallback.
 - `overlays/`:
   - `app_bottom_sheet.dart`: `showAppBottomSheet` & `AppBottomSheet` — top-accented M3 sheet stripping inherited `MediaQuery` vertical padding from scrollable bodies.
   - `app_dialog.dart`: `showAppDialog`, `showAppConfirmDialog`, `showAppInfoDialog`, and `AppDialog` (`.confirm`, `.info`, `.custom`) using `AppAdaptiveButtonRow` and scroll-safe bodies.
   - `app_exit_confirmation_dialog.dart`: `showAppExitConfirmationDialog` — neutral exit confirmation dialog invoked by `MainShellPage` on Back presses at the Home tab.
+  - `app_loading_dialog.dart`: `showAppLoadingDialog`, `runWithAppLoadingDialog`, `AppLoadingDialogListener`, & `AppLoadingDialog` — non-dismissible blocking loader removing its exact `RawDialogRoute` safely during redirects.
   - `app_selection_bottom_sheet.dart`: `showAppSelectionBottomSheet`, `AppSelectionSheetContent`, & `AppSelectionOption<T>` — searchable single-select sheet supporting shimmer loading, pull-to-refresh, and retry states.
 
 ## Rule

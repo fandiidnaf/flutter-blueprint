@@ -28,6 +28,43 @@
   "@commonSearchEmpty": {
     "description": "Empty state text for searchable selection lists"
   },
+  "commonLoadingMessage": "Please wait...",
+  "@commonLoadingMessage": {
+    "description": "Default message shown inside blocking loading dialogs"
+  },
+  "appVersionLabel": "{appName} v{version} ({buildNumber})",
+  "@appVersionLabel": {
+    "description": "App version footer label on production builds",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "appVersionLabelWithFlavor": "{appName} v{version} ({buildNumber}) · {flavor}",
+  "@appVersionLabelWithFlavor": {
+    "description": "App version footer label on non-production builds",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "String"
+      },
+      "flavor": {
+        "type": "String"
+      }
+    }
+  },
   "exitAppTitle": "Exit application?",
   "@exitAppTitle": {
     "description": "Heading for the app exit confirmation dialog"
