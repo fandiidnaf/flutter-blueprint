@@ -24,8 +24,8 @@
           { name: "services/", desc: "Documentation-only boundary for opt-in platform/vendor services (I<Name>Service + Noop/Impl)." },
           { name: "storage/", desc: "session/ (ISessionStore) and prefs/ (SharedPrefsStorage + PrefsKeys allow-list)." },
           { name: "theme/", desc: "AppTheme.light/dark, AppExtendedColors, AppSpacing, AppRadius, AppMotion, AppBreakpoints, ThemeModeCubit, LocaleCubit." },
-          { name: "utils/", desc: "JsonParser (strict optional*/requireField), EmailValidator, captureRepaintBoundaryPng, AppLogger barrel." },
-          { name: "widgets/", desc: "27 reusable Material 3 widgets across buttons/, feedback/, inputs/, layout/, motion/, overlays/ plus @AppPreview." }
+          { name: "utils/", desc: "JsonParser (strict optional*/requireField), DateFormatter (incl. formatIsoDate), EmailValidator, captureRepaintBoundaryPng, AppLogger barrel." },
+          { name: "widgets/", desc: "30 reusable Material 3 widgets across buttons/, feedback/, inputs/, layout/, motion/, overlays/ plus @AppPreview." }
         ]
       },
       {
@@ -77,7 +77,7 @@
       {
         id: "test",
         path: "test/ & integration_test/",
-        tag: "100 tests",
+        tag: "108 tests",
         summary: "1:1 mirrored unit, widget, accessibility, and DI/router test pyramid plus boot integration test.",
         files: [
           { name: "test/helpers/pump_app.dart", desc: "Shared Material 3 + l10n + ToastificationWrapper harness with expectAccessibilityGuidelines." },
@@ -93,7 +93,7 @@
         summary: "Long-lived engineering handbooks, API endpoint registry template, native interop guide, and numbered Architectural Decision Records.",
         files: [
           { name: "AGENTS.md", desc: "Non-negotiable operating contract for human engineers and AI coding agents." },
-          { name: "docs/engineering/", desc: "architecture.md, design-system.md, rules.md, logging.md, platforms.md, native-interop.md, testing.md." },
+          { name: "docs/engineering/", desc: "architecture.md, design-system.md, rules.md, logging.md, platforms.md, native-interop.md, rbac.md, and testing.md." },
           { name: "docs/contracts/ & operations/", desc: "api_endpoint_registry.md, new-project-checklist.md, template-sync.md." },
           { name: "ADR/", desc: "0001 Base Stack, 0002 Motion, 0004 Observability, 0005 Platforms/Tooling, 0006 Drift & Offline Sync (opt-in)." }
         ]
@@ -350,6 +350,7 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
       { name: "ResponsiveBuilder", category: "layout", file: "layout/responsive_builder.dart", desc: "LayoutBuilder brancher for M3 compact (<600dp), medium (600-839dp), and expanded (>=840dp) window classes." },
       { name: "AppHeaderBackground", category: "layout", file: "layout/app_header_background.dart", desc: "Edge-to-edge top gradient backdrop (mintSky, skyBlue, brand) across compact/medium/tall sizes." },
       { name: "AppStickyActionBottomBar", category: "layout", file: "layout/app_sticky_action_bottom_bar.dart", desc: "Top-rounded sticky confirmation bar hosting a full-width AppButton.filled inside SafeArea(top: false)." },
+      { name: "AppVersionFooter", category: "layout", file: "layout/app_version_footer.dart", desc: "Flavor-aware app-version footer (<appTitle> v<version> (<build>) · <flavor> on non-prod builds)." },
       { name: "AppDashedDivider", category: "layout", file: "layout/app_dashed_divider.dart", desc: "Horizontal dashed hairline divider styled via M3 outline tokens." },
       { name: "TabPlaceholderView", category: "layout", file: "layout/tab_placeholder_view.dart", desc: "Adaptive M3 placeholder card used across scaffolded feature screens." },
       { name: "AppAnimatedChevron", category: "motion", file: "motion/app_animated_chevron.dart", desc: "Reduced-motion-aware 180-degree rotating chevron for sheet pickers and accordions." },
@@ -357,10 +358,12 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
       { name: "AppAnimatedEntrance", category: "motion", file: "motion/app_animated_entrance.dart", desc: "One-shot fade + slide entrance with stagger capped at maxStaggerIndex (4)." },
       { name: "AppAnimatedPress", category: "motion", file: "motion/app_animated_press.dart", desc: "Tactile 0.97 press-scale wrapper with zero tap delay." },
       { name: "AppAnimatedSwitcher", category: "motion", file: "motion/app_animated_switcher.dart", desc: "Snappy AnimatedSwitcher supporting fade, fadeSlide, and fadeScale styles." },
+      { name: "AppStaggeredDotsWave", category: "motion", file: "motion/app_staggered_dots_wave.dart", desc: "Pure-Flutter 5-bar staggered loading wave with reduced-motion static fallback." },
       { name: "AppBottomSheet", category: "overlays", file: "overlays/app_bottom_sheet.dart", desc: "showAppBottomSheet & AppBottomSheet with 16dp top corners, 4dp accent bar, header semantics, and SafeArea(top: false)." },
       { name: "AppSelectionBottomSheet", category: "overlays", file: "overlays/app_selection_bottom_sheet.dart", desc: "Single-select / searchable picker sheet with shimmer loading, pull-to-refresh, and inline retry states." },
       { name: "AppDialog", category: "overlays", file: "overlays/app_dialog.dart", desc: "showAppDialog / Confirm / Info with fade+scale transition, scroll-safe body, and AppAdaptiveButtonRow." },
       { name: "AppExitConfirmationDialog", category: "overlays", file: "overlays/app_exit_confirmation_dialog.dart", desc: "Neutral exit confirmation dialog triggered by MainShellPage PopScope on the Home tab." },
+      { name: "AppLoadingDialog", category: "overlays", file: "overlays/app_loading_dialog.dart", desc: "Blocking loader (runWithAppLoadingDialog / AppLoadingDialogListener) removing its exact RawDialogRoute safely on redirects." },
       { name: "AppNetworkImage & @AppPreview", category: "root", file: "app_network_image.dart, widget_preview.dart", desc: "Cached network image wrapper with fallback icon plus themed, localized @AppPreview wrapper." }
     ],
 
@@ -509,6 +512,7 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
       { path: "docs/engineering/logging.md", group: "Engineering", desc: "AppLogger, LogRedactor, ILogBuffer, observers, and NetworkLoggingInterceptor guide." },
       { path: "docs/engineering/platforms.md", group: "Engineering", desc: "Android AGP 9 security defaults, iOS SPM compatibility, and tool/check_deps.sh hygiene." },
       { path: "docs/engineering/native-interop.md", group: "Engineering", desc: "Opt-in jnigen (Kotlin) & ffigen (Swift) architecture, folder layout, testing, and SPM/UIScene caveats." },
+      { path: "docs/engineering/rbac.md", group: "Engineering", desc: "Opt-in declarative capability-based RBAC pattern (AppRole, UserPermission, AccessControl, PermissionGate, RoutePermissionGuard)." },
       { path: "docs/engineering/testing.md", group: "Engineering", desc: "Unit, widget, a11y gates, E2E integration tests, app_lints tests, and native Android/iOS checks." },
       { path: "docs/contracts/api_endpoint_registry.md", group: "Contracts", desc: "Code-verified endpoint registry template mapping UI -> Cubit -> Repository -> DataSource -> ApiHost." },
       { path: "docs/operations/new-project-checklist.md", group: "Operations", desc: "Step-by-step guide to bootstrap a new production app from this template." },
@@ -516,6 +520,11 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
     ],
 
     CHANGELOG_ITEMS: [
+      {
+        version: "v1.3.0",
+        date: "2026-12-25",
+        summary: "Added AppStaggeredDotsWave, blocking AppLoadingDialog (redirect-safe removeRoute), flavor-aware AppVersionFooter, DateFormatter.formatIsoDate, conditional Android release signing template (key.properties.example), opt-in docs/engineering/rbac.md guide, and aligned logging.md + ADR-0004 flags."
+      },
       {
         version: "v1.2.0",
         date: "2026-12-24",
