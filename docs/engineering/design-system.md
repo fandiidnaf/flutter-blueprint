@@ -96,9 +96,9 @@ Never call raw `showModalBottomSheet`, `showDialog`, `showGeneralDialog`, or con
 - **Bottom Sheets (`lib/core/widgets/overlays/app_bottom_sheet.dart`, `app_selection_bottom_sheet.dart`)**:
   - Rounded top `AppRadius.large`, `4dp` top accent border (`AppBottomSheetTone`), `SafeArea(top: false)`, keyboard `viewInsets`, `Semantics(header: true)`, close button, and optional `footer`.
   - Use `showAppBottomSheet<T>(..., routeName: ...)` or `showAppSelectionBottomSheet<T>(..., searchable: ..., isLoading: ..., failure: ..., onRefresh: ...)` (supports shimmer loading, pull-to-refresh, and retry).
-- **Dialogs (`lib/core/widgets/overlays/app_dialog.dart`, `app_exit_confirmation_dialog.dart`)**:
+- **Dialogs (`lib/core/widgets/overlays/app_dialog.dart`, `app_exit_confirmation_dialog.dart`, `app_loading_dialog.dart`)**:
   - Uses `showGeneralDialog` with reduced-motion-aware fade+scale transition and `AppAdaptiveButtonRow` (`lib/core/widgets/buttons/app_adaptive_button_row.dart`) so long localized actions stack cleanly at `2.0x` text scale.
-  - Variants: `showAppConfirmDialog` (`AppDialog.confirm`), `showAppInfoDialog` (`AppDialog.info`), `showAppDialog` (`AppDialog.custom`), and `showAppExitConfirmationDialog`.
+  - Variants: `showAppConfirmDialog` (`AppDialog.confirm`), `showAppInfoDialog` (`AppDialog.info`), `showAppDialog` (`AppDialog.custom`), `showAppExitConfirmationDialog`, and blocking `AppLoadingDialog` (`runWithAppLoadingDialog` / `AppLoadingDialogListener` backed by `AppStaggeredDotsWave`, removing its exact `RawDialogRoute` safely during redirects).
 - **Toasts & Shimmers (`lib/core/widgets/feedback/app_toast.dart`, `app_shimmer.dart`)**:
   - Backed by `toastification ^3.2.2` wrapped once in `ToastificationWrapper(config: AppToast.defaultConfig)` inside `BlueprintApp` (and `test/helpers/pump_app.dart`).
   - Renders at `Alignment.topCenter`, `maxToastLimit: 1`, `AppBreakpoints.readableMaxWidth`, `AppRadius.mediumBorder`, `Semantics(liveRegion: true, container: true)`, upward swipe-to-dismiss, optional close & retry buttons, and 4 M3 tones (`info`, `success`, `warning`, `error`).

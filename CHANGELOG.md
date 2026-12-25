@@ -2,6 +2,14 @@
 
 All notable template updates and generalizations synced into `flutter-blueprint` are documented here.
 
+## [1.3.0] - 2026-12-25
+
+### Added & Synced from `pesantrenqu-mpos-mobile-v2` (`3152015..b537e47`)
+- **Blocking Loader & Pure-Flutter Wave (`lib/core/widgets/`):** Added `AppStaggeredDotsWave` (5-bar reduced-motion-aware loader) and `AppLoadingDialog` (`showAppLoadingDialog`, `runWithAppLoadingDialog`, `AppLoadingDialogListener` using exact `RawDialogRoute` removal so redirects never pop unrelated routes).
+- **Version Footer & ISO Date Helper:** Added flavor-aware `AppVersionInfo` / `AppVersionFooter` (`<appTitle> v<version> (<build>) · <flavor>` on non-prod builds) and `DateFormatter.formatIsoDate(DateTime)` (`YYYY-MM-DD`).
+- **Conditional Android Release Signing Template:** Updated `android/app/build.gradle.kts` to load `android/key.properties` when present (falling back safely to debug signing on fresh clones), added `android/key.properties.example`, and ignored keystores/secrets in `.gitignore`.
+- **Docs & Alignment:** Added opt-in [`docs/engineering/rbac.md`](docs/engineering/rbac.md) pattern guide and aligned `docs/engineering/logging.md` + `ADR-0004` with actual `EnvConfig` / `LoggingConfig` `--dart-define` keys (`ENABLE_LOGGING`, `LOG_OUTPUT`, `LOG_COLOR`, `NET_LOG_*`).
+
 ## [1.2.0] - 2026-12-24
 
 ### Added & Synced from `pesantrenqu-mpos-mobile-v2` (`e548842..3152015`)

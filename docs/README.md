@@ -13,6 +13,7 @@ Welcome to the engineering documentation for `flutter-blueprint`.
    - **[Observability & Logging Guide](engineering/logging.md)** — `AppLogger`, `ILogBuffer` redaction, borderless printer, `AppBlocObserver`, `AppRouteObserver`, and `NetworkLoggingInterceptor`.
    - **[Platforms & Dependency Tooling](engineering/platforms.md)** — Android `newDsl`/`builtInKotlin` + security defaults, iOS SPM, and `tool/check_deps.sh`.
    - **[Native Interop (`jnigen` / `ffigen`)](engineering/native-interop.md)** — Architecture, folder layout, Kotlin/Swift bridge contracts, SPM/`UIScene` caveats, and native testing.
+   - **[RBAC Pattern Guide](engineering/rbac.md)** — Opt-in declarative capability-based RBAC architecture (`AppRole`, `UserPermission`, `AccessControl`, `PermissionGate`, `RoutePermissionGuard`).
 3. **Operations (`docs/operations/`)**:
    - **[Operations Overview](operations/README.md)** — Release, CI/CD, and template lifecycle guides.
    - **[New Project Checklist](operations/new-project-checklist.md)** — Step-by-step guide for creating a new app from this template.

@@ -19,7 +19,7 @@ Feature development, QA debugging, and API troubleshooting all benefit from read
    - Provide `ILogBuffer` / `InMemoryLogBuffer` backed by a bounded ring buffer (`maxEntries: 500`, `exportRawBodies: false` by default) exposed via `sl<ILogBuffer>()` to generate sanitized support/bug-report snapshots (`buildDiagnosticReport()`).
 2. **Defense-in-Depth Redaction (`LogRedactor`)**:
    - Redact sensitive keys recursively across maps/lists/headers (`authorization`, `access_token`, `refresh_token`, `password`, `pin`, `otp`, `secret`, `token`, etc.) before writing to console OR storing in the ring buffer.
-   - `enableConsoleLogs` defaults to `true` in `dev`/`staging` and `false` in `prod` (`LoggingConfig.forFlavor`), overridable via `--dart-define=ENABLE_CONSOLE_LOGS=...` and `--dart-define=LOG_LEVEL=...`.
+   - `enableLogging` defaults to `true` in `dev`/`staging` and `false` in `prod` (`EnvConfig.fromEnvironment`, overridable via `--dart-define=ENABLE_LOGGING=...`). `LoggingConfig` defaults (`devDefaults`, `stagingDefaults`, `prodDefaults`) are overridable via `LOG_OUTPUT`, `LOG_COLOR`, `NET_LOG_MODE`, `NET_LOG_REDACT`, `NET_LOG_CURL`, `NET_LOG_BODY_LIMIT_BYTES`, and `NET_LOG_SLOW_MS`.
 3. **Copy-Friendly Borderless Console Formatting (`LogPrinter`)**:
    - Output clean, scannable multi-line blocks with ISO timestamps, level badges, tags, redacted structured fields, stack traces, and indented raw JSON / copy-ready `curl` snippets without ASCII box borders.
    - Colorize output optionally in ANSI-capable local consoles (`useColors` defaults `true` on Android/Linux/macOS desktop debug consoles, `false` on iOS/Xcode console where raw ESC sequences leak).

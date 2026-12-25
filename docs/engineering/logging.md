@@ -31,17 +31,20 @@ Repositories / Services            ──┘
 
 ## 2. Flavor Defaults & `--dart-define` Flags
 
-| Flavor | `enableConsoleLogs` | `minLevel` | `enableNetworkLogs` | `enableBlocLogs` | `enableRouteLogs` | `enableUserActionLogs` |
-| --- | --- | --- | --- | --- | --- | --- |
-| `dev` | `true` | `trace` | `true` | `true` | `true` | `true` |
-| `staging` | `true` | `debug` | `true` | `true` | `true` | `true` |
-| `prod` | `false` | `warning` | `false` | `false` | `false` | `false` |
+Actual compile-time defaults come from `EnvConfig` (`lib/core/config/env_config.dart`) and `LoggingConfig` (`lib/core/config/logging_config.dart`):
 
-Override any flag per run via `--dart-define` or `.config/<env>.json`:
-- `ENABLE_CONSOLE_LOGS` (`bool`)
-- `LOG_LEVEL` (`trace` | `debug` | `info` | `warning` | `error` | `fatal`)
-- `LOG_USE_COLORS` (`bool`)
-- `ENABLE_NETWORK_LOGS`, `ENABLE_BLOC_LOGS`, `ENABLE_ROUTE_LOGS`, `ENABLE_USER_ACTION_LOGS`, `ENABLE_RAW_LOG_EXPORT` (`bool`)
+| Config Field | `--dart-define` Key | `dev` | `staging` | `prod` |
+| --- | --- | --- | --- | --- |
+| `enableLogging` | `ENABLE_LOGGING` (`bool`) | `true` | `true` | `false` |
+| `output` | `LOG_OUTPUT` (`console` \| `developer` \| `both`) | `console` | `console` | `console` |
+| `useColor` | `LOG_COLOR` (`bool`) | `true` | `true` | `false` |
+| `netMode` | `NET_LOG_MODE` (`off` \| `summary` \| `smallBodies` \| `full`) | `full` | `smallBodies` | `off` |
+| `redactConsole` | `NET_LOG_REDACT` (`bool`) | `true` | `true` | `true` |
+| `printCurl` | `NET_LOG_CURL` (`bool`) | `true` | `true` | `false` |
+| `bodyLimitBytes` | `NET_LOG_BODY_LIMIT_BYTES` (`int`) | `16384` | `8192` | `2048` |
+| `slowMs` | `NET_LOG_SLOW_MS` (`int`) | `800` | `800` | `1000` |
+
+When `ENABLE_LOGGING` is `false` (default in `prod`), `netMode` is forced to `NetLogMode.off` for console output while `InMemoryLogBuffer` still records redacted entries.
 
 ---
 

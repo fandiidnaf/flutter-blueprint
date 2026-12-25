@@ -10,7 +10,7 @@ Production-ready, AI-assisted Flutter template implementing a **Lean 3-Layer Cle
 - **Material 3 Native Design System**: Light + Dark `ColorScheme`, `AppExtendedColors`, `AppSpacing` (8dp grid), `AppRadius`, `AppMotion` (reduced-motion aware), `AppBreakpoints`, and `PlusJakartaSans` typography—with zero `AppText` wrappers.
 - **Custom Static Guardrails (`packages/app_lints`)**: 18 native `analysis_server_plugin` rules (14 `ERROR`, 4 `WARNING`) enforcing layer boundaries, M3 design tokens, localized strings, typed routing, logging/redaction, modal/snackbar centralization, form input safety, async Cubit safety, and scroll performance.
 - **Structured Observability & Modular Networking**: `AppLogger`, `ILogBuffer` / `InMemoryLogBuffer` ring buffer with `LogRedactor`, `AppBlocObserver`, `AppRouteObserver`, `AppUserActionTracker`, and split Dio interceptors (`NetworkLoggingInterceptor` with cURL & cleaned stack traces).
-- **Reusable Core UI & Overlays**: `AppButton`, `AppAdaptiveButtonRow`, `AppTextFormField`, `FormErrorScrollHelper`, `AppBottomSheet`, `AppSelectionBottomSheet` (shimmer/retry/refresh), `AppDialog`, `AppExitConfirmationDialog`, `AppToast` (`toastification`), `AppShimmer`, `AppErrorView`, `AppEmptyView`, `AppOverflowTooltip`, `QuantityStepper`, `SegmentedTabSwitch`, `AppHeaderBackground`, `AppStickyActionBottomBar`, `ResponsiveBuilder`, and `AppAnimated*` primitives (`SafeEmitMixin` for async Cubits, `PrefsStorage` for theme/locale persistence).
+- **Reusable Core UI & Overlays**: `AppButton`, `AppAdaptiveButtonRow`, `AppTextFormField`, `FormErrorScrollHelper`, `AppBottomSheet`, `AppSelectionBottomSheet` (shimmer/retry/refresh), `AppDialog`, `AppExitConfirmationDialog`, `AppLoadingDialog` + `AppStaggeredDotsWave`, `AppVersionFooter`, `AppToast` (`toastification`), `AppShimmer`, `AppErrorView`, `AppEmptyView`, `AppOverflowTooltip`, `QuantityStepper`, `SegmentedTabSwitch`, `AppHeaderBackground`, `AppStickyActionBottomBar`, `ResponsiveBuilder`, and `AppAnimated*` primitives (`SafeEmitMixin` for async Cubits, `PrefsStorage` for theme/locale persistence).
 - **AI-Native Engineering**: Includes [AGENTS.md](AGENTS.md), engineering docs, ADRs, and reusable `.agent/skills/` workflows.
 
 ---
@@ -109,6 +109,7 @@ fvm flutter widget-preview start
 - [docs/engineering/logging.md](docs/engineering/logging.md) — Structured observability, redaction & `ILogBuffer` guide
 - [docs/engineering/platforms.md](docs/engineering/platforms.md) — Android `newDsl`/`builtInKotlin` + security, iOS SPM & `tool/check_deps.sh`
 - [docs/engineering/native-interop.md](docs/engineering/native-interop.md) — Opt-in `jnigen` (Kotlin) & `ffigen` (Swift) native bridge guide
+- [docs/engineering/rbac.md](docs/engineering/rbac.md) — Opt-in declarative RBAC architecture guide
 - [docs/engineering/testing.md](docs/engineering/testing.md) — Unit, Widget, accessibility & E2E standards
 - [docs/contracts/api_endpoint_registry.md](docs/contracts/api_endpoint_registry.md) — Code-verified API endpoint registry template
 - [docs/operations/new-project-checklist.md](docs/operations/new-project-checklist.md) — Starting a new project from this template
