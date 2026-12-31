@@ -379,7 +379,7 @@ run_scoped() {
       lib/l10n/gen/*|lib/core/generated/*|build/*|.dart_tool/*)
         continue
         ;;
-      scripts/loop/*.sh|scripts/loop/adapters/*.sh|.githooks/*)
+      scripts/loop/*.sh|.githooks/*)
         shell_files+=("$f")
         relevant=1
         ;;
