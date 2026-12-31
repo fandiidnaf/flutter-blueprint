@@ -26,6 +26,8 @@ class AppTextFormField extends StatefulWidget {
     this.validator,
     this.autoValidate = false,
     this.errorText,
+    this.showErrorText = true,
+    this.hasError = false,
     this.textInputAction = TextInputAction.done,
     this.keyboardType = TextInputType.text,
     this.inputFormatters,
@@ -64,6 +66,8 @@ class AppTextFormField extends StatefulWidget {
        validator = null,
        autoValidate = false,
        errorText = null,
+       showErrorText = true,
+       hasError = false,
        textInputAction = TextInputAction.search,
        keyboardType = TextInputType.text,
        inputFormatters = null,
@@ -101,6 +105,8 @@ class AppTextFormField extends StatefulWidget {
        validator = null,
        autoValidate = false,
        errorText = null,
+       showErrorText = true,
+       hasError = false,
        minLines = 1,
        maxLines = 1,
        readOnly = false,
@@ -123,6 +129,8 @@ class AppTextFormField extends StatefulWidget {
   final FormFieldValidator<String>? validator;
   final bool autoValidate;
   final String? errorText;
+  final bool showErrorText;
+  final bool hasError;
   final TextInputAction textInputAction;
   final TextInputType keyboardType;
   final List<TextInputFormatter>? inputFormatters;
@@ -312,6 +320,12 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
     final disabledBorder = _buildBorder(colorScheme.outline);
     final errorBorder = _buildBorder(colorScheme.error);
     final focusedErrorBorder = _buildBorder(colorScheme.error, width: 1.5);
+    final isReadOnlyDisplay = widget.readOnly && widget.onTap == null;
+    final hasVisualError = widget.hasError || widget.errorText != null;
+    final effectiveEnabledBorder = hasVisualError ? errorBorder : enabledBorder;
+    final effectiveFocusedBorder = hasVisualError
+        ? focusedErrorBorder
+        : focusedBorder;
 
     final textColor = widget.enabled
         ? extendedColors.textPrimary
@@ -351,6 +365,9 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       maxLines: widget.isObscure ? 1 : widget.maxLines,
       enabled: widget.enabled,
       readOnly: widget.readOnly || widget.onTap != null,
+      canRequestFocus: !isReadOnlyDisplay,
+      enableInteractiveSelection: !isReadOnlyDisplay,
+      showCursor: !isReadOnlyDisplay,
       obscureText: _obscure,
       textAlign: widget.textAlign,
       textAlignVertical: TextAlignVertical.center,
@@ -364,15 +381,15 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         contentPadding: resolvedPadding,
         hintText: widget.hintText,
         hintStyle: fieldHintStyle,
-        errorText: widget.errorText,
+        errorText: widget.showErrorText ? widget.errorText : null,
         errorMaxLines: 2,
         prefixIconConstraints: const BoxConstraints(),
         prefixIcon: _buildPrefixIcon(context),
         suffixIconConstraints: const BoxConstraints(),
         suffixIcon: _buildSuffixIcon(context),
-        border: enabledBorder,
-        enabledBorder: enabledBorder,
-        focusedBorder: focusedBorder,
+        border: effectiveEnabledBorder,
+        enabledBorder: effectiveEnabledBorder,
+        focusedBorder: effectiveFocusedBorder,
         disabledBorder: disabledBorder,
         errorBorder: errorBorder,
         focusedErrorBorder: focusedErrorBorder,

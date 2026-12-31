@@ -11,12 +11,20 @@ abstract final class ApiEnvelope {
     final body = asMap(responseData);
     final status = JsonParser.optionalString(body, 'status');
     if (status == 'error') {
+      final rawMessage = JsonParser.optionalString(body, 'error_message')?.trim();
       throw NetworkException(
         type: NetworkExceptionType.validation,
-        message: JsonParser.optionalString(body, 'error_message'),
+        message: (rawMessage != null && rawMessage.isNotEmpty)
+            ? rawMessage
+            : null,
       );
     }
     return body['data'];
+  }
+
+  /// Unwraps the envelope and asserts that `data` is a JSON object.
+  static Map<String, dynamic> unwrapMap(Object? responseData) {
+    return asMap(unwrap(responseData));
   }
 
   static Map<String, dynamic> asMap(Object? raw) {

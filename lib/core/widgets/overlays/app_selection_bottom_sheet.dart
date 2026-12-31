@@ -394,15 +394,19 @@ class _AppSelectionSheetContentState<T>
       );
     }
 
-    final bodyContent = AnimatedSize(
-      duration: AppMotion.resolveDuration(context, AppMotion.medium),
-      curve: AppMotion.emphasizedDecelerate,
+    final mediumDuration = AppMotion.resolveDuration(context, AppMotion.medium);
+    final switcherContent = AppAnimatedSwitcher(
       alignment: Alignment.topCenter,
-      child: AppAnimatedSwitcher(
-        alignment: Alignment.topCenter,
-        child: buildBodyContent(),
-      ),
+      child: buildBodyContent(),
     );
+    final bodyContent = mediumDuration == Duration.zero
+        ? switcherContent
+        : AnimatedSize(
+            duration: mediumDuration,
+            curve: AppMotion.emphasizedDecelerate,
+            alignment: Alignment.topCenter,
+            child: switcherContent,
+          );
 
     return AppBottomSheet(
       title: widget.title,

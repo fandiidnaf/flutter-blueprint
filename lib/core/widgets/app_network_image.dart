@@ -17,6 +17,8 @@ class AppNetworkImage extends StatelessWidget {
     this.borderRadius = AppRadius.smallBorder,
     this.backgroundColor,
     this.semanticLabel,
+    this.placeholder,
+    this.errorWidget,
     super.key,
   });
 
@@ -27,6 +29,8 @@ class AppNetworkImage extends StatelessWidget {
   final BorderRadius borderRadius;
   final Color? backgroundColor;
   final String? semanticLabel;
+  final Widget? placeholder;
+  final Widget? errorWidget;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +40,11 @@ class AppNetworkImage extends StatelessWidget {
     final containerColor = backgroundColor ?? colorScheme.surfaceContainerLow;
     final fadeDuration = AppMotion.resolveDuration(context, AppMotion.fast);
 
+    final resolvedPlaceholder =
+        placeholder ?? _LoadingPlaceholder(color: containerColor);
+    final resolvedError =
+        errorWidget ?? _EmptyImageFallback(color: containerColor);
+
     final Widget imageContent = hasUrl
         ? CachedNetworkImage(
             imageUrl: trimmedUrl,
@@ -44,10 +53,10 @@ class AppNetworkImage extends StatelessWidget {
             fit: fit,
             fadeInDuration: fadeDuration,
             fadeOutDuration: fadeDuration,
-            placeholder: (_, _) => _LoadingPlaceholder(color: containerColor),
-            errorWidget: (_, _, _) => _EmptyImageFallback(color: containerColor),
+            placeholder: (_, _) => resolvedPlaceholder,
+            errorWidget: (_, _, _) => resolvedError,
           )
-        : _EmptyImageFallback(color: containerColor);
+        : resolvedError;
 
     final clipped = ClipRRect(
       borderRadius: borderRadius,
