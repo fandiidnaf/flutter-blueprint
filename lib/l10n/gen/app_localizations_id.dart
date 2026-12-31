@@ -34,6 +34,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get commonLoadingMessage => 'Mohon tunggu...';
 
   @override
+  String get paginationLoadingMore => 'Memuat data lainnya...';
+
+  @override
+  String get paginationLoadMoreFailed =>
+      'Gagal memuat data lainnya. Silakan coba lagi.';
+
+  @override
+  String get paginationEndOfList => 'Semua data sudah ditampilkan';
+
+  @override
   String appVersionLabel({
     required String appName,
     required String version,

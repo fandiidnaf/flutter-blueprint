@@ -32,6 +32,18 @@
   "@commonLoadingMessage": {
     "description": "Default message shown inside blocking loading dialogs"
   },
+  "paginationLoadingMore": "Loading more items...",
+  "@paginationLoadingMore": {
+    "description": "Footer status text while fetching the next page"
+  },
+  "paginationLoadMoreFailed": "Could not load more items. Please try again.",
+  "@paginationLoadMoreFailed": {
+    "description": "Fallback footer message when loading the next page fails"
+  },
+  "paginationEndOfList": "All items have been displayed",
+  "@paginationEndOfList": {
+    "description": "Footer caption shown when no more pages are available"
+  },
   "appVersionLabel": "{appName} v{version} ({buildNumber})",
   "@appVersionLabel": {
     "description": "App version footer label on production builds",

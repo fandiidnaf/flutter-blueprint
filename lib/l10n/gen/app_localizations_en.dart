@@ -34,6 +34,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonLoadingMessage => 'Please wait...';
 
   @override
+  String get paginationLoadingMore => 'Loading more items...';
+
+  @override
+  String get paginationLoadMoreFailed =>
+      'Could not load more items. Please try again.';
+
+  @override
+  String get paginationEndOfList => 'All items have been displayed';
+
+  @override
   String appVersionLabel({
     required String appName,
     required String version,

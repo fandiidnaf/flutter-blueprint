@@ -146,6 +146,24 @@ abstract class AppLocalizations {
   /// **'Please wait...'**
   String get commonLoadingMessage;
 
+  /// Footer status text while fetching the next page
+  ///
+  /// In en, this message translates to:
+  /// **'Loading more items...'**
+  String get paginationLoadingMore;
+
+  /// Fallback footer message when loading the next page fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more items. Please try again.'**
+  String get paginationLoadMoreFailed;
+
+  /// Footer caption shown when no more pages are available
+  ///
+  /// In en, this message translates to:
+  /// **'All items have been displayed'**
+  String get paginationEndOfList;
+
   /// App version footer label on production builds
   ///
   /// In en, this message translates to:
