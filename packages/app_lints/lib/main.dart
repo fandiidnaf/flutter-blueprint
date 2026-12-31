@@ -13,6 +13,8 @@ import 'package:app_lints/src/rules/log_fields_convertible.dart';
 import 'package:app_lints/src/rules/motion_tokens.dart';
 import 'package:app_lints/src/rules/numeric_input_validation.dart';
 import 'package:app_lints/src/rules/overflow_tooltip_text.dart';
+import 'package:app_lints/src/rules/prefer_api_envelope.dart';
+import 'package:app_lints/src/rules/prefer_app_paged_list_view.dart';
 import 'package:app_lints/src/rules/radius_tokens.dart';
 import 'package:app_lints/src/rules/restricted_imports.dart';
 import 'package:app_lints/src/rules/route_string_literals.dart';
@@ -47,5 +49,7 @@ class AppLintsPlugin extends Plugin {
     registry.registerWarningRule(AvoidUnsafeEmitAfterAwaitRule());
     registry.registerWarningRule(TextFieldInputActionRule());
     registry.registerWarningRule(NumericInputValidationRule());
+    registry.registerWarningRule(PreferApiEnvelopeRule());
+    registry.registerWarningRule(PreferAppPagedListViewRule());
   }
 }

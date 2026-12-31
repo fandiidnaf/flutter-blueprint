@@ -16,6 +16,8 @@ import 'package:app_lints/src/rules/log_fields_convertible.dart';
 import 'package:app_lints/src/rules/motion_tokens.dart';
 import 'package:app_lints/src/rules/numeric_input_validation.dart';
 import 'package:app_lints/src/rules/overflow_tooltip_text.dart';
+import 'package:app_lints/src/rules/prefer_api_envelope.dart';
+import 'package:app_lints/src/rules/prefer_app_paged_list_view.dart';
 import 'package:app_lints/src/rules/radius_tokens.dart';
 import 'package:app_lints/src/rules/restricted_imports.dart';
 import 'package:app_lints/src/rules/route_string_literals.dart';
@@ -83,7 +85,16 @@ class BoxConstraints {
 class ConstrainedBox extends Widget {
   const ConstrainedBox({super.key, required BoxConstraints constraints, Widget? child});
 }
-class ListView extends Widget { const ListView({super.key, EdgeInsets? padding, List<Widget> children = const []}); }
+class ListView extends Widget {
+  const ListView({super.key, EdgeInsets? padding, List<Widget> children = const []});
+  ListView.builder({super.key, required int itemCount, required Widget Function(BuildContext, int) itemBuilder});
+  ListView.separated({super.key, required int itemCount, required Widget Function(BuildContext, int) itemBuilder, required Widget Function(BuildContext, int) separatorBuilder});
+}
+class ScrollNotification {}
+class ScrollEndNotification extends ScrollNotification {}
+class NotificationListener<T extends Object> extends Widget {
+  const NotificationListener({super.key, bool Function(T)? onNotification, required Widget child});
+}
 enum TextOverflow { clip, fade, ellipsis, visible }
 class Text extends Widget {
   const Text(String data, {super.key, TextStyle? style, int? maxLines, TextOverflow? overflow});
@@ -1378,6 +1389,120 @@ Widget buildOk(String? phoneError) {
 ''',
       );
       await harness.assertNoDiagnosticsInFile(okPage.path);
+    });
+  });
+
+  group('prefer_app_paged_list_view', () {
+    late _RuleHarness harness;
+
+    setUp(() async {
+      harness = _RuleHarness(PreferAppPagedListViewRule.new);
+      await harness.init();
+    });
+
+    tearDown(() => harness.dispose());
+
+    test('warns on manual NotificationListener<ScrollNotification> and paging ListView.builder', () async {
+      final scrollListenerExpr = '''NotificationListener<ScrollNotification>(
+        onNotification: (_) => false,
+        child: const SizedBox.shrink(),
+      )''';
+      final manualBuilderExpr = '''ListView.builder(
+        itemCount: 10,
+        itemBuilder: (context, index) {
+          if (hasMore && !isLoadingMore) loadMore();
+          return const SizedBox.shrink();
+        },
+      )''';
+      final source = '''
+import 'package:material_ui/material_ui.dart';
+
+Widget buildBad(bool hasMore, bool isLoadingMore, void Function() loadMore) {
+  return Column(
+    children: <Widget>[
+      $scrollListenerExpr,
+      $manualBuilderExpr,
+    ],
+  );
+}
+''';
+      final badPage = harness.newFile(
+        '${harness.testPackageRootPath}/lib/features/reports/presentation/pages/bad_paged.dart',
+        source,
+      );
+
+      await harness.assertDiagnosticsInFile(badPage.path, [
+        harness.lint(
+          source.indexOf(scrollListenerExpr),
+          scrollListenerExpr.length,
+        ),
+        harness.lint(
+          source.indexOf(manualBuilderExpr),
+          manualBuilderExpr.length,
+        ),
+      ]);
+    });
+
+    test('allows plain ListView.builder without paging flags', () async {
+      final okPage = harness.newFile(
+        '${harness.testPackageRootPath}/lib/features/reports/presentation/pages/ok_paged.dart',
+        '''
+import 'package:material_ui/material_ui.dart';
+
+Widget buildOk() {
+  return ListView.builder(
+    itemCount: 5,
+    itemBuilder: (context, index) => const SizedBox.shrink(),
+  );
+}
+''',
+      );
+      await harness.assertNoDiagnosticsInFile(okPage.path);
+    });
+  });
+
+  group('prefer_api_envelope', () {
+    late _RuleHarness harness;
+
+    setUp(() async {
+      harness = _RuleHarness(PreferApiEnvelopeRule.new);
+      await harness.init();
+    });
+
+    tearDown(() => harness.dispose());
+
+    test('flags duplicated _unwrap/_asMap helpers and raw data indexing in datasources', () async {
+      const unwrapName = '_unwrap';
+      const asMapName = '_asMap';
+      const rawIndex = "body['data']";
+      final source = '''
+class FooRemoteDatasource {
+  dynamic $unwrapName(Map<String, dynamic> body) => $rawIndex;
+  Map<String, dynamic> $asMapName(Object? raw) => <String, dynamic>{};
+}
+''';
+      final badFile = harness.newFile(
+        '${harness.testPackageRootPath}/lib/features/foo/data/datasource/foo_remote_datasource.dart',
+        source,
+      );
+
+      await harness.assertDiagnosticsInFile(badFile.path, [
+        harness.lint(source.indexOf(unwrapName), unwrapName.length),
+        harness.lint(source.indexOf(rawIndex), rawIndex.length),
+        harness.lint(source.indexOf(asMapName), asMapName.length),
+      ]);
+    });
+
+    test('allows raw data indexing inside lib/core/network/api_envelope.dart', () async {
+      final okFile = harness.newFile(
+        '${harness.testPackageRootPath}/lib/core/network/api_envelope.dart',
+        '''
+abstract final class ApiEnvelope {
+  static dynamic unwrap(Map<String, dynamic> body) => body['data'];
+}
+''',
+      );
+      await harness.assertNoDiagnosticsInFile(okFile.path);
     });
   });
 }
