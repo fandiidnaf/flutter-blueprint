@@ -10,7 +10,7 @@
       {
         id: "lib-core",
         path: "lib/core/",
-        tag: "13 modules",
+        tag: "14 modules",
         summary: "Shared foundation layer imported by features and navigation (never imports features/). Each subfolder ships its own README.md.",
         files: [
           { name: "bloc/", desc: "SafeEmitMixin for async Cubits avoiding emit-after-close crashes." },
@@ -20,12 +20,13 @@
           { name: "extensions/", desc: "BuildContext shortcuts (context.colorScheme, context.textTheme, context.l10n) and TextStyleExt." },
           { name: "generated/", desc: "Typed asset/font bindings generated exclusively by flutter_gen_runner." },
           { name: "logging/", desc: "AppLogger, ILogBuffer ring buffer, LogRedactor, LogPrinter, AppBlocObserver, AppUserActionTracker." },
-          { name: "network/", desc: "ApiClient (Dio), ApiTimeoutProfile, ApiEnvelope, interceptors/, and logging/ (cURL & stack cleaner)." },
+          { name: "network/", desc: "ApiClient (Dio), ApiTimeoutProfile, ApiEnvelope (unwrapMap), interceptors/, and logging/ (cURL & stack cleaner)." },
+          { name: "pagination/", desc: "Zero-dep PagedQuery (PageQuery/OffsetQuery), PagedResult.fromBatch, and AppPagingState with retry-loop guards." },
           { name: "services/", desc: "Documentation-only boundary for opt-in platform/vendor services (I<Name>Service + Noop/Impl)." },
           { name: "storage/", desc: "session/ (ISessionStore) and prefs/ (SharedPrefsStorage + PrefsKeys allow-list)." },
           { name: "theme/", desc: "AppTheme.light/dark, AppExtendedColors, AppSpacing, AppRadius, AppMotion, AppBreakpoints, ThemeModeCubit, LocaleCubit." },
           { name: "utils/", desc: "JsonParser (strict optional*/requireField), DateFormatter (incl. formatIsoDate), EmailValidator, captureRepaintBoundaryPng, AppLogger barrel." },
-          { name: "widgets/", desc: "30 reusable Material 3 widgets across buttons/, feedback/, inputs/, layout/, motion/, overlays/ plus @AppPreview." }
+          { name: "widgets/", desc: "35 reusable Material 3 widgets across buttons/, feedback/, inputs/, layout/, motion/, overlays/, pagination/ plus @AppPreview." }
         ]
       },
       {
@@ -66,22 +67,22 @@
       {
         id: "packages-lints",
         path: "packages/app_lints/",
-        tag: "18 rules",
-        summary: "Native Dart analysis_server_plugin enforcing architecture, Material 3 tokens, observability, overlay centralization, form validation, and async safety.",
+        tag: "20 rules",
+        summary: "Native Dart analysis_server_plugin enforcing architecture, Material 3 tokens, observability, overlay centralization, pagination, ApiEnvelope, form validation, and async safety.",
         files: [
-          { name: "lib/main.dart", desc: "Plugin entrypoint registering 14 ERROR rules and 4 WARNING rules." },
-          { name: "lib/src/rules/", desc: "18 focused AST visitor rules with path scoping and actionable correction messages." },
-          { name: "test/app_lints_test.dart", desc: "27 analyzer_testing unit tests verifying positives, negatives, and exemptions." }
+          { name: "lib/main.dart", desc: "Plugin entrypoint registering 15 ERROR rules and 5 WARNING rules." },
+          { name: "lib/src/rules/", desc: "20 focused AST visitor rules with path scoping and actionable correction messages." },
+          { name: "test/app_lints_test.dart", desc: "31 analyzer_testing unit tests verifying positives, negatives, and exemptions." }
         ]
       },
       {
         id: "test",
         path: "test/ & integration_test/",
-        tag: "108 tests",
+        tag: "120 tests",
         summary: "1:1 mirrored unit, widget, accessibility, and DI/router test pyramid plus boot integration test.",
         files: [
           { name: "test/helpers/pump_app.dart", desc: "Shared Material 3 + l10n + ToastificationWrapper harness with expectAccessibilityGuidelines." },
-          { name: "test/core/", desc: "Storage persistence, NetworkErrorNotifier, ApiEnvelope, Dio error mapper, LogRedactor, SafeEmitMixin, AppToast, overlays, and inputs." },
+          { name: "test/core/", desc: "Pagination core/widgets, storage persistence, NetworkErrorNotifier, ApiEnvelope, Dio error mapper, LogRedactor, SafeEmitMixin, AppToast, overlays, motion, and inputs." },
           { name: "test/features/ & navigation/", desc: "Example slice tests, AppRouter uniqueness, AppRouteObserver, adaptive transitions, and MainShellPage PopScope tests." },
           { name: "integration_test/", desc: "End-to-end app boot smoke test for Android/iOS emulators." }
         ]
@@ -93,7 +94,7 @@
         summary: "Long-lived engineering handbooks, API endpoint registry template, native interop guide, and numbered Architectural Decision Records.",
         files: [
           { name: "AGENTS.md", desc: "Non-negotiable operating contract for human engineers and AI coding agents." },
-          { name: "docs/engineering/", desc: "architecture.md, design-system.md, rules.md, logging.md, platforms.md, native-interop.md, rbac.md, and testing.md." },
+          { name: "docs/engineering/", desc: "architecture.md, design-system.md, rules.md, pagination.md, logging.md, platforms.md, native-interop.md, rbac.md, and testing.md." },
           { name: "docs/contracts/ & operations/", desc: "api_endpoint_registry.md, new-project-checklist.md, template-sync.md." },
           { name: "ADR/", desc: "0001 Base Stack, 0002 Motion, 0004 Observability, 0005 Platforms/Tooling, 0006 Drift & Offline Sync (opt-in)." }
         ]
@@ -343,7 +344,8 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
       { name: "AppEmptyView", category: "feedback", file: "feedback/app_empty_view.dart", desc: "Centered empty state with Assets.illustrations.empty, LayoutBuilder + flattened ListView for pull-to-refresh." },
       { name: "AppShimmer", category: "feedback", file: "feedback/app_shimmer.dart", desc: "Reduced-motion-aware animated loading sweep plus AppShimmerBox skeleton helper." },
       { name: "AppOverflowTooltip", category: "feedback", file: "feedback/app_overflow_tooltip.dart", desc: "Conditional OverlayPortal floating tooltip showing full text on hover/long-press only when didExceedMaxLines is true." },
-      { name: "AppTextFormField", category: "inputs", file: "inputs/app_text_form_field.dart", desc: "Shared M3 TextFormField (.search, .compact) unifying states, unfocus-on-tap-outside, clear button, and password toggle." },
+      { name: "AppTextFormField", category: "inputs", file: "inputs/app_text_form_field.dart", desc: "Shared M3 TextFormField (.search, .compact) unifying states, showErrorText/hasError, read-only display guard, unfocus-on-tap-outside, clear button, and password toggle." },
+      { name: "AppCheckboxTile", category: "inputs", file: "inputs/app_checkbox_tile.dart", desc: "Animated M3 rounded-square checkbox tile with tinted active container, reduced-motion transitions, and >= 48dp interactive target." },
       { name: "FormErrorScrollHelper", category: "inputs", file: "inputs/form_error_scroll_helper.dart", desc: "Post-frame auto-scroll & focus helper revealing off-screen validation errors smoothly without jumping visible fields." },
       { name: "QuantityStepper", category: "inputs", file: "inputs/quantity_stepper.dart", desc: "Compact -, editable numeric field (maxQuantity guard), and + control." },
       { name: "SegmentedTabSwitch", category: "inputs", file: "inputs/segmented_tab_switch.dart", desc: "2+ option pill tab switcher with SemanticsRole.tabBar / tab accessibility and action tracking." },
@@ -358,13 +360,17 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
       { name: "AppAnimatedEntrance", category: "motion", file: "motion/app_animated_entrance.dart", desc: "One-shot fade + slide entrance with stagger capped at maxStaggerIndex (4)." },
       { name: "AppAnimatedPress", category: "motion", file: "motion/app_animated_press.dart", desc: "Tactile 0.97 press-scale wrapper with zero tap delay." },
       { name: "AppAnimatedSwitcher", category: "motion", file: "motion/app_animated_switcher.dart", desc: "Snappy AnimatedSwitcher supporting fade, fadeSlide, and fadeScale styles." },
+      { name: "AppGleamBadge", category: "motion", file: "motion/app_gleam_badge.dart", desc: "Animated pill badge with periodic subtle scale pulse and diagonal gleam sweep (reduced-motion static fallback)." },
       { name: "AppStaggeredDotsWave", category: "motion", file: "motion/app_staggered_dots_wave.dart", desc: "Pure-Flutter 5-bar staggered loading wave with reduced-motion static fallback." },
       { name: "AppBottomSheet", category: "overlays", file: "overlays/app_bottom_sheet.dart", desc: "showAppBottomSheet & AppBottomSheet with 16dp top corners, 4dp accent bar, header semantics, and SafeArea(top: false)." },
       { name: "AppSelectionBottomSheet", category: "overlays", file: "overlays/app_selection_bottom_sheet.dart", desc: "Single-select / searchable picker sheet with shimmer loading, pull-to-refresh, and inline retry states." },
       { name: "AppDialog", category: "overlays", file: "overlays/app_dialog.dart", desc: "showAppDialog / Confirm / Info with fade+scale transition, scroll-safe body, and AppAdaptiveButtonRow." },
       { name: "AppExitConfirmationDialog", category: "overlays", file: "overlays/app_exit_confirmation_dialog.dart", desc: "Neutral exit confirmation dialog triggered by MainShellPage PopScope on the Home tab." },
       { name: "AppLoadingDialog", category: "overlays", file: "overlays/app_loading_dialog.dart", desc: "Blocking loader (runWithAppLoadingDialog / AppLoadingDialogListener) removing its exact RawDialogRoute safely on redirects." },
-      { name: "AppNetworkImage & @AppPreview", category: "root", file: "app_network_image.dart, widget_preview.dart", desc: "Cached network image wrapper with fallback icon plus themed, localized @AppPreview wrapper." }
+      { name: "AppPagedListView", category: "pagination", file: "pagination/app_paged_list_view.dart", desc: "Controller-free paginated ListView.separated consuming AppPagingState<T> with refresh, threshold load-more, empty/error states, and retry guard." },
+      { name: "AppPaginationFooter", category: "pagination", file: "pagination/app_pagination_footer.dart", desc: "Standalone load-more spinner, inline error retry, and optional end-of-list caption." },
+      { name: "SliverPagedFooter", category: "pagination", file: "pagination/sliver_paged_footer.dart", desc: "Sliver adapter wrapping AppPaginationFooter for CustomScrollView and SliverGrid layouts." },
+      { name: "AppNetworkImage & @AppPreview", category: "root", file: "app_network_image.dart, widget_preview.dart", desc: "Cached network image wrapper (custom placeholder/errorWidget slots) plus themed, localized @AppPreview wrapper." }
     ],
 
     LINT_RULES: [
@@ -453,6 +459,13 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
         good: "final result = await repo.getItems();\nsafeEmit(state.copyWith(items: result));"
       },
       {
+        name: "prefer_api_envelope",
+        severity: "ERROR",
+        summary: "Blocks duplicated _unwrap / _unwrapObject / _unwrapData / _asMap helpers and raw ['data'] indexing in datasources and lib/core/network/ (except api_envelope.dart).",
+        bad: "dynamic _unwrap(Map<String, dynamic> body) => body['data'];",
+        good: "final payload = ApiEnvelope.unwrapMap(response.data);"
+      },
+      {
         name: "text_field_input_action",
         severity: "ERROR",
         summary: "Requires editable AppTextFormField and TextFormField widgets (excluding .search, .compact, readOnly, or onTap pickers) to set textInputAction explicitly.",
@@ -493,6 +506,13 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
         summary: "Highlights ellipsized single-line Text widgets so dynamic labels use AppOverflowTooltip for accessibility and hover/long-press clarity.",
         bad: "Text(label, overflow: TextOverflow.ellipsis, maxLines: 1)",
         good: "AppOverflowTooltip(text: label)"
+      },
+      {
+        name: "prefer_app_paged_list_view",
+        severity: "WARNING",
+        summary: "Flags manual NotificationListener<ScrollNotification> or ListView.builder/separated referencing paging flags (hasMore, isLoadingMore, loadMore, onLoadMore).",
+        bad: "NotificationListener<ScrollNotification>(onNotification: (_) => false, child: list)",
+        good: "AppPagedListView<Item>(state: state, onLoadMore: cubit.loadMore, itemBuilder: ...)"
       }
     ],
 
@@ -508,7 +528,8 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
       { path: "AGENTS.md", group: "Contract", desc: "Non-negotiable rules, architecture contract, and verification commands for humans and AI agents." },
       { path: "docs/engineering/architecture.md", group: "Engineering", desc: "Lean 3-Layer Clean Architecture, DataSource/Repository flow, DI, networking, and flavors." },
       { path: "docs/engineering/design-system.md", group: "Engineering", desc: "M3 ColorScheme, AppExtendedColors, spacing/radius/motion, overlays, toasts, a11y, and @AppPreview." },
-      { path: "docs/engineering/rules.md", group: "Engineering", desc: "Naming, file modularization, 18 app_lints rules, API registry sync, and Git workflow." },
+      { path: "docs/engineering/rules.md", group: "Engineering", desc: "Naming, file modularization, back icon & money rounding policy, 20 app_lints rules, API registry sync, and Git workflow." },
+      { path: "docs/engineering/pagination.md", group: "Engineering", desc: "Zero-dependency PageQuery/OffsetQuery, PagedResult, AppPagingState, AppPagedListView, and SliverPagedFooter guide." },
       { path: "docs/engineering/logging.md", group: "Engineering", desc: "AppLogger, LogRedactor, ILogBuffer, observers, and NetworkLoggingInterceptor guide." },
       { path: "docs/engineering/platforms.md", group: "Engineering", desc: "Android AGP 9 security defaults, iOS SPM compatibility, and tool/check_deps.sh hygiene." },
       { path: "docs/engineering/native-interop.md", group: "Engineering", desc: "Opt-in jnigen (Kotlin) & ffigen (Swift) architecture, folder layout, testing, and SPM/UIScene caveats." },
@@ -520,6 +541,11 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
     ],
 
     CHANGELOG_ITEMS: [
+      {
+        version: "v1.4.0",
+        date: "2026-12-31",
+        summary: "Added zero-dep pagination core & widgets (PagedQuery, PagedResult, AppPagingState, AppPagedListView, AppPaginationFooter, SliverPagedFooter, pagination.md), AppCheckboxTile, AppGleamBadge, ApiEnvelope.unwrapMap, AppTextFormField error/read-only guards, AppNetworkImage custom slots, Duration.zero AnimatedSize guard, prefer_api_envelope + prefer_app_paged_list_view lints (18 -> 20 rules), sort_pub_dependencies, dio ^5.12.0, BackButton/Money Rounding rules, and ADR-0005 upstream resolution note."
+      },
       {
         version: "v1.3.0",
         date: "2026-12-25",

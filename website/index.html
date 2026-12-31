@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>flutter-blueprint — Engineering Reference &amp; Template Handbook</title>
-  <meta name="description" content="Complete engineering handbook for flutter-blueprint v1.3.0: Lean 3-Layer Clean Architecture, 30 Material 3 core widgets, structured observability, Dio networking, PrefsStorage, 18 app_lints rules, Drift/offline sync ADR, RBAC &amp; jnigen/ffigen guides, and AI skills.">
+  <meta name="description" content="Complete engineering handbook for flutter-blueprint v1.4.0: Lean 3-Layer Clean Architecture, 35 Material 3 core widgets, zero-dep pagination, structured observability, Dio networking, PrefsStorage, 20 app_lints rules, Drift/offline sync ADR, RBAC &amp; jnigen/ffigen guides, and AI skills.">
   <meta name="theme-color" content="#2B44B3">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -78,7 +78,7 @@
           <li><a class="rail-link" href="#architecture" data-section="architecture"><span class="rail-num">02</span><span>Clean Architecture</span></a></li>
           <li><a class="rail-link" href="#networking" data-section="networking"><span class="rail-num">03</span><span>Network, Errors &amp; Storage</span></a></li>
           <li><a class="rail-link" href="#observability" data-section="observability"><span class="rail-num">04</span><span>Observability &amp; Logging</span></a></li>
-          <li><a class="rail-link" href="#design-system" data-section="design-system"><span class="rail-num">05</span><span>M3 Tokens &amp; 30 Widgets</span></a></li>
+          <li><a class="rail-link" href="#design-system" data-section="design-system"><span class="rail-num">05</span><span>M3 Tokens &amp; 35 Widgets</span></a></li>
           <li><a class="rail-link" href="#navigation" data-section="navigation"><span class="rail-num">06</span><span>Navigation, l10n &amp; Previews</span></a></li>
           <li><a class="rail-link" href="#lints" data-section="lints"><span class="rail-num">07</span><span>Custom Guardrails</span></a></li>
           <li><a class="rail-link" href="#workflows" data-section="workflows"><span class="rail-num">08</span><span>Flavors, Testing &amp; CI</span></a></li>
@@ -88,12 +88,12 @@
       </nav>
 
       <div class="rail-meta">
-        <div class="rail-meta-row"><span>Template</span><strong>v1.3.0</strong></div>
+        <div class="rail-meta-row"><span>Template</span><strong>v1.4.0</strong></div>
         <div class="rail-meta-row"><span>Flutter SDK</span><strong>3.50.1</strong></div>
         <div class="rail-meta-row"><span>Dart SDK</span><strong>3.14.0</strong></div>
-        <div class="rail-meta-row"><span>Core Widgets</span><strong>30 files</strong></div>
-        <div class="rail-meta-row"><span>Custom Lints</span><strong>18 rules</strong></div>
-        <div class="rail-meta-row"><span>Test Suite</span><strong>108 + 27</strong></div>
+        <div class="rail-meta-row"><span>Core Widgets</span><strong>35 files</strong></div>
+        <div class="rail-meta-row"><span>Custom Lints</span><strong>20 rules</strong></div>
+        <div class="rail-meta-row"><span>Test Suite</span><strong>120 + 31</strong></div>
         <div class="rail-meta-row"><span>License</span><strong>MIT</strong></div>
       </div>
     </aside>
@@ -103,7 +103,7 @@
       <section id="overview" class="hero" data-section-title="00 Quick Start &amp; Stack">
         <div class="prose-col">
           <div class="hero-badges">
-            <span class="spec-pill">GitHub Template v1.3.0</span>
+            <span class="spec-pill">GitHub Template v1.4.0</span>
             <span class="spec-pill">FVM 3.50.1 / Dart 3.14.0</span>
             <span class="spec-pill">Gradle 9.9.4-all / AGP 9.5.3</span>
             <span class="spec-pill">Zero Runtime Codegen</span>
@@ -112,7 +112,7 @@
           <h1>A production-hardened Flutter template built for clarity from day one.</h1>
 
           <p class="hero-lead">
-            <code>flutter-blueprint</code> packages a Lean 3-Layer Clean Architecture, 30 Material 3 core widgets, redacted observability, modular Dio networking, persisted preferences, 18 custom analyzer guardrails, and portable AI engineering skills into one reusable starting point.
+            <code>flutter-blueprint</code> packages a Lean 3-Layer Clean Architecture, 35 Material 3 core widgets, zero-dep pagination, redacted observability, modular Dio networking, persisted preferences, 20 custom analyzer guardrails, and portable AI engineering skills into one reusable starting point.
           </p>
 
           <div class="hero-actions">
@@ -154,7 +154,7 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
               <path d="M8 7.2v4.1M8 4.8h.01" />
             </svg>
             <p>
-              <strong>Explicit over magical:</strong> code generation is limited to assets (<code>flutter_gen_runner ^5.15.1</code>) and localization (<code>flutter gen-l10n</code>). Core runtime uses latest stable packages: <code>material_ui ^1.14.0</code>, <code>bloc ^9.2.3</code>, <code>flutter_bloc ^9.1.4</code>, <code>get_it ^9.3.0</code>, <code>go_router ^18.2.1</code>, <code>dio ^5.11.1</code>, <code>dart_either ^2.5.0</code>, <code>equatable ^3.0.0</code>, <code>shared_preferences ^2.5.6</code>, and <code>toastification ^3.2.2</code>.
+              <strong>Explicit over magical:</strong> code generation is limited to assets (<code>flutter_gen_runner ^5.15.1</code>) and localization (<code>flutter gen-l10n</code>). Core runtime uses latest stable packages: <code>material_ui ^1.14.0</code>, <code>bloc ^9.2.3</code>, <code>flutter_bloc ^9.1.4</code>, <code>get_it ^9.3.0</code>, <code>go_router ^18.2.1</code>, <code>dio ^5.12.0</code>, <code>dart_either ^2.5.0</code>, <code>equatable ^3.0.0</code>, <code>shared_preferences ^2.5.6</code>, and <code>toastification ^3.2.2</code>.
             </p>
           </div>
         </div>
@@ -432,7 +432,7 @@ curl -X POST -H 'Authorization: Bea***9ab' 'https://dev-api.example.com/v1/auth/
       </section>
 
       <!-- 05: Design System, Tokens & 27 Widgets -->
-      <section id="design-system" class="doc-section" data-section-title="05 M3 Tokens &amp; 30 Widgets">
+      <section id="design-system" class="doc-section" data-section-title="05 M3 Tokens &amp; 35 Widgets">
         <div class="prose-col">
           <div class="section-heading">
             <span class="section-index">05</span>
@@ -492,17 +492,18 @@ curl -X POST -H 'Authorization: Bea***9ab' 'https://dev-api.example.com/v1/auth/
         <div class="plate">
           <div class="plate-head specimen-toolbar">
             <span class="plate-title">Core Widget Catalog (lib/core/widgets/)</span>
-            <span id="widget-count-pill" class="spec-pill">30 widgets</span>
+            <span id="widget-count-pill" class="spec-pill">35 widgets</span>
           </div>
           <div class="plate-body catalog-controls">
             <div id="widget-filter-tabs" class="filter-tabs filter-tabs-wrap" role="tablist" aria-label="Filter core widgets by category">
-              <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-widget-filter="all">All (30)</button>
+              <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-widget-filter="all">All (35)</button>
               <button class="filter-tab" type="button" role="tab" aria-selected="false" data-widget-filter="buttons">Buttons</button>
               <button class="filter-tab" type="button" role="tab" aria-selected="false" data-widget-filter="feedback">Feedback</button>
               <button class="filter-tab" type="button" role="tab" aria-selected="false" data-widget-filter="inputs">Inputs</button>
               <button class="filter-tab" type="button" role="tab" aria-selected="false" data-widget-filter="layout">Layout</button>
               <button class="filter-tab" type="button" role="tab" aria-selected="false" data-widget-filter="motion">Motion</button>
               <button class="filter-tab" type="button" role="tab" aria-selected="false" data-widget-filter="overlays">Overlays</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-widget-filter="pagination">Pagination</button>
             </div>
             <label class="sr-only" for="widget-search-input">Filter core widgets</label>
             <input id="widget-search-input" class="search-input search-input-inline" type="search" placeholder="Filter widgets..." autocomplete="off">
@@ -574,7 +575,7 @@ Widget previewAppErrorViewInline() {
             <h2>Custom Guardrails (<code>packages/app_lints</code>)</h2>
           </div>
           <p>
-            An integrated Dart <code>analysis_server_plugin</code> enforces <strong>18 custom rules</strong> (14 <code>ERROR</code> and 4 <code>WARNING</code>) locally and in CI, backed by 27 automated <code>analyzer_testing</code> unit tests. Raw <code>SnackBar</code> / <code>ScaffoldMessenger</code> calls are blocked everywhere in <code>lib/**</code>, and <code>toastification</code> is restricted to <code>core/widgets/feedback/</code> and <code>lib/app.dart</code>.
+            An integrated Dart <code>analysis_server_plugin</code> enforces <strong>20 custom rules</strong> (15 <code>ERROR</code> and 5 <code>WARNING</code>) locally and in CI, backed by 31 automated <code>analyzer_testing</code> unit tests. Raw <code>SnackBar</code> / <code>ScaffoldMessenger</code> calls are blocked everywhere in <code>lib/**</code>, <code>toastification</code> is restricted to <code>core/widgets/feedback/</code> and <code>lib/app.dart</code>, and <code>ApiEnvelope</code> is enforced across datasources.
           </p>
         </div>
 
@@ -582,9 +583,9 @@ Widget previewAppErrorViewInline() {
           <div class="plate-head specimen-toolbar">
             <span class="plate-title">Interactive Lint Rule Inspector</span>
             <div id="lint-filter-tabs" class="filter-tabs filter-tabs-wrap" role="tablist" aria-label="Filter lint rules by severity">
-              <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All (18)</button>
-              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ERROR">ERROR (14)</button>
-              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="WARNING">WARNING (4)</button>
+              <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All (20)</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ERROR">ERROR (15)</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="WARNING">WARNING (5)</button>
             </div>
           </div>
           <div class="lints-split">
@@ -636,9 +637,9 @@ Widget previewAppErrorViewInline() {
                 <tr><th>Check</th><th>Command</th><th>Scope</th></tr>
               </thead>
               <tbody>
-                <tr><td data-label="Check">Custom lint plugin</td><td data-label="Command"><code>cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code></td><td data-label="Scope">27 unit tests across all 18 analyzer rules</td></tr>
-                <tr><td data-label="Check">Root static analysis</td><td data-label="Command"><code>fvm flutter analyze</code></td><td data-label="Scope"><code>flutter_lints</code> + strict types + all 18 <code>app_lints</code> rules</td></tr>
-                <tr><td data-label="Check">App test pyramid</td><td data-label="Command"><code>fvm flutter test</code></td><td data-label="Scope">108 unit, widget, accessibility, storage, and DI/router tests</td></tr>
+                <tr><td data-label="Check">Custom lint plugin</td><td data-label="Command"><code>cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code></td><td data-label="Scope">31 unit tests across all 20 analyzer rules</td></tr>
+                <tr><td data-label="Check">Root static analysis</td><td data-label="Command"><code>fvm flutter analyze</code></td><td data-label="Scope"><code>flutter_lints</code> + strict types + all 20 <code>app_lints</code> rules</td></tr>
+                <tr><td data-label="Check">App test pyramid</td><td data-label="Command"><code>fvm flutter test</code></td><td data-label="Scope">120 unit, widget, accessibility, pagination, storage, and DI/router tests</td></tr>
                 <tr><td data-label="Check">Dependency hygiene</td><td data-label="Command"><code>sh tool/check_deps.sh</code></td><td data-label="Scope">Rejects <code>any</code>, outdated lockfiles, and unapproved overrides</td></tr>
                 <tr><td data-label="Check">Native Android (opt-in)</td><td data-label="Command"><code>cd android &amp;&amp; ./gradlew :app:testProdDebugUnitTest :app:lintProdDebug</code></td><td data-label="Scope">Gradle <code>9.9.4-all</code>, AGP <code>9.5.3</code>, <code>minSdk &gt;= 24</code>, <code>allowBackup=false</code></td></tr>
                 <tr><td data-label="Check">Native iOS (opt-in)</td><td data-label="Command"><code>xcodebuild test -workspace ios/Runner.xcworkspace -scheme prod ...</code></td><td data-label="Scope">Swift Testing / XCTest + Swift Package Manager validation</td></tr>
@@ -759,7 +760,7 @@ Widget previewAppErrorViewInline() {
   </div>
 
   <footer class="folio-footer" role="contentinfo">
-    <span>flutter-blueprint v1.3.0 — MIT License</span>
+    <span>flutter-blueprint v1.4.0 — MIT License</span>
     <div class="footer-links">
       <a href="https://github.com/fandiidnaf/flutter-blueprint" target="_blank" rel="noopener noreferrer">Repository</a>
       <a href="https://github.com/fandiidnaf/flutter-blueprint/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>
