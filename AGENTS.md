@@ -98,3 +98,11 @@ lib/
 - E2E integration tests: `fvm flutter test integration_test/ -t lib/main_dev.dart --flavor dev --dart-define-from-file=.config/dev.json`
 - Generate l10n: `fvm flutter gen-l10n`
 - Generate assets/fonts: `fvm dart run build_runner build --delete-conflicting-outputs`
+
+## Loop Verification
+
+- Run `bash scripts/loop/verify.sh fast` (changed files), `commit` (staged + anti-gaming + secret scan), `full` (CI parity), or `status`.
+- Enable local Git hooks once with `git config core.hooksPath .githooks`; bypass temporarily via `LOOP_SKIP=1`.
+- Keep override flags separated: `LOOP_ALLOW_SUPPRESS=1` (suppressions), `LOOP_ALLOW_TEST_REMOVAL=1` (test skips/deletions), `LOOP_ALLOW_SECRET_FP=1` (verified false-positive secrets only; never disabled by the other flags).
+- Use `LOOP_VERBOSE=1` for full logs, `LOOP_TIMING=1` for per-step timing, `LOOP_CHECK_DEPS=1` for `tool/check_deps.sh`, and `LOOP_CHECK_FORMAT=1` for repo-wide format enforcement.
+- `verify.sh` emits a deterministic reminder when logic diffs reach `>= 80` lines, `>= 3` logic files, or high-risk paths (`core/network`, `core/storage`, `di/`, `navigation/`, `packages/app_lints`); run a fresh read-only review using `scripts/loop/review-prompt.md` (max 2 rounds).

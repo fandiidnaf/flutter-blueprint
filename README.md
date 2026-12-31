@@ -85,6 +85,30 @@ fvm flutter gen-l10n
 fvm dart run build_runner build --delete-conflicting-outputs
 ```
 
+### Team Loop Engineering Setup
+
+Automated verification lives in `scripts/loop/verify.sh` (`fast`, `commit`, `full`, `status`) and is shared across local Git hooks, AI harness hooks (`.agents/hooks.json`, `.claude/settings.json`), and GitHub Actions CI.
+
+```bash
+# Enable local pre-commit / pre-push hooks once per clone
+git config core.hooksPath .githooks
+
+# Manual checks
+bash scripts/loop/verify.sh status
+bash scripts/loop/verify.sh fast
+bash scripts/loop/verify.sh full
+```
+
+- **Windows**: Hooks require `bash` + `python3` (use **Git Bash** or **WSL**).
+- **Separated override flags**:
+  - `LOOP_SKIP=1` — emergency hook bypass (prints notice; CI still verifies)
+  - `LOOP_ALLOW_SUPPRESS=1` — allow newly added lint suppressions only
+  - `LOOP_ALLOW_TEST_REMOVAL=1` — allow skipped tests / net deleted assertions only
+  - `LOOP_ALLOW_SECRET_FP=1` — last-resort override for verified false-positive secret findings only (never bypassed by the flags above; prefer `.gitleaksignore`)
+  - `LOOP_VERBOSE=1` / `LOOP_TIMING=1` / `LOOP_CHECK_DEPS=1` / `LOOP_CHECK_FORMAT=1`
+- **Legacy format drift**: `fast` auto-formats new/clean files while skipping pre-existing unformatted files to keep diffs small. After a standalone reformat PR (`fvm dart format lib test packages/app_lints`), record its SHA in `.git-blame-ignore-revs` and enable `LOOP_CHECK_FORMAT=1` in CI.
+- **Personal AI harness overrides**: keep local overrides in `.claude/settings.local.json` (git-ignored) instead of editing shared team configs like `.claude/settings.json`.
+
 ---
 
 ## Widget Previews
