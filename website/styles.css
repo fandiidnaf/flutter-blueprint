@@ -664,11 +664,12 @@ html[data-theme="dark"] #theme-icon-moon {
 /* Section 1: Repository Structure Explorer */
 .explorer-split {
   display: grid;
-  grid-template-columns: minmax(250px, 0.95fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(240px, 0.95fr) minmax(0, 1.35fr);
   min-height: 390px;
 }
 
 .tree-pane {
+  min-width: 0;
   border-right: 1px solid var(--border);
   background-color: var(--bg);
   padding: 12px;
@@ -723,6 +724,7 @@ html[data-theme="dark"] #theme-icon-moon {
 }
 
 .detail-pane {
+  min-width: 0;
   padding: 20px 22px;
   background-color: var(--surface);
 }
@@ -951,11 +953,12 @@ html[data-theme="dark"] #theme-icon-moon {
 
 .lints-split {
   display: grid;
-  grid-template-columns: minmax(250px, 0.95fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(270px, 0.9fr) minmax(0, 1.4fr);
   min-height: 410px;
 }
 
 .lint-list {
+  min-width: 0;
   border-right: 1px solid var(--border);
   background-color: var(--bg);
   padding: 10px;
@@ -970,6 +973,7 @@ html[data-theme="dark"] #theme-icon-moon {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
+  min-width: 0;
   padding: 8px 10px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -979,6 +983,11 @@ html[data-theme="dark"] #theme-icon-moon {
   font-size: 0.8rem;
   color: var(--ink-secondary);
   cursor: pointer;
+}
+
+.lint-item > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .lint-item:hover {
@@ -1016,6 +1025,7 @@ html[data-theme="dark"] #theme-icon-moon {
 }
 
 .lint-detail {
+  min-width: 0;
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
@@ -1031,6 +1041,8 @@ html[data-theme="dark"] #theme-icon-moon {
 }
 
 .lint-detail-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 1rem;
   font-weight: 700;
@@ -1040,11 +1052,13 @@ html[data-theme="dark"] #theme-icon-moon {
 
 .lint-diff {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  min-width: 0;
 }
 
 .code-panel {
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1077,6 +1091,8 @@ html[data-theme="dark"] #theme-icon-moon {
   border-radius: 0;
   padding: 12px 14px;
   font-size: 0.8125rem;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 /* Section 5 & 6 Tables */
@@ -1193,7 +1209,7 @@ html[data-theme="dark"] #theme-icon-moon {
   .lints-split,
   .lint-diff,
   .two-col-plates {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tree-pane,

@@ -256,6 +256,16 @@
     });
   }
 
+  function appendBreakableIdentifier(el, text) {
+    const parts = text.split("_");
+    parts.forEach((part, idx) => {
+      el.appendChild(document.createTextNode(idx === 0 ? part : `_${part}`));
+      if (idx < parts.length - 1) {
+        el.appendChild(document.createElement("wbr"));
+      }
+    });
+  }
+
   function renderLints() {
     const listEl = document.getElementById("lint-list");
     const detailEl = document.getElementById("lint-detail");
@@ -278,7 +288,7 @@
       btn.setAttribute("aria-selected", String(rule.name === activeLintName));
 
       const nameSpan = document.createElement("span");
-      nameSpan.textContent = rule.name;
+      appendBreakableIdentifier(nameSpan, rule.name);
 
       const badge = document.createElement("span");
       badge.className = "severity-badge " + (rule.severity === "ERROR" ? "severity-error" : "severity-warning");
@@ -302,7 +312,7 @@
     head.className = "lint-detail-head";
     const title = document.createElement("h3");
     title.className = "lint-detail-name";
-    title.textContent = selected.name;
+    appendBreakableIdentifier(title, selected.name);
     const sev = document.createElement("span");
     sev.className = "severity-badge " + (selected.severity === "ERROR" ? "severity-error" : "severity-warning");
     sev.textContent = selected.severity;

@@ -427,8 +427,8 @@ final List<RouteBase> exampleRoutes = <RouteBase>[
         name: "avoid_nested_scroll_column_or_width_wrapper",
         severity: "ERROR",
         summary: "Blocks ListView(Column), outer Center/Align/width-ConstrainedBox wrapping ListView, and SliverFillRemaining(hasScrollBody: false) Column without MainAxisSize.min.",
-        bad: "SliverFillRemaining(hasScrollBody: false, child: Column(children: items))",
-        good: "SliverFillRemaining(\n  hasScrollBody: false,\n  child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: items)),\n)"
+        bad: "SliverFillRemaining(\n  hasScrollBody: false,\n  child: Column(children: items),\n)",
+        good: "SliverFillRemaining(\n  hasScrollBody: false,\n  child: Center(\n    child: Column(\n      mainAxisSize: MainAxisSize.min,\n      children: items,\n    ),\n  ),\n)"
       },
       {
         name: "avoid_raw_logging_calls",
