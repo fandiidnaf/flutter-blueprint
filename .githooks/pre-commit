@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [ "${LOOP_SKIP:-0}" = "1" ]; then
+  echo "[loop] pre-commit skipped via LOOP_SKIP=1" >&2
+  exit 0
+fi
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+export LOOP_FROM_GIT_HOOK=1
+exec bash "$ROOT_DIR/scripts/loop/verify.sh" commit
