@@ -2,6 +2,14 @@
 
 All notable template updates and generalizations synced into `flutter-blueprint` are documented here.
 
+## [1.4.0] - 2026-12-31
+
+### Added & Synced from `pesantrenqu-mpos-mobile-v2` (`b537e47..cbd050e`)
+- **Zero-Dependency Pagination Core & Widgets (`lib/core/pagination/`, `lib/core/widgets/pagination/`):** Added pure-Dart `PagedQuery` (`PageQuery`, `OffsetQuery`), `PagedResult.fromBatch`, `AppPagingState` / `AppPagingStatus` (with `canLoadMore` duplicate/error-loop guards and `keySelector` deduplication), `AppPagedListView`, `AppPaginationFooter`, and `SliverPagedFooter` with `en`/`id` localization, unit/widget/accessibility tests, and [`docs/engineering/pagination.md`](docs/engineering/pagination.md).
+- **Reusable Widgets & Core API Hardening:** Added `AppCheckboxTile` (`lib/core/widgets/inputs/app_checkbox_tile.dart`) and `AppGleamBadge` (`lib/core/widgets/motion/app_gleam_badge.dart`) with tests; added `ApiEnvelope.unwrapMap` and empty `error_message` trimming; added `showErrorText`, `hasError`, and non-focusable read-only display guards to `AppTextFormField`; added optional `placeholder` / `errorWidget` slots to `AppNetworkImage`; guarded `AnimatedSize` at `Duration.zero` inside `AppSelectionBottomSheet`.
+- **Custom Lints & Dependency Hygiene (`packages/app_lints`, `analysis_options.yaml`):** Expanded `app_lints` from 18 to **20 rules** (15 `ERROR`, 5 `WARNING`) with `prefer_api_envelope` (`ERROR`) and `prefer_app_paged_list_view` (`WARNING`) plus unit tests; enabled `sort_pub_dependencies: true` in both root and `app_lints`, sorted `pubspec.yaml`, and upgraded `dio` to `^5.12.0`.
+- **Rules, ADR-0005 & Skills Sync:** Synced Native Adaptive Back Icon (`BackButton`/`BackButtonIcon`), neutralized Money Rounding Policy (`int`/`BigInt`/`double`, `.ceil()`/`.round()`), `presentation/pages/` context subfolder grouping clarification, upstream `flutter_image_compress_common 1.2.0` resolution note in `ADR-0005`, and modernized `AppToast` references in `.agent/skills/{clean-arch-feature,figma-slicing}/SKILL.md`.
+
 ## [1.3.0] - 2026-12-25
 
 ### Added & Synced from `pesantrenqu-mpos-mobile-v2` (`3152015..b537e47`)

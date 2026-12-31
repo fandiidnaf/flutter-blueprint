@@ -8,7 +8,8 @@ Welcome to the engineering documentation for `flutter-blueprint`.
 2. **Engineering (`docs/engineering/`)**:
    - **[Architecture Guide](engineering/architecture.md)** — Lean 3-Layer Clean Architecture, DataSource/Repository error flow, DI (`get_it`), GoRouter, networking, flavors, and service abstractions.
    - **[Design System & i18n Guide](engineering/design-system.md)** — Material 3 `ColorScheme` (Light/Dark), `AppExtendedColors`, M3 spacing/radius/motion tokens, standardized overlays/snackbars, accessibility 4 pillars, Widget Previews, and `gen-l10n`.
-   - **[Coding, Lint & Git Rules](engineering/rules.md)** — Naming, file modularization, `packages/app_lints` (`analysis_server_plugin`, 18 rules), dependency hygiene, and Git commits.
+   - **[Coding, Lint & Git Rules](engineering/rules.md)** — Naming, file modularization, `packages/app_lints` (`analysis_server_plugin`, 20 rules), dependency hygiene, and Git commits.
+   - **[Pagination Guide](engineering/pagination.md)** — Zero-dependency `PagedQuery`, `PagedResult`, `AppPagingState`, `AppPagedListView`, and `SliverPagedFooter` (`prefer_app_paged_list_view`).
    - **[Testing & E2E Strategy](engineering/testing.md)** — Unit, Widget, accessibility gates, E2E (`integration_test/`), lint tests, and native testing standards.
    - **[Observability & Logging Guide](engineering/logging.md)** — `AppLogger`, `ILogBuffer` redaction, borderless printer, `AppBlocObserver`, `AppRouteObserver`, and `NetworkLoggingInterceptor`.
    - **[Platforms & Dependency Tooling](engineering/platforms.md)** — Android `newDsl`/`builtInKotlin` + security defaults, iOS SPM, and `tool/check_deps.sh`.

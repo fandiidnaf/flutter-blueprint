@@ -28,11 +28,12 @@ lib/
 │  ├─ extensions/                # context.textTheme, context.colorScheme, context.l10n, TextStyleExt
 │  ├─ logging/                   # AppLogger, ILogBuffer, LogRedactor, AppBlocObserver, AppUserActionTracker
 │  ├─ network/                   # Dio ApiClient, ApiTimeoutProfile, ApiEnvelope, interceptors/, logging/
+│  ├─ pagination/                # PagedQuery, PagedResult, AppPagingState (zero-dep pagination core)
 │  ├─ services/                  # Platform/vendor interfaces (I*Service) & Noop/Impl
 │  ├─ storage/                   # session/ (ISessionStore) & prefs/ (PrefsStorage, PrefsKeys)
 │  ├─ theme/                     # M3 ColorScheme (light/dark), AppExtendedColors, AppSpacing, AppRadius, AppMotion
 │  ├─ utils/                     # JsonParser, EmailValidator, repaint_boundary_capture, AppLogger barrel
-│  └─ widgets/                   # Reusable Material 3 widgets, overlays/, feedback/, inputs/ & @AppPreview
+│  └─ widgets/                   # Reusable Material 3 widgets, overlays/, feedback/, inputs/, pagination/ & @AppPreview
 ├─ features/
 │  └─ <feature>/
 │     ├─ domain/                 # entity/ (Equatable), repository/ (abstract), [usecase/] (optional)
@@ -56,10 +57,12 @@ lib/
    - **Motion & Animation Rule**: Keep motion snappy and purposeful (`AppMotion` tokens in `100–300ms`, `lib/core/widgets/motion/app_animated_*.dart`, `AppPageTransitions`). Always respect `MediaQuery.disableAnimationsOf(context)` via `AppMotion.resolveDuration` / `AppMotion.isReducedMotion`.
    - All user-facing strings must live in `lib/l10n/*.arb` and be read via `context.l10n`.
    - **Edge-to-Edge & SafeArea Rule**: App runs edge-to-edge (`SystemUiMode.edgeToEdge`) with transparent Light/Dark `SystemUiOverlayStyle`. **Never** wrap an outer `Scaffold` in `SafeArea`; keep backgrounds flowing behind system bars while placing `SafeArea` inside `Scaffold.body` (or bottom bar `SafeArea(top: false)`).
+   - **Native Adaptive Back Icon Rule**: Top headers and `AppBar` back buttons MUST use Flutter's built-in adaptive **`BackButton`** or **`BackButtonIcon()`** (wrapped in `ExcludeSemantics` inside an `IconButton` with a localized `tooltip:` and `>= 48×48dp` target). Never export custom back-arrow SVGs or hardcode `Icons.arrow_back` / `CupertinoIcons.back` in top headers so Android and iOS render native platform back icons.
    - **Figma `HUG` / `FIXED` / `FILL`, Inputs, Overlays & Validation Rule**:
      - Use natural `Padding` / intrinsic sizing for `"HUG"` nodes, fixed dimensions only for `"FIXED"` nodes, and `Expanded`/`stretch` for `"FILL"`.
      - Always use shared `AppTextFormField` widgets instead of raw `TextField`; pass explicit `textInputAction:` on editable fields (`text_field_input_action`), provide `inputFormatters:` + `validator:`/`errorText:` on numeric/phone fields (`numeric_input_validation`), use `FormErrorScrollHelper` to reveal off-screen errors smoothly, and animate sheet chevrons with `AppAnimatedChevron`.
      - Always route modals and notifications through `AppBottomSheet` / `AppSelectionBottomSheet`, `AppDialog` / `AppExitConfirmationDialog`, and `AppToast` (`toastification` restricted to `core/widgets/feedback/` & `app.dart`; raw `SnackBar`/`ScaffoldMessenger` blocked everywhere by `avoid_raw_modals_and_snackbars`).
+     - For infinite-scroll / paginated lists, reuse `lib/core/pagination/` (`PageQuery`, `OffsetQuery`, `PagedResult`, `AppPagingState`) with `AppPagedListView` or `SliverPagedFooter` (`prefer_app_paged_list_view`, `WARNING`; see `docs/engineering/pagination.md`).
    - **Observability Rule**: Never call `print`, `debugPrint*`, or `dart:developer` outside `lib/core/logging/` (`avoid_raw_logging_calls`). Route logs through `AppLogger`, `ILogBuffer`, `AppRouteObserver`, `AppBlocObserver`, `AppUserActionTracker`, and `NetworkLoggingInterceptor`.
    - **Accessibility Rule (4 Pillars)**:
      - Mark headings with `Semantics(header: true)`, dynamic error containers with `Semantics(liveRegion: true, container: true)`, icon-only controls with `tooltip:` / `semanticsLabel:`, decorative icons/SVGs with `excludeFromSemantics: true` / `ExcludeSemantics`, and custom tabs with `MergeSemantics` + `SemanticsRole`.
@@ -68,7 +71,8 @@ lib/
      - Assert `expectAccessibilityGuidelines(tester)` in interactive page/widget tests.
 3. **English Naming & Anti-Redundancy Rules**:
    - All feature folders, file names, classes, enums, methods, variables, and route descriptors MUST be in English.
-   - Never duplicate helpers, formatters, validators, or UI widgets across features; promote shared code (`>= 2` features) to `lib/core/`.
+   - Never duplicate helpers, formatters, validators, or UI widgets across features; promote shared code (`>= 2` features) to `lib/core/`. All remote datasources and `lib/core/network/` helpers MUST unwrap `{status, data, error_message}` responses through `ApiEnvelope` (`prefer_api_envelope`, `ERROR`).
+   - **Numeric Types for Money & Rates**: Use `int` by default for whole-currency amounts/balances/fees/prices (64-bit signed on mobile), reserve `BigInt` strictly for overflow-safe calculator/expression arithmetic, and use `double` only for percentages/rates. Use `.ceil()` when converting percentage-based fees to whole currency units and `.round()` when converting floating-point JSON amounts into `int` entities.
 4. **Native Interop**:
    - Prefer built-in Flutter APIs first, then vetted pub packages, then **`jnigen` / `ffigen`** over `MethodChannel` when custom native bridges are required (see `docs/engineering/native-interop.md`).
    - **Mandatory Latest Official Web Docs Verification**: Before adding, upgrading, or removing configuration for ANY plugin (Android, iOS, or Dart API), verify both live official web docs across the full web (package docs site, GitHub releases/issues, Apple/Android/Firebase docs) and the plugin's actual native source under `~/.pub-cache/hosted/pub.dev/<pkg>-<ver>/` to catch cross-plugin interactions (`UIScene`, SPM bridging headers, delegate ordering).
@@ -81,7 +85,7 @@ lib/
    - Write ephemeral plans/notes in `temp/` (git-ignored).
    - **Per-Folder `README.md` Rule**: Every folder under `lib/core/*`, `lib/navigation/`, and every `lib/features/<feature>/` root MUST contain a concise `README.md`.
    - **Services Subfolder Rule**: Group each platform/vendor service under `lib/core/services/<service>/` with separate interface and implementation files.
-   - **Subfolder Grouping Rule**: Whenever a folder across `lib/core/*`, `lib/features/<feature>/domain/{entity,repository,usecase}`, `lib/features/<feature>/data/{datasource,model,repository}`, `lib/features/<feature>/presentation/{bloc,cubit,widgets}`, or `lib/navigation/*` reaches `>= 4` Dart files across `>= 2` distinct topics, group into `<topic>/` subfolders (`>= 2` files per subfolder) and mirror 1:1 in `test/`.
+   - **Subfolder Grouping Rule**: Whenever a folder across `lib/core/*`, `lib/features/<feature>/domain/{entity,repository,usecase}`, `lib/features/<feature>/data/{datasource,model,repository}`, `lib/features/<feature>/presentation/{bloc,cubit,pages,widgets}`, or `lib/navigation/*` reaches `>= 4` Dart files across `>= 2` distinct topics, group into `<topic>/` subfolders (`>= 2` files per subfolder; multi-flow features may mirror uniform context subfolders across `pages/`) and mirror 1:1 in `test/`.
    - **File Modularization Rule**: Keep one primary public widget or responsibility per file (`~200` lines as a review signal to split).
    - **API Endpoint Registry & Dependency Hygiene**: Any change adding/modifying remote endpoints in a `DataSource` MUST update `docs/contracts/api_endpoint_registry.md`. Follow the strict latest `pub.dev` dependency policy and run `sh tool/check_deps.sh` after `pubspec.yaml` updates.
 

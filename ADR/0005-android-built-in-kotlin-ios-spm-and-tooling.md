@@ -32,3 +32,8 @@ Flutter `3.50.1` / Dart `3.14.0` adopts modern Android and iOS build defaults:
 
 - **Positive**: Fast, future-proof Android/iOS builds, hardened default Android manifest/SDK baseline, zero accidental unpinned overrides, and automated guardrails in CI (`tool/check_deps.sh`).
 - **Trade-offs**: Teams must re-run `flutter pub upgrade` / keep `^X.Y.Z` floors aligned with `pubspec.lock` whenever dependencies update so `tool/check_deps.sh` exits `0`.
+
+## Downstream Resolution Note (2026-12-29)
+
+- Upstream `flutter_image_compress_common 1.2.0` (pulled by `flutter_image_compress ^2.5.2`) resolved the false KGP warning under Android Built-in Kotlin (`#422`), decoded wide-gamut sources into sRGB (`#411`), and updated Darwin SwiftPM support (`#409`, `#419`).
+- Downstream apps carrying a temporary `flutter_image_compress_common` vendored fork can safely remove the fork folder and `dependency_overrides:` entry while retaining `tool/sync_widget_preview_overrides.sh` and the `APPROVED_OVERRIDES` governance gate for any future ADR-approved override.

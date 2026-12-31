@@ -48,6 +48,7 @@ Never hardcode `fontSize` in `TextStyle(...)` or `.copyWith(fontSize: ...)` insi
 - **Edge-to-Edge & SafeArea**:
   - `bootstrapApp` enables `SystemUiMode.edgeToEdge`, and `AppTheme.systemOverlayStyleFor` sets transparent system bars.
   - Never wrap an outer `Scaffold` in `SafeArea`. Keep backgrounds/gradients flowing edge-to-edge (e.g., `AppHeaderBackground`) and place `SafeArea` inside `Scaffold.body` or `bottomNavigationBar` (`SafeArea(top: false)`).
+- **Native Adaptive Back Icons**: Always use Flutter's built-in `BackButton` or `BackButtonIcon()` inside top-bar `IconButton`s (wrapped in `ExcludeSemantics` with localized `tooltip:` and `>= 48×48dp` target) so Android and iOS render native platform back icons.
 
 ---
 
