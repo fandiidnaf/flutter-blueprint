@@ -15,7 +15,7 @@
 set -euo pipefail
 
 MODE="${1:-fast}"
-SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+SCRIPT_DIR="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
 COMPACT="$SCRIPT_DIR/compact.sh"
 ANTI_GAMING="$SCRIPT_DIR/anti_gaming.sh"
 
