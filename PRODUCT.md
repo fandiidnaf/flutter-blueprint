@@ -16,7 +16,7 @@ Flutter engineers, tech leads, and AI coding agents evaluating or bootstrapping 
 
 ## Product Purpose
 
-Provide a clear, end-to-end interactive documentation website for `flutter-blueprint` that explains the repository from first setup (`./init.zsh`) through project structure, Lean 3-Layer Clean Architecture, Material 3 native design tokens, 11 custom `app_lints` static analyzer rules, multi-flavor execution, testing gates, and the AI agent skill/sync lifecycle.
+Provide a clear, end-to-end interactive documentation website for `flutter-blueprint` that explains the repository from first setup (`./init.zsh`) through project structure, Lean 3-Layer Clean Architecture, Material 3 native design tokens, 20 custom `app_lints` static analyzer rules, multi-flavor execution, testing gates, and the AI agent skill/sync lifecycle.
 
 ## Positioning
 
@@ -40,7 +40,7 @@ Developers read this site in desktop or mobile browsers alongside their IDE or t
 ## Evidence on Hand
 
 - Real project tree (`lib/`, `packages/app_lints/`, `test/`, `integration_test/`, `docs/`, `ADR/`, `.agent/skills/`, `.config/`).
-- Verified CI & test counts: `app_lints` (`11` rules, `13` tests), root suite (`42` unit/widget/a11y tests).
+- Verified CI & lint counts: `app_lints` (`20` rules: `15` `ERROR`, `5` `WARNING`; `31` tests), root suite (`120` unit/widget/a11y tests).
 
 ## Product Principles
 

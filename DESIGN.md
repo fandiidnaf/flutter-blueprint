@@ -153,9 +153,10 @@ High-legibility paper and obsidian grounds paired with a single calibrated cobal
 
 ### Hierarchy
 - **Display** (`700`, `clamp(2.15rem, 3.8vw, 3.1rem)`, `1.08` line-height, `-0.025em` tracking): Single page thesis headline anchored in the hero viewport.
-- **Section Heading** (`700`, `clamp(1.55rem, 2.5vw, 2rem)`, `1.2` line-height, `-0.02em` tracking): Numbered documentation chapter titles paired with a `01`..`06` monospace prefix.
-- **Body** (`400`, `1rem`, `1.65` line-height, `70ch` max prose column): Technical prose constrained for sustained reading comfort.
-- **Code & Labels** (`400`/`600`, `0.78rem`..`0.84rem`, `1.6` line-height): Commands, analyzer rule badges, table headers, and Dart diffs.
+- **Section Heading** (`700`, `clamp(1.5rem, 2.4vw, 1.9rem)`, `1.2` line-height, `-0.02em` tracking, `text-wrap: balance`): Clean unnumbered documentation chapter titles standing on weight and spacing alone.
+- **Body** (`400`, `1rem`, `1.65` line-height, `64ch` max prose column): Technical prose constrained for sustained reading comfort.
+- **UI Labels** (`Work Sans`, `500`/`600`, `0.75rem`..`0.85rem`): Nav links, table headers, filter tabs, buttons, and specimen titles stay in `Work Sans` so monospace reads strictly as code.
+- **Code & Technical Data** (`JetBrains Mono`, `400`/`600`, `0.78rem`..`0.84rem`, `1.6` line-height): Commands, file paths, identifiers, version tags, hex values, and Dart diffs.
 
 ## Layout
 
@@ -172,16 +173,17 @@ Controlled, understated radii match the Flutter `AppRadius` progression proporti
 ## Components
 
 - **Running Masthead**: `58px` sticky bar displaying the `28px` rounded-square brand mark, live scroll section readout, theme switcher, and `2px` scroll progress bar (`guide-track`).
-- **Shoulder Navigation Rail**: Sticky numbered chapter index highlighting the active section via scroll position, paired with compact SDK/test summary rows.
-- **Bordered Specimen Plate**: Reusable `14px`-rounded container featuring a muted top header strip (`11px 16px`) and main body workspace (Repo Explorer, 3-Layer Stack, Swatch Table, Lint Inspector).
-- **Interactive Severity Filter & Diff Panel**: Single-row pill tabs filtering 18 rules across `All`, `ERROR`, and `WARNING` alongside color-coded `Avoid (flagged)` and `Prefer (compliant)` Dart snippets.
+- **Shoulder Navigation Rail**: Sticky single-line chapter index highlighting the active section via scroll position, paired with compact SDK/test summary rows.
+- **Bordered Specimen Plate**: Reusable `14px`-rounded container featuring a muted top header strip (`11px 16px`) and main body workspace (Repo Explorer, flat divider-separated 3-Layer Stack, Swatch Table, default-compact Widget Catalog, Lint Inspector) without nested inner card borders.
+- **Interactive Severity Filter & Diff Panel**: Single-row pill tabs filtering 20 rules (`15 ERROR`, `5 WARNING`) across `All`, `ERROR`, and `WARNING` alongside color-coded `Avoid (flagged)` and `Prefer (compliant)` Dart snippets.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep narrative prose within `70ch` (`.prose-col`) even inside full-width technical plates.
+- **Do** keep narrative prose within `64–68ch` (`.prose-col` and `.changelog-row p`) even inside full-width technical plates.
+- **Do** keep asset links in `website/index.html` relative so local preview, standalone forks, and `impeccable detect` resolve stylesheets cleanly.
 - **Do** synchronize interactive Light/Dark theme toggles with both the document tokens and Section 3 swatch previews.
-- **Do** maintain minimum `>= 12.5px` (`0.78rem`) metadata labels and verified `>= 4.5:1` foreground contrast across default and `:hover` states.
+- **Do** maintain minimum `>= 12px` (`0.75rem`) metadata labels, `>= 44×44px` mobile touch targets, and verified `>= 4.5:1` foreground contrast across default and `:hover` states.
 
 ### Don't:
 - **Don't** place eyebrow/kicker tags above major headings, apply gradient fills to typography, or add side-border callout stripes.
