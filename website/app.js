@@ -8,8 +8,22 @@
   let activeCodeTabId = DATA.CODE_TABS[0].id;
   let activeWidgetFilter = "all";
   let activeWidgetQuery = "";
+  let showAllWidgets = false;
   let activeLintFilter = "all";
   let activeLintName = DATA.LINT_RULES[0].name;
+
+  const FEATURED_WIDGET_NAMES = new Set([
+    "AppButton",
+    "AppAdaptiveButtonRow",
+    "AppToast",
+    "AppErrorView",
+    "AppTextFormField",
+    "FormErrorScrollHelper",
+    "ResponsiveBuilder",
+    "AppBottomSheet",
+    "AppSelectionBottomSheet",
+    "AppPagedListView"
+  ]);
 
   function renderRepoExplorer() {
     const treeEl = document.getElementById("repo-tree");
@@ -197,17 +211,35 @@
   function renderWidgetCatalog() {
     const tbody = document.getElementById("widgets-tbody");
     const countPill = document.getElementById("widget-count-pill");
+    const footerEl = document.getElementById("widget-catalog-footer");
+    const toggleBtn = document.getElementById("widget-toggle-all");
     if (!tbody) return;
 
     const q = activeWidgetQuery.trim().toLowerCase();
-    const visible = DATA.WIDGET_CATALOG.filter((w) => {
+    const matched = DATA.WIDGET_CATALOG.filter((w) => {
       const matchCat = activeWidgetFilter === "all" || w.category === activeWidgetFilter;
       const matchQuery = !q || w.name.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q) || w.file.toLowerCase().includes(q);
       return matchCat && matchQuery;
     });
 
+    const isDefaultCompact = activeWidgetFilter === "all" && !q && !showAllWidgets;
+    const visible = isDefaultCompact
+      ? matched.filter((w) => FEATURED_WIDGET_NAMES.has(w.name))
+      : matched;
+
     if (countPill) {
-      countPill.textContent = `${visible.length} of ${DATA.WIDGET_CATALOG.length}`;
+      countPill.textContent = isDefaultCompact
+        ? `${visible.length} featured · ${DATA.WIDGET_CATALOG.length} total`
+        : `${visible.length} of ${DATA.WIDGET_CATALOG.length}`;
+    }
+
+    if (footerEl && toggleBtn) {
+      const showToggle = activeWidgetFilter === "all" && !q;
+      footerEl.hidden = !showToggle;
+      toggleBtn.setAttribute("aria-expanded", String(showAllWidgets));
+      toggleBtn.textContent = showAllWidgets
+        ? "Show featured only"
+        : `Show all ${DATA.WIDGET_CATALOG.length} widgets`;
     }
 
     tbody.innerHTML = "";
@@ -676,18 +708,43 @@
   function initMobileNav() {
     const btn = document.getElementById("mobile-nav-btn");
     const rail = document.getElementById("shoulder-rail");
+    const backdrop = document.getElementById("rail-backdrop");
     if (!btn || !rail) return;
 
-    btn.addEventListener("click", () => {
-      const open = rail.classList.toggle("is-open");
+    function setOpen(open) {
+      rail.classList.toggle("is-open", open);
       btn.setAttribute("aria-expanded", String(open));
+      if (backdrop) {
+        backdrop.hidden = !open;
+      }
+      document.body.style.overflow = open && window.innerWidth <= 1020 ? "hidden" : "";
+    }
+
+    btn.addEventListener("click", () => {
+      setOpen(!rail.classList.contains("is-open"));
+    });
+
+    if (backdrop) {
+      backdrop.addEventListener("click", () => setOpen(false));
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && rail.classList.contains("is-open")) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1020 && rail.classList.contains("is-open")) {
+        setOpen(false);
+      }
     });
 
     rail.querySelectorAll(".rail-link").forEach((link) => {
       link.addEventListener("click", () => {
         if (window.innerWidth <= 1020) {
-          rail.classList.remove("is-open");
-          btn.setAttribute("aria-expanded", "false");
+          setOpen(false);
         }
       });
     });
@@ -727,6 +784,14 @@
     if (widgetSearch) {
       widgetSearch.addEventListener("input", () => {
         activeWidgetQuery = widgetSearch.value;
+        renderWidgetCatalog();
+      });
+    }
+
+    const widgetToggle = document.getElementById("widget-toggle-all");
+    if (widgetToggle) {
+      widgetToggle.addEventListener("click", () => {
+        showAllWidgets = !showAllWidgets;
         renderWidgetCatalog();
       });
     }

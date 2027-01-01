@@ -13,10 +13,10 @@
       window.location.replace('https://fandiidnaf.dev/oss/flutter-blueprint/' + sub + window.location.search + window.location.hash);
     }
   </script>
-  <link rel="icon" type="image/svg+xml" href="/oss/flutter-blueprint/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/oss/flutter-blueprint/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/oss/flutter-blueprint/apple-touch-icon.png">
-  <link rel="stylesheet" href="/oss/flutter-blueprint/styles.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -35,7 +35,7 @@
       </a>
 
       <div class="masthead-meta" aria-live="polite">
-        <span id="masthead-active-section" class="masthead-section-label">00 Overview</span>
+        <span id="masthead-active-section" class="masthead-section-label">Quick Start &amp; Stack</span>
       </div>
 
       <div class="masthead-actions">
@@ -68,29 +68,30 @@
       <div id="guide-fill" class="guide-fill"></div>
     </div>
   </header>
+  <div id="rail-backdrop" class="rail-backdrop" hidden aria-hidden="true"></div>
 
   <div id="top" class="folio-shell">
     <aside id="shoulder-rail" class="shoulder-rail" aria-label="Documentation index">
       <div class="rail-search-wrap">
         <label class="sr-only" for="global-search-input">Search handbook</label>
-        <input id="global-search-input" class="search-input" type="search" placeholder="Search widgets, lints, docs (/)" autocomplete="off">
+        <input id="global-search-input" class="search-input" type="search" placeholder="Search handbook (/)" autocomplete="off">
         <div id="global-search-results" class="search-results" hidden aria-live="polite"></div>
       </div>
 
       <p class="rail-caption">Contents</p>
       <nav aria-label="Section navigation">
         <ul class="rail-nav">
-          <li><a class="rail-link is-active" href="#overview" data-section="overview"><span class="rail-num">00</span><span>Quick Start &amp; Stack</span></a></li>
-          <li><a class="rail-link" href="#structure" data-section="structure"><span class="rail-num">01</span><span>Repository Structure</span></a></li>
-          <li><a class="rail-link" href="#architecture" data-section="architecture"><span class="rail-num">02</span><span>Clean Architecture</span></a></li>
-          <li><a class="rail-link" href="#networking" data-section="networking"><span class="rail-num">03</span><span>Network, Errors &amp; Storage</span></a></li>
-          <li><a class="rail-link" href="#observability" data-section="observability"><span class="rail-num">04</span><span>Observability &amp; Logging</span></a></li>
-          <li><a class="rail-link" href="#design-system" data-section="design-system"><span class="rail-num">05</span><span>M3 Tokens &amp; 35 Widgets</span></a></li>
-          <li><a class="rail-link" href="#navigation" data-section="navigation"><span class="rail-num">06</span><span>Navigation, l10n &amp; Previews</span></a></li>
-          <li><a class="rail-link" href="#lints" data-section="lints"><span class="rail-num">07</span><span>Custom Guardrails</span></a></li>
-          <li><a class="rail-link" href="#workflows" data-section="workflows"><span class="rail-num">08</span><span>Flavors, Testing &amp; CI</span></a></li>
-          <li><a class="rail-link" href="#scaling" data-section="scaling"><span class="rail-num">09</span><span>Scaling &amp; Native Interop</span></a></li>
-          <li><a class="rail-link" href="#ai-lifecycle" data-section="ai-lifecycle"><span class="rail-num">10</span><span>AI Skills, ADRs &amp; Changelog</span></a></li>
+          <li><a class="rail-link is-active" href="#overview" data-section="overview">Overview</a></li>
+          <li><a class="rail-link" href="#structure" data-section="structure">Repository map</a></li>
+          <li><a class="rail-link" href="#architecture" data-section="architecture">Architecture</a></li>
+          <li><a class="rail-link" href="#networking" data-section="networking">Networking &amp; storage</a></li>
+          <li><a class="rail-link" href="#observability" data-section="observability">Observability</a></li>
+          <li><a class="rail-link" href="#design-system" data-section="design-system">Tokens &amp; widgets</a></li>
+          <li><a class="rail-link" href="#navigation" data-section="navigation">Navigation &amp; l10n</a></li>
+          <li><a class="rail-link" href="#lints" data-section="lints">Custom lints</a></li>
+          <li><a class="rail-link" href="#workflows" data-section="workflows">Flavors &amp; CI</a></li>
+          <li><a class="rail-link" href="#scaling" data-section="scaling">Scaling &amp; interop</a></li>
+          <li><a class="rail-link" href="#ai-lifecycle" data-section="ai-lifecycle">AI skills &amp; ADRs</a></li>
         </ul>
       </nav>
 
@@ -106,20 +107,13 @@
     </aside>
 
     <main id="main-content" class="folio-main">
-      <!-- 00: Overview -->
-      <section id="overview" class="hero" data-section-title="00 Quick Start &amp; Stack">
+      <!-- Overview -->
+      <section id="overview" class="hero" data-section-title="Quick Start &amp; Stack">
         <div class="prose-col">
-          <div class="hero-badges">
-            <span class="spec-pill">GitHub Template v1.4.0</span>
-            <span class="spec-pill">FVM 3.50.1 / Dart 3.14.0</span>
-            <span class="spec-pill">Gradle 9.9.4-all / AGP 9.5.3</span>
-            <span class="spec-pill">Zero Runtime Codegen</span>
-          </div>
-
-          <h1>A production-hardened Flutter template built for clarity from day one.</h1>
+          <h1>Production Flutter architecture without runtime codegen.</h1>
 
           <p class="hero-lead">
-            <code>flutter-blueprint</code> packages a Lean 3-Layer Clean Architecture, 35 Material 3 core widgets, zero-dep pagination, redacted observability, modular Dio networking, persisted preferences, 20 custom analyzer guardrails, and portable AI engineering skills into one reusable starting point.
+            Lean 3-Layer Clean Architecture, 35 Material 3 widgets, redacted observability, and 20 custom analyzer rules—pinned to Flutter <code>3.50.1</code> and ready to run with FVM.
           </p>
 
           <div class="hero-actions">
@@ -131,6 +125,14 @@
             </a>
             <a class="btn-ghost" href="#structure">Explore repository map</a>
           </div>
+
+          <p class="hero-meta-line" aria-label="Template metadata">
+            <span>Template <code>v1.4.0</code></span>
+            <span>Dart <code>3.14.0</code></span>
+            <span>Gradle <code>9.9.4-all</code></span>
+            <span>AGP <code>9.5.3</code></span>
+            <span>MIT</span>
+          </p>
         </div>
 
         <div class="plate">
@@ -140,7 +142,7 @@
                 <path d="m4.5 5.5 3 2.5-3 2.5M8.5 10.5h3" />
                 <rect x="1.5" y="2.5" width="13" height="11" rx="2" />
               </svg>
-              <span>Bootstrap &amp; Verify (zsh / FVM)</span>
+              <span>Bootstrap &amp; Verify</span>
             </span>
             <button class="copy-btn" type="button" data-copy-target="quickstart-code">Copy</button>
           </div>
@@ -161,17 +163,16 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
               <path d="M8 7.2v4.1M8 4.8h.01" />
             </svg>
             <p>
-              <strong>Explicit over magical:</strong> code generation is limited to assets (<code>flutter_gen_runner ^5.15.1</code>) and localization (<code>flutter gen-l10n</code>). Core runtime uses latest stable packages: <code>material_ui ^1.14.0</code>, <code>bloc ^9.2.3</code>, <code>flutter_bloc ^9.1.4</code>, <code>get_it ^9.3.0</code>, <code>go_router ^18.2.1</code>, <code>dio ^5.12.0</code>, <code>dart_either ^2.5.0</code>, <code>equatable ^3.0.0</code>, <code>shared_preferences ^2.5.6</code>, and <code>toastification ^3.2.2</code>.
+              <strong>Explicit over magical:</strong> code generation is limited to <code>flutter_gen_runner</code> (assets) and <code>gen-l10n</code>. Core runtime stays lean on <code>material_ui</code>, <code>bloc</code>, <code>get_it</code>, <code>go_router</code>, <code>dio</code>, <code>dart_either</code>, <code>equatable</code>, <code>shared_preferences</code>, and <code>toastification</code>.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- 01: Repository Structure -->
-      <section id="structure" class="doc-section" data-section-title="01 Repository Structure">
+      <!-- Repository Structure -->
+      <section id="structure" class="doc-section" data-section-title="Repository Structure">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">01</span>
             <h2>Repository Structure Explorer</h2>
           </div>
           <p>
@@ -181,7 +182,7 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
 
         <div class="plate">
           <div class="plate-head">
-            <span class="plate-title">Workspace Tree — flutter-blueprint/</span>
+            <span class="plate-title">Workspace Tree</span>
             <span class="spec-pill">8 groups</span>
           </div>
           <div class="explorer-split">
@@ -191,11 +192,10 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
         </div>
       </section>
 
-      <!-- 02: Clean Architecture & Multi-Tab Code Viewer -->
-      <section id="architecture" class="doc-section" data-section-title="02 Clean Architecture">
+      <!-- Clean Architecture & Multi-Tab Code Viewer -->
+      <section id="architecture" class="doc-section" data-section-title="Clean Architecture">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">02</span>
             <h2>Lean 3-Layer Clean Architecture</h2>
           </div>
           <p>
@@ -279,11 +279,10 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
         </div>
       </section>
 
-      <!-- 03: Networking, Error Handling & Storage -->
-      <section id="networking" class="doc-section" data-section-title="03 Network, Errors &amp; Storage">
+      <!-- Networking, Error Handling & Storage -->
+      <section id="networking" class="doc-section" data-section-title="Network, Errors &amp; Storage">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">03</span>
             <h2>Networking, Error Mapping &amp; Storage</h2>
           </div>
           <p>
@@ -372,11 +371,10 @@ cd packages/app_lints &amp;&amp; fvm dart analyze &amp;&amp; fvm dart test</code
         </div>
       </section>
 
-      <!-- 04: Observability & Logging -->
-      <section id="observability" class="doc-section" data-section-title="04 Observability &amp; Logging">
+      <!-- Observability & Logging -->
+      <section id="observability" class="doc-section" data-section-title="Observability &amp; Logging">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">04</span>
             <h2>Observability &amp; Redacted Logging</h2>
           </div>
           <p>
@@ -438,11 +436,10 @@ curl -X POST -H 'Authorization: Bea***9ab' 'https://dev-api.example.com/v1/auth/
         </div>
       </section>
 
-      <!-- 05: Design System, Tokens & 27 Widgets -->
-      <section id="design-system" class="doc-section" data-section-title="05 M3 Tokens &amp; 35 Widgets">
+      <!-- Design System, Tokens & Widgets -->
+      <section id="design-system" class="doc-section" data-section-title="M3 Tokens &amp; Widgets">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">05</span>
             <h2>Material 3 Tokens &amp; Core Widget Catalog</h2>
           </div>
           <p>
@@ -523,14 +520,16 @@ curl -X POST -H 'Authorization: Bea***9ab' 'https://dev-api.example.com/v1/auth/
               <tbody id="widgets-tbody"></tbody>
             </table>
           </div>
+          <div id="widget-catalog-footer" class="catalog-footer">
+            <button id="widget-toggle-all" class="btn-ghost" type="button" aria-expanded="false">Show all 35 widgets</button>
+          </div>
         </div>
       </section>
 
-      <!-- 06: Navigation, l10n & @AppPreview -->
-      <section id="navigation" class="doc-section" data-section-title="06 Navigation, l10n &amp; Previews">
+      <!-- Navigation, l10n & @AppPreview -->
+      <section id="navigation" class="doc-section" data-section-title="Navigation, l10n &amp; Previews">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">06</span>
             <h2>Navigation, Localization &amp; Widget Previews</h2>
           </div>
           <p>
@@ -574,11 +573,10 @@ Widget previewAppErrorViewInline() {
         </div>
       </section>
 
-      <!-- 07: Custom Guardrails (packages/app_lints) -->
-      <section id="lints" class="doc-section" data-section-title="07 Custom Guardrails">
+      <!-- Custom Guardrails (packages/app_lints) -->
+      <section id="lints" class="doc-section" data-section-title="Custom Guardrails">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">07</span>
             <h2>Custom Guardrails (<code>packages/app_lints</code>)</h2>
           </div>
           <p>
@@ -602,11 +600,10 @@ Widget previewAppErrorViewInline() {
         </div>
       </section>
 
-      <!-- 08: Flavors, Testing, CI & Tooling -->
-      <section id="workflows" class="doc-section" data-section-title="08 Flavors, Testing &amp; CI">
+      <!-- Flavors, Testing, CI & Tooling -->
+      <section id="workflows" class="doc-section" data-section-title="Flavors, Testing &amp; CI">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">08</span>
             <h2>Flavors, Tooling, Testing &amp; CI</h2>
           </div>
           <p>
@@ -656,11 +653,10 @@ Widget previewAppErrorViewInline() {
         </div>
       </section>
 
-      <!-- 09: Opt-In Scaling & Native Interop -->
-      <section id="scaling" class="doc-section" data-section-title="09 Scaling &amp; Native Interop">
+      <!-- Opt-In Scaling & Native Interop -->
+      <section id="scaling" class="doc-section" data-section-title="Scaling &amp; Native Interop">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">09</span>
             <h2>Opt-In Scaling &amp; Native Interop</h2>
           </div>
           <p>
@@ -700,11 +696,10 @@ Widget previewAppErrorViewInline() {
         </div>
       </section>
 
-      <!-- 10: AI Skills, Docs, ADRs & Changelog -->
-      <section id="ai-lifecycle" class="doc-section" data-section-title="10 AI Skills, ADRs &amp; Changelog">
+      <!-- AI Skills, Docs, ADRs & Changelog -->
+      <section id="ai-lifecycle" class="doc-section" data-section-title="AI Skills, ADRs &amp; Changelog">
         <div class="prose-col">
           <div class="section-heading">
-            <span class="section-index">10</span>
             <h2>AI Skills, Documentation Hub &amp; Changelog</h2>
           </div>
           <p>
@@ -777,7 +772,7 @@ Widget previewAppErrorViewInline() {
     </div>
   </footer>
 
-  <script src="/oss/flutter-blueprint/data.js" defer></script>
-  <script src="/oss/flutter-blueprint/app.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
