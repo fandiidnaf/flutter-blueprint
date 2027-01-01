@@ -181,7 +181,7 @@ Controlled, understated radii match the Flutter `AppRadius` progression proporti
 
 ### Do:
 - **Do** keep narrative prose within `64–68ch` (`.prose-col` and `.changelog-row p`) even inside full-width technical plates.
-- **Do** keep asset links in `website/index.html` relative so local preview, standalone forks, and `impeccable detect` resolve stylesheets cleanly.
+- **Do** keep asset links in `website/index.html` prefixed with `/oss/flutter-blueprint/` so Vercel's rewrite (serving `/oss/flutter-blueprint` without a trailing slash) resolves CSS, JS, and icons reliably. Keep `url("fonts/...")` relative inside `styles.css`.
 - **Do** synchronize interactive Light/Dark theme toggles with both the document tokens and Section 3 swatch previews.
 - **Do** maintain minimum `>= 12px` (`0.75rem`) metadata labels, `>= 44×44px` mobile touch targets, and verified `>= 4.5:1` foreground contrast across default and `:hover` states.
 
